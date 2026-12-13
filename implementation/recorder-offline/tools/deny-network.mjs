@@ -1,0 +1,12 @@
+import net from 'node:net';
+import tls from 'node:tls';
+import http from 'node:http';
+import https from 'node:https';
+import dgram from 'node:dgram';
+import dns from 'node:dns';
+import {syncBuiltinESMExports} from 'node:module';
+if(process.env.WAVE_OFFLINE_SECCOMP!=='1')throw Error('OS no-egress runner required');
+const deny=()=>{throw Error('OFFLINE_NETWORK_FORBIDDEN');};
+for(const [obj,names] of [[net,['connect','createConnection','createServer']],[tls,['connect','createServer']],[http,['request','get','createServer']],[https,['request','get','createServer']],[dgram,['createSocket']],[dns,['lookup','resolve','resolve4','resolve6','reverse']]])for(const name of names)obj[name]=deny;
+globalThis.fetch=deny;globalThis.WebSocket=class{constructor(){deny();}};
+syncBuiltinESMExports();

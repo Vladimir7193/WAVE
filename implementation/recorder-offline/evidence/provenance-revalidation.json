@@ -1,0 +1,25 @@
+{
+  "audit_head": "b9dbffe1e1c5882a69fc93bc02a25a3b1d7fc2f3",
+  "plan_checkpoint": "e9b831883f2d5480aab33b36c8eea5a26a16c88e",
+  "main_verified": "c85efc59a2de44f519701caa2c841d24282dc3ef",
+  "input_archive_sha256": "59059b313d4c746d5a1294e3ab4fe6d30332f659d21089a12c817c16b7548e87",
+  "original_zip_sha256": "55c1fd24e5f84f978ae7c201b3a09e14e10fdc0097b254c61ce4c30f60587dd0",
+  "runtime": {
+    "node": "v26.12.1",
+    "python": "3.15.1",
+    "os": "Linux 7.0.7 x86_64"
+  },
+  "original_manifest_verified": 18,
+  "original_tests_revalidated": {
+    "pass": 35,
+    "fail": 0,
+    "differential_steps": 24000
+  },
+  "scope": "synthetic offline core; no Scanner/raw/coverage/rotation; not observation-ready",
+  "corrected_tests": {
+    "pass": 39,
+    "fail": 0,
+    "differential_steps": 24000
+  },
+  "archive_compatibility": "fresh-only; no pre-fix migration guarantee"
+}
