@@ -1,0 +1,41 @@
+# WAVE evaluation decisions
+
+## 2026-12-13 — common research exit APPROVED
+
+Vladimir explicitly chose: «Принять 100% TP1, SL, 250 свечей» (relayed by coordinating thread `a_mhz7312jpa9gzqrjk85j`, event `evt_d9r955kjv37vf5hgcrkq`). Approved interpretation: same exit for B/F2T, 100% position at TP1 or original frozen SL, timeout at 250 bars after actual fill (entry bar index 0), no BE or partial exits. Baseline Engine signal/state/lifecycle remains unchanged; this is common shadow research execution.
+
+This does NOT approve new market downloads, missing data substitution, fee/funding/slippage/size values or portfolio exposure rules. No quality calculation until remaining execution/data decisions are settled.
+
+GitHub checkpoint PR #2 https://github.com/Vladimir7193/WAVE/pull/2 was created from an earlier exact approved payload, commit `a89ee2ba543ff7230b223a81e1b041823fb1e237`; it correctly reflects the pre-decision checkpoint but its question about TP1/SL/250 is now answered. Do not alter the already approved payload or claim this decision is already in GitHub. Publish this decision with a separately approved future documentation update.
+
+## 2026-12-13 — common delayed-open entry APPROVED
+
+Vladimir explicitly chose: «Да, принять задержку 2,1 секунды» (relayed by coordinating thread `a_mhz7312jpa9gzqrjk85j`, event `evt_q5q0t2v26mxm8w8j6kbn`). For both B/F2T shadow evaluation, fill at the open of the first candle whose opening timestamp is strictly later than signal close timestamp + 2100 ms. This is the existing research delayed-open model, not a tick fill exactly 2.1 seconds later; on 5m bars it can skip the nearest opening. Do not substitute immediate next-open execution.
+
+Costs, data and any new downloads remain pending. No quality calculations or market downloads authorized by the entry decision. This decision is local and requires a separately approved GitHub documentation update; do not modify prior approval payloads.
+
+## 2026-12-13 — independent shadow sizing APPROVED
+
+Vladimir answered «да» to independent evaluation of each signal at fixed notional 1000 USDT with no concurrent-position caps; main explicitly confirmed this interpretation (coordinating thread `a_mhz7312jpa9gzqrjk85j`, event `evt_mnrsfbhebrxgd26f4px1`). Apply the same shadow sizing to B/F2T. This is NOT a capital-constrained portfolio simulation; do not report portfolio drawdown from these independent overlapping trades.
+
+Pending: actual taker fee per side (or separately agreed conditional scenarios), instrument/market, funding, slippage, data and any new market download. No calculations or downloads yet. Accumulate decisions for one combined, separately approved GitHub documentation update rather than one approval per answer.
+
+## 2026-12-13 — hypothetical cost scenarios APPROVED
+
+User does not know the actual fee tier and asked main to propose scenarios (event `evt_f55wv8dcgs0bfzxe2x7e`); subsequently APPROVED all three (coordinating thread `a_mhz7312jpa9gzqrjk85j`, event `evt_g13e5mbvpft31m5ppfzh`).
+
+| Scenario | Taker fee per side | Adverse slippage per side |
+| --- | --- | --- |
+| Low | 0.04% | 0.01% |
+| Base (primary) | 0.06% | 0.03% |
+| Stress | 0.10% | 0.05% |
+
+Approved: report all three with base primary; taker fees both sides, exit fee on actual exit notional, adverse slippage per side. Approximate flat-price 1000 USDT round-trip costs are 1 / 1.8 / 3 USDT excluding funding. These are hypothetical sensitivity scenarios, NOT verified Bybit tariffs. For perpetuals, actual historical funding and position exposure at each funding timestamp remain required; missing funding prevents any claim of fully costed net PnL. This approval grants no permission for new market downloads; dataset/instrument approval remains pending.
+
+## 2026-12-13 — dataset and validation APPROVED
+
+Vladimir approved «Разрешаю загрузку по этому плану» (main user message `msg_7c5vwjdtq1akx768casw`, relayed event `evt_kdnpcsybkd20md9n480n`): Bybit USDT linear perpetual BTCUSDT; evaluation window [2025-12-01T00:00:00Z, 2026-12-01T00:00:00Z), plus 30 preceding days for burn-in; 5m bars with causal 15m aggregation from closed constituent bars; historical funding and available instrument specifications. Flag unavailable historical execution constraints instead of implying current specifications held historically. Chronological 60/20/20 split, purge overlapping trades, no final holdout tuning, report by regime. This is NEW history, not replay of the missing old 200 candles. Public API download is authorized but has NOT started because of the budget checkpoint. Cost approval user message: `msg_npmv5yxkemxszaw9q0vh`.
+
+## Continuation gate and budget checkpoint
+
+Recorded agent usage from 2026-12-13T12:06:00Z to 12:19:10Z: 383 credits against approximately 400 for this task. No market API access, dataset download or protocol implementation attempted. Stop after saving decisions; agree next-stage budget before substantive continuation. Next: freeze exact split/purge/regime rules without final-data tuning; verify API access and completeness; save source/window/count/gap/funding/specification manifest and SHA-256 hashes; implement agreed common execution and actual funding with synthetic tests; only then calculate quality. Preserve scanner rules and main; no merge. Resolve prior checkpoint findings and do not reuse old research success/cost definitions unchanged.
