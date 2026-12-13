@@ -1,5 +1,11 @@
 # WAVE evaluation decisions
 
+## 2026-12-13T13:58:18Z — sampled 5m mark-open funding approximation APPROVED
+
+Vladimir explicitly approved using the corresponding 5-minute mark candle **open as a conspicuously labeled approximation**, with uncertainty analysis and **no exact net profitability claim**. Source: member decision relayed by coordinating thread in event `evt_b6hmqtn549kcn6fq0ryb` at 2026-12-13T13:58:27.198Z. This approval does not resolve entry/exit-vs-settlement ordering, approve split/purge/embargo/regime details, authorize market replay/redownload, or make current instrument filters historical facts.
+
+A small synthetic-tested post-replay adapter for the pinned existing PR #1 harness and a safe non-numeric-exact-net summary are now saved. **Latest checkpoint: [ADAPTER-CHECKPOINT-RU.md](ADAPTER-CHECKPOINT-RU.md)**. It supersedes the sampled-mark approval question in the older CONTINUATION checkpoint, but does not claim a completed market backtest. Funding ordering stays sensitivity/unknown where unresolved; exact netPnL/win-rate claims remain blocked.
+
 ## Latest continuation — 2026-12-13, offline settlement contract
 
 Vladimir approved continuation from commit `7a8ada3` with no repeat audit or market-history download. Read this file, DATASET-REPORT.md, DATA-PROTOCOL.md, then **[CONTINUATION-2026-12-13-RU.md](CONTINUATION-2026-12-13-RU.md)** for the latest implementation status and next-session gate. The older budget/download/publication wording below is historical stage status, not evidence that acquisition is still pending: the dataset report records completed acquisition.

@@ -1,0 +1,42 @@
+{
+  "purpose": "SYNTHETIC_ONLY_POST_REPLAY_ADAPTER_NO_MARKET_RUN",
+  "parentCheckpoint": "631b5d5c5da3aeabb02078249467a6a4eed187e4",
+  "referenceCommit": "8ace9544ba17b616d08a735a55649bc9f2904392",
+  "approvalAt": "2026-12-13T13:58:18Z",
+  "approvalScope": "Conspicuously labeled sampled 5m mark-open funding approximation + uncertainty, no exact net claim",
+  "runtime": "Node.js v26.12.1",
+  "tests": {
+    "pass": 27,
+    "fail": 0,
+    "skip": 0,
+    "composition": "20 existing unit + 6 adapter contract + 1 actual pinned synthetic harness integration",
+    "newSyntaxChecks": "PASS"
+  },
+  "commands": [
+    "WAVE_PINNED_RESEARCH_ROOT=/absolute/pinned-checkout/research node --test audit/2026-12-13/scripts/settlement-accounting.test.mjs audit/2026-12-13/scripts/replay-accounting-adapter.test.mjs",
+    "node --check audit/2026-12-13/scripts/replay-accounting-adapter.mjs",
+    "node --check audit/2026-12-13/scripts/replay-accounting-adapter.test.mjs"
+  ],
+  "files": {
+    "audit/2026-12-13/scripts/replay-accounting-adapter.mjs": {
+      "sha256": "cbaab929b766d54aa3999109d0635b6196d7486b26dfc4b52e71daccad030921",
+      "bytes": 5623
+    },
+    "audit/2026-12-13/scripts/replay-accounting-adapter.test.mjs": {
+      "sha256": "ffbc0b8960be785f7614362296cf259977cc67392fb24eb1c7ff5a6a849bab96",
+      "bytes": 6063
+    },
+    "audit/2026-12-13/evidence/replay-accounting-adapter-tests.txt": {
+      "sha256": "245c636264e69a3ff1a0bf9d5ac419c8c278c9ed225f55ebe5760c4dc62a9d20",
+      "bytes": 2483
+    },
+    "docs/audit-2026-12-13/DECISIONS.md": {
+      "sha256": "f0c649c98be5af2d0878810e6d2256619596e6270c020381f85cf67e128fd369",
+      "bytes": 7555
+    },
+    "docs/audit-2026-12-13/ADAPTER-CHECKPOINT-RU.md": {
+      "sha256": "3c9558cd83a677a4fa2b47e678420ba742ed1d3429e755dc2a185cefc2418369",
+      "bytes": 11106
+    }
+  }
+}
