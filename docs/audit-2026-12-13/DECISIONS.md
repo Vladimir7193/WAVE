@@ -1,5 +1,26 @@
 # WAVE evaluation decisions
 
+## SAVE ONLY — направление следующей сессии (13.12.2026)
+
+Пользователь попросил **только сохранить и сообщить, откуда продолжить**. Источник: запрос участника, переданный координирующей веткой в событии `evt_ny1acb02pzydzhtp5w8h`, 2026-12-13T14:09:23.940Z. Исследование, новая реализация и live-наблюдение сейчас не запускались.
+
+**Последний порядок чтения на commit этого checkpoint:** `DECISIONS.md` → `ADAPTER-CHECKPOINT-RU.md` → `DATASET-REPORT.md` → `DATA-PROTOCOL.md` (все в `docs/audit-2026-12-13/`). Этот порядок заменяет старые next-session указания ниже; исторические решения и lineage сохранены. Предыдущий кодовый checkpoint: `2f04146b0ce286aa82dfb7e58d395805e5f340b4`; settlement checkpoint: `631b5d5c5da3aeabb02078249467a6a4eed187e4`; исходный обязательный набор документов был прочитан на `7a8ada38c7c6c9a9bb46626336b013b5a26b5c09`.
+
+Новое желаемое направление — максимально полный, насколько источники доступны, разбор материалов Игоря Андреева https://www.youtube.com/@igor_kripta **именно по стратегии, реализованной в сканере**, поиск пропущенных правил; затем согласованные исправления и отдельно согласованная проверка на live-свечах (winrate, стопы, прибыль и другие метрики). Исчерпывающий охват всех материалов не обещан: фиксировать доступный корпус, пробелы и ограничения.
+
+Предложенная последовательность, **пока не разрешение на исполнение**:
+1. Источники с URL/таймкодами, цитатами/краткими свидетельствами, противоречиями и недоступными фрагментами.
+2. Целевая матрица «правило из источника → существующий код → расхождение/неясность»; это сравнение стратегии, **не повторный технический аудит**.
+3. Явное согласование неоднозначных правил до изменений; сохранение baseline и synthetic tests для будущих согласованных исправлений.
+4. Только после отдельного согласования — live **paper** observation, без реальных ордеров, repaint/lookahead; cost-aware метрики с размером выборки и оговорками неопределённости, без обещания прибыли.
+
+**Открытый gate:** сначала подтвердить отдельный бюджет и запуск фазы research + mapping. Координатор предлагал новый лимит до 400 Tasklet credits только для неё, но пользователь вместо одобрения попросил сохранить. Новый бюджет/исследование **не одобрены**. Прежние ~346 recorded credits — последнее измерение предыдущей задачи и могут запаздывать; бюджет не сброшен этим checkpoint. Правки стратегии и live-run требуют отдельных разрешений. Существующие split/purge/embargo/regime детали остаются нерешёнными, ordering — UNKNOWN/sensitivity; sampled-mark approval не расширять. Не повторять аудит, не скачивать историю заново, не запускать replay/holdout tuning, не merge.
+
+### Готовый запрос для следующей сессии
+
+> Продолжим WAVE с последнего SAVE ONLY checkpoint в PR #2 (ветка `audit/revalidation-2026-12-13`). Прочитай на этом checkpoint `docs/audit-2026-12-13/DECISIONS.md` → `ADAPTER-CHECKPOINT-RU.md` → `DATASET-REPORT.md` → `DATA-PROTOCOL.md`. Сначала подтверди со мной новый отдельный бюджет (предлагалось до 400 Tasklet credits) и границы фазы исследования/сопоставления. После моего явного OK изучай доступные материалы Игоря Андреева @igor_kripta, относящиеся именно к реализованной стратегии: источники с URL/таймкодами, противоречия/пробелы, матрица правил к коду и пропущенных условий. Полный охват не обещать. Пока не меняй стратегию, не запускай live/paper или рыночный replay, не скачивай историю заново и не повторяй аудит. Неясные правила, исправления и будущий live paper-тест согласуем отдельно. Сохраняй промежуточные результаты и checkpoint в GitHub до исчерпания согласованного бюджета; без merge и реальных ордеров.
+
+
 ## 2026-12-13T13:58:18Z — sampled 5m mark-open funding approximation APPROVED
 
 Vladimir explicitly approved using the corresponding 5-minute mark candle **open as a conspicuously labeled approximation**, with uncertainty analysis and **no exact net profitability claim**. Source: member decision relayed by coordinating thread in event `evt_b6hmqtn549kcn6fq0ryb` at 2026-12-13T13:58:27.198Z. This approval does not resolve entry/exit-vs-settlement ordering, approve split/purge/embargo/regime details, authorize market replay/redownload, or make current instrument filters historical facts.
