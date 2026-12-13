@@ -1,0 +1,1 @@
+{"name":"wave-f2t-research","private":true,"type":"module","scripts":{"test":"node --test test/*.test.mjs reference/waves/test/engine.test.mjs","replay":"node src/cli.mjs"},"engines":{"node":">=22"}}

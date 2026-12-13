@@ -1,0 +1,41 @@
+
+> test
+> node --test test/*.test.mjs reference/waves/test/engine.test.mjs
+
+✔ config strict validation (1.298105ms)
+✔ bull and bear impulses symmetric (0.217996ms)
+✔ overlap, wave3 shortest, truncation and duration (0.133838ms)
+✔ ABC zigzag and depth, symmetric (0.236542ms)
+✔ candidate targets and lines reflect Pine (0.741883ms)
+✔ alternation, threshold and last same-type replacement (0.213502ms)
+✔ pivot not known before rightBars closes; timestamp records confirmation (0.887807ms)
+✔ equal highs use rightmost; simultaneous high/low skipped (0.240209ms)
+✔ Wilder ATR SMA seed and RMA recurrence (0.234976ms)
+✔ duplicate/out-of-order bars are no-ops (0.907793ms)
+✔ invalid OHLC rejected (0.185264ms)
+✔ state serialization/restart produces identical replay (1.154099ms)
+✔ closed-only early15 defaults: no wick-only trigger; true crossing emits once (0.294113ms)
+✔ early15 wick mode still only evaluated on closed supplied bar; invalidation wins (0.160023ms)
+✔ SL-first conservative handling for ambiguous candle (0.161447ms)
+✔ break even applies only next candle, not TP1 candle low (0.183317ms)
+✔ S1 signal requires crossing, risk/reward and no invalidation (0.213465ms)
+✔ F2T inclusive 4, FAIL>4, UNKNOWN and EARLY N/A; S2 ignores ABC durations (0.920059ms)
+✔ B0 exact event and final-state reproducibility, default settings frozen (282.510835ms)
+✔ appending future candles cannot change past decisions/events/state rows (291.220918ms)
+✔ all entries strictly after knownAt and confirmed pivot information (211.846265ms)
+✔ frozen candidate copies survive later pivot replacements (0.321645ms)
+✔ input gaps, duplicate bars, bad volume, missing costs fail closed (0.3191ms)
+✔ gap stop and ambiguous bar use SL first, adverse fills, fee not double counted (0.180083ms)
+✔ short symmetry and TP conservative gap cap (0.139836ms)
+✔ TIMEOUT is 250 bars after actual entry; end-of-data censored (215.337802ms)
+✔ EARLY15 no trades, no expectancy, N/A only (52.822865ms)
+✔ shadow reject never changes original state or opportunity stream (819.16454ms)
+✔ journal denied crossing uses supplied instrument tick, not absent raw bar tick (223.990505ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2231.105656

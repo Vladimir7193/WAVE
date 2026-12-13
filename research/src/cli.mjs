@@ -1,0 +1,11 @@
+import {readFileSync,mkdirSync,writeFileSync,existsSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {replay,hash} from './replay.mjs';
+const [inputPath,outPath]=process.argv.slice(2);
+if(!inputPath||!outPath)throw Error('Usage: node src/cli.mjs input.json NEW-output-directory');
+const dest=resolve(outPath);if(existsSync(dest))throw Error('Output directory exists; refusing to overwrite journal');
+const text=readFileSync(inputPath,'utf8'),result=replay(JSON.parse(text));
+mkdirSync(dest,{recursive:true});writeFileSync(dest+'/journal.jsonl',result.journal.map(x=>JSON.stringify(x)).join('\n')+'\n');
+writeFileSync(dest+'/opportunities.json',JSON.stringify(result.opportunities,null,2));
+writeFileSync(dest+'/report.json',JSON.stringify({rawInputSha256:hash(text),summary:result.summary,limitations:result.limitations},null,2));
+console.log(JSON.stringify({output:dest,rows:result.journal.length,summary:result.summary}));
