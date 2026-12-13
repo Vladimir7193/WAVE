@@ -1,0 +1,30 @@
+{
+  "baseline": "c85efc59a2de44f519701caa2c841d24282dc3ef",
+  "researchHead": "8ace9544ba17b616d08a735a55649bc9f2904392",
+  "sourceFiles": [
+    {
+      "path": "src/store.mjs",
+      "sha256": "3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead"
+    },
+    {
+      "path": "src/telegram.mjs",
+      "sha256": "0d5ad09d8cf3041acc4ecd2ebc5425590e8c39ac7e5d13e818176f3c35334ecc"
+    },
+    {
+      "path": "src/engine.mjs",
+      "sha256": "6db2b12c6a9d1a3ff7bb91f5685449ae0ff13857f8c7d2025cd373046f56ecd5"
+    },
+    {
+      "path": "src/network.mjs",
+      "sha256": "f3b0c265ad0d5676b4f4546ba91899364d9b630b7c3a4c3af7399287d5a98612"
+    },
+    {
+      "path": "src/scanner.mjs",
+      "sha256": "e7b6216bc262cf04f0667fb2f227bf483956ec13e3b43242eff962ed26c0f956"
+    },
+    {
+      "path": "Bybit-Wave-Scanner (2).zip",
+      "sha256": "55c1fd24e5f84f978ae7c201b3a09e14e10fdc0097b254c61ce4c30f60587dd0"
+    }
+  ]
+}
