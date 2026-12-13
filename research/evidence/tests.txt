@@ -1,0 +1,40 @@
+
+> test
+> node --test test/*.test.mjs reference/waves/test/engine.test.mjs
+
+✔ config strict validation (1.363587ms)
+✔ bull and bear impulses symmetric (0.213501ms)
+✔ overlap, wave3 shortest, truncation and duration (0.13014ms)
+✔ ABC zigzag and depth, symmetric (0.199382ms)
+✔ candidate targets and lines reflect Pine (0.802948ms)
+✔ alternation, threshold and last same-type replacement (0.234833ms)
+✔ pivot not known before rightBars closes; timestamp records confirmation (0.878084ms)
+✔ equal highs use rightmost; simultaneous high/low skipped (0.243661ms)
+✔ Wilder ATR SMA seed and RMA recurrence (0.422118ms)
+✔ duplicate/out-of-order bars are no-ops (0.32491ms)
+✔ invalid OHLC rejected (1.150404ms)
+✔ state serialization/restart produces identical replay (1.756585ms)
+✔ closed-only early15 defaults: no wick-only trigger; true crossing emits once (0.309499ms)
+✔ early15 wick mode still only evaluated on closed supplied bar; invalidation wins (0.135754ms)
+✔ SL-first conservative handling for ambiguous candle (0.151806ms)
+✔ break even applies only next candle, not TP1 candle low (0.183639ms)
+✔ S1 signal requires crossing, risk/reward and no invalidation (0.639199ms)
+✔ F2T inclusive 4, FAIL>4, UNKNOWN and EARLY N/A; S2 ignores ABC durations (0.924943ms)
+✔ B0 exact event and final-state reproducibility, default settings frozen (288.23208ms)
+✔ appending future candles cannot change past decisions/events/state rows (297.222564ms)
+✔ all entries strictly after knownAt and confirmed pivot information (227.419582ms)
+✔ frozen candidate copies survive later pivot replacements (0.361888ms)
+✔ input gaps, duplicate bars, bad volume, missing costs fail closed (0.308083ms)
+✔ gap stop and ambiguous bar use SL first, adverse fills, fee not double counted (0.178387ms)
+✔ short symmetry and TP conservative gap cap (0.135742ms)
+✔ TIMEOUT is 250 bars after actual entry; end-of-data censored (226.952846ms)
+✔ EARLY15 no trades, no expectancy, N/A only (53.655958ms)
+✔ shadow reject never changes original state or opportunity stream (830.768099ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2045.577947
