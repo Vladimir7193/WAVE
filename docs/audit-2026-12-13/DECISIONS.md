@@ -1,5 +1,11 @@
 # WAVE evaluation decisions
 
+## Latest continuation — 2026-12-13, offline settlement contract
+
+Vladimir approved continuation from commit `7a8ada3` with no repeat audit or market-history download. Read this file, DATASET-REPORT.md, DATA-PROTOCOL.md, then **[CONTINUATION-2026-12-13-RU.md](CONTINUATION-2026-12-13-RU.md)** for the latest implementation status and next-session gate. The older budget/download/publication wording below is historical stage status, not evidence that acquisition is still pending: the dataset report records completed acquisition.
+
+This increment adds an isolated, synthetic-tested historical-settlement/cost accounting primitive. It does NOT integrate/enable replay, approve a sampled-mark valuation or same-timestamp ordering convention, approve purge/regime details, or change scanner rules. Conditional sensitivity ranges are not fully costed net results; exact net PnL/win classification remains blocked. Original approved high-level decisions below are unchanged. No new dataset, quality metric or performance claim.
+
 ## 2026-12-13 — common research exit APPROVED
 
 Vladimir explicitly chose: «Принять 100% TP1, SL, 250 свечей» (relayed by coordinating thread `a_mhz7312jpa9gzqrjk85j`, event `evt_d9r955kjv37vf5hgcrkq`). Approved interpretation: same exit for B/F2T, 100% position at TP1 or original frozen SL, timeout at 250 bars after actual fill (entry bar index 0), no BE or partial exits. Baseline Engine signal/state/lifecycle remains unchanged; this is common shadow research execution.
