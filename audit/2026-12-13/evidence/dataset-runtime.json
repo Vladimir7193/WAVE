@@ -1,0 +1,6 @@
+{
+  "python": "3.15.1",
+  "requests": "2.34.2",
+  "platform": "Linux",
+  "no_strategy_execution": true
+}

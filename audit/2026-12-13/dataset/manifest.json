@@ -1,0 +1,141 @@
+{
+  "acquisition_finished_utc": "2026-12-13T12:46:35.065000Z",
+  "acquisition_started_utc": "2026-12-13T12:45:35.308000Z",
+  "bybit_server_time_response": {
+    "result": {
+      "timeMicro": "1797165936329482",
+      "timeNano": "1797165936329482107",
+      "timeSecond": "1797165936"
+    },
+    "retCode": 0,
+    "retExtInfo": {},
+    "retMsg": "OK",
+    "time": 1797165936329
+  },
+  "dataset_id": "bybit-linear-BTCUSDT-20251101-20261201",
+  "downloader_sha256": "21f4f7b8a73d29956ea2d05515bbcd13f4af83310a702b7348eb029b0cf34ab0",
+  "files": {
+    "clock-raw.jsonl.gz": {
+      "bytes": 229,
+      "sha256": "6ac8bdd4b5c996008fe3e268c5e4899112f9447e061dbb69cc202625b149e8f7"
+    },
+    "funding-raw.jsonl.gz": {
+      "bytes": 9802,
+      "sha256": "61437ef740538e6cacbfa8949f47386ebfbd42c8c38593165607b945233e2577"
+    },
+    "funding.csv.gz": {
+      "bytes": 7518,
+      "sha256": "dfd5cb375b21260d5075a4f90e831dcad9e5cf6713c4f1a1b5292290fd72ae34"
+    },
+    "instrument-current.json": {
+      "bytes": 1058,
+      "sha256": "f0d3de998d2d9b50b9f70ed33a7c261c05b8e2b0ecae672a32831c5097fa517f"
+    },
+    "instrument-raw.jsonl.gz": {
+      "bytes": 713,
+      "sha256": "54baa43a6f5dd50741ee6e86223117177a25e13336beab8a11534f3bfc9919a3"
+    },
+    "mark-5m.csv.gz": {
+      "bytes": 1742687,
+      "sha256": "bf145d97265ded440f9cff03a17eac4bc6e8c305c00a8782ccdc95ccf135dcca"
+    },
+    "mark-raw.jsonl.gz": {
+      "bytes": 1792712,
+      "sha256": "f13d8735f1b700114258ac7f8fc85661436faf578d32be991efba78138a919ab"
+    },
+    "trade-15m.csv.gz": {
+      "bytes": 1162258,
+      "sha256": "45e333c1bf20200ab5b27611897af3757cefed0b024fc8b042352739d80f2941"
+    },
+    "trade-5m.csv.gz": {
+      "bytes": 2930704,
+      "sha256": "d2c94305f06c3fe994667af1f59a023522df18252f386ac29bb491275a9bc329"
+    },
+    "trade-raw.jsonl.gz": {
+      "bytes": 3085412,
+      "sha256": "7ae27ff481d50ad5500f2b258e5b762ec79e5ff1beb31ca624a93c78ec89d0d8"
+    }
+  },
+  "interval": "5",
+  "limitations": [
+    "Current instrument snapshot only, no verified historical filters.",
+    "Funding rates/timestamps are historical; mark 5m open is only sampled settlement valuation proxy.",
+    "8h funding completeness check assumes fixed historical grid, not independently certified schedule.",
+    "No account fees, ticks/orderbook, exact funding charge records, signals, replay or PnL."
+  ],
+  "request_counts": {
+    "clock": 1,
+    "funding": 7,
+    "instrument": 1,
+    "mark": 114,
+    "trade": 114
+  },
+  "schema_version": 1,
+  "source": "https://api.bybit.com",
+  "source_category": "linear",
+  "source_docs": [
+    "https://bybit-exchange.github.io/docs/v5/market/kline",
+    "https://bybit-exchange.github.io/docs/v5/market/mark-kline",
+    "https://bybit-exchange.github.io/docs/v5/market/history-fund-rate",
+    "https://bybit-exchange.github.io/docs/v5/market/instrument"
+  ],
+  "symbol": "BTCUSDT",
+  "validation": {
+    "derived_15m": {
+      "complete": true,
+      "count": 37920,
+      "known_at_lag_ms": 2000,
+      "processing_lag_ms": 100
+    },
+    "funding": {
+      "complete_against_8h_diagnostic": true,
+      "count": 1185,
+      "duplicates": 0,
+      "errors": [],
+      "expected_8h_grid_count": 1185,
+      "first_utc": "2025-11-01T00:00:00Z",
+      "historical_schedule_independently_verified": false,
+      "last_utc": "2026-11-30T16:00:00Z",
+      "missing_8h_grid_ms": [],
+      "observed_interval_ms_counts": {
+        "28800000": 1184
+      },
+      "off_8h_grid_ms": [],
+      "saturated_pages": 0
+    },
+    "instrument": {
+      "funding_interval_minutes_current": 480,
+      "historical_asof_available": false,
+      "retrieved_at_utc": "2026-12-13T12:46:31.881000Z"
+    },
+    "mark": {
+      "complete": true,
+      "count": 113760,
+      "duplicates": 0,
+      "expected_count": 113760,
+      "first_open_utc": "2025-11-01T00:00:00Z",
+      "invalid_row_timestamps": [],
+      "last_open_utc": "2026-11-30T23:55:00Z",
+      "missing_count": 0,
+      "missing_timestamps_ms": [],
+      "page_count_errors": []
+    },
+    "trade": {
+      "complete": true,
+      "count": 113760,
+      "duplicates": 0,
+      "expected_count": 113760,
+      "first_open_utc": "2025-11-01T00:00:00Z",
+      "invalid_row_timestamps": [],
+      "last_open_utc": "2026-11-30T23:55:00Z",
+      "missing_count": 0,
+      "missing_timestamps_ms": [],
+      "page_count_errors": []
+    }
+  },
+  "window": {
+    "end_exclusive_utc": "2026-12-01T00:00:00Z",
+    "evaluation_start_utc": "2025-12-01T00:00:00Z",
+    "start_inclusive_utc": "2025-11-01T00:00:00Z"
+  }
+}

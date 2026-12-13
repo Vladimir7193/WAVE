@@ -1,0 +1,6 @@
+Post-acquisition offline validation, 2026-12-13 UTC. No scanner/replay/PnL.
+trade raw==normalized exact decimal strings; 113760 rows
+mark raw==normalized exact decimal strings; 113760 rows
+derived15m: all 37920 complete groups independently rechecked
+funding: 1185 timestamps all have mark5m candle open; exact settlement valuation NOT certified
+All file hashes match original acquisition manifest; no PnL or strategy executed.
