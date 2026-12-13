@@ -1,0 +1,44 @@
+KERNEL_SOCKET_DENIED: seccomp EPERM
+✔ config strict validation (1.717117ms)
+✔ bull and bear impulses symmetric (0.258593ms)
+✔ overlap, wave3 shortest, truncation and duration (0.173581ms)
+✔ ABC zigzag and depth, symmetric (0.232938ms)
+✔ candidate targets and lines reflect Pine (0.924778ms)
+✔ alternation, threshold and last same-type replacement (0.233705ms)
+✔ pivot not known before rightBars closes; timestamp records confirmation (4.13721ms)
+✔ equal highs use rightmost; simultaneous high/low skipped (0.308452ms)
+✔ Wilder ATR SMA seed and RMA recurrence (0.363294ms)
+✔ duplicate/out-of-order bars are no-ops (0.412744ms)
+✔ invalid OHLC rejected (0.203969ms)
+✔ state serialization/restart produces identical replay (3.870319ms)
+✔ closed-only early15 defaults: no wick-only trigger; true crossing emits once (0.330795ms)
+✔ early15 wick mode still only evaluated on closed supplied bar; invalidation wins (0.155784ms)
+✔ SL-first conservative handling for ambiguous candle (0.17616ms)
+✔ break even applies only next candle, not TP1 candle low (0.413122ms)
+✔ S1 signal requires crossing, risk/reward and no invalidation (0.315567ms)
+✔ kernel seccomp rejects socket capability; JS sentinel fails before any network (0.462932ms)
+✔ pinned oracle source bytes match documented SHA256 (0.692233ms)
+✔ differential every state/event on 24 seeded causal tapes and both TFs (3847.732602ms)
+✔ S2 priority trace and S1 not counterfactually released (1.364571ms)
+✔ arm-bar ENTRY survives trace with full same-bar candidate snapshot (0.54071ms)
+✔ candidate replacement, invalidation before crossing, expiry and RR/budget gates (0.751014ms)
+✔ native entry-bar blind spot, ambiguity, BE, multiple targets and timeout unchanged (1.043946ms)
+✔ prefix invariance and observer records are defensive copies (4.432228ms)
+✔ WAL restart restores all state, events and IDs; warmup emissions remain suppressed (292.293803ms)
+✔ fault append-before-write -> no lost/double logical transition (7.393164ms)
+✔ fault append-after-write -> no lost/double logical transition (5.814301ms)
+✔ fault append-after-fsync -> no lost/double logical transition (5.124138ms)
+✔ fault after-native-push -> no lost/double logical transition (5.244643ms)
+✔ gap reset censors previous sidecar and starts a new epoch (2.474985ms)
+✔ writer lock, identity, torn tail, hash and blob corruption fail closed (2.922927ms)
+✔ JSON schema rejects undefined/nonfinite data rather than silent hash changes (0.149391ms)
+✔ same-bar candidate replacement and ENTRY retain a single new observer idea ID (3.295507ms)
+✔ checkpoint adopted active state keeps stable lifecycle linkage after resume (4.024908ms)
+ℹ tests 35
+ℹ suites 0
+ℹ pass 35
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4251.858364

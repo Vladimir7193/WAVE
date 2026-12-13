@@ -1,0 +1,194 @@
+KERNEL_SOCKET_DENIED: seccomp EPERM
+✔ config strict validation (2.07812ms)
+✔ bull and bear impulses symmetric (0.244227ms)
+✔ overlap, wave3 shortest, truncation and duration (0.222024ms)
+✔ ABC zigzag and depth, symmetric (0.316979ms)
+✔ candidate targets and lines reflect Pine (1.003551ms)
+✔ alternation, threshold and last same-type replacement (0.251405ms)
+✔ pivot not known before rightBars closes; timestamp records confirmation (5.209971ms)
+✔ equal highs use rightmost; simultaneous high/low skipped (0.322592ms)
+✔ Wilder ATR SMA seed and RMA recurrence (0.350809ms)
+✔ duplicate/out-of-order bars are no-ops (0.517413ms)
+✔ invalid OHLC rejected (0.380832ms)
+✔ state serialization/restart produces identical replay (3.928535ms)
+✔ closed-only early15 defaults: no wick-only trigger; true crossing emits once (0.334883ms)
+✔ early15 wick mode still only evaluated on closed supplied bar; invalidation wins (0.164537ms)
+✔ SL-first conservative handling for ambiguous candle (0.208126ms)
+✔ break even applies only next candle, not TP1 candle low (0.190076ms)
+✔ S1 signal requires crossing, risk/reward and no invalidation (0.241784ms)
+✔ kernel seccomp rejects socket capability; JS sentinel fails before any network (0.438ms)
+✔ pinned oracle source bytes and generator are reproducible (0.612153ms)
+✔ differential every state/event on 24 seeded causal tapes and both TFs (3757.266909ms)
+✔ S2 priority trace and S1 not counterfactually released (0.7595ms)
+✖ arm-bar ENTRY survives trace with full same-bar candidate snapshot (1.68267ms)
+✖ candidate replacement, invalidation before crossing, expiry and RR/budget gates (0.581944ms)
+✔ native entry-bar blind spot, ambiguity, BE, multiple targets and timeout unchanged (1.005429ms)
+✔ prefix invariance and observer records are defensive copies (4.515688ms)
+✖ WAL restart restores all state, events and IDs; warmup emissions remain suppressed (245.525198ms)
+✖ fault append-before-write -> no lost/double logical transition (5.83275ms)
+✖ fault append-after-write -> no lost/double logical transition (5.184364ms)
+✖ fault append-after-fsync -> no lost/double logical transition (5.007361ms)
+✖ fault after-native-push -> no lost/double logical transition (4.805834ms)
+✖ gap reset censors previous sidecar and starts a new epoch (2.309636ms)
+✔ writer lock, identity, torn tail, hash and blob corruption fail closed (3.10507ms)
+✔ JSON schema rejects undefined/nonfinite data rather than silent hash changes (0.152658ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 25
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4103.893934
+
+✖ failing tests:
+
+test at test/recorder.test.mjs:54:1
+✖ arm-bar ENTRY survives trace with full same-bar candidate snapshot (1.68267ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  
+    [
+      'CANDIDATE',
+  -   'ENTRY'
+    ]
+  
+      at TestContext.<anonymous> (file:///tmp/wave-implementation/test/recorder.test.mjs:61:9)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/recorder.test.mjs:66:1
+✖ candidate replacement, invalidation before crossing, expiry and RR/budget gates (0.581944ms)
+  TypeError: Cannot read properties of null (reading 'type')
+      at TestContext.<anonymous> (file:///tmp/wave-implementation/test/recorder.test.mjs:71:92)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:974:18)
+      at Test.postRun (node:internal/test_runner/test:1542:19)
+      at Test.run (node:internal/test_runner/test:1467:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+
+test at test/recorder.test.mjs:97:1
+✖ WAL restart restores all state, events and IDs; warmup emissions remain suppressed (245.525198ms)
+  Error: ENOENT: no such file or directory, unlink '/tmp/wave-recorder-dRLUOD/writer.lock'
+      at Object.unlinkSync (node:fs:2439:11)
+      at Archive.close (file:///tmp/wave-implementation/src/archive.mjs:63:137)
+      at TestContext.<anonymous> (file:///tmp/wave-implementation/test/recorder.test.mjs:103:58)
+      at TestHook.runInAsyncScope (node:async_hooks:226:14)
+      at TestHook.run (node:internal/test_runner/test:1402:25)
+      at TestHook.run (node:internal/test_runner/test:1757:18)
+      at TestHook.run (node:internal/util:581:20)
+      at Test.runHook (node:internal/test_runner/test:1289:20)
+      at async after (node:internal/test_runner/test:1342:9)
+      at async Test.run (node:internal/test_runner/test:1428:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'unlink',
+    path: '/tmp/wave-recorder-dRLUOD/writer.lock'
+  }
+
+test at test/recorder.test.mjs:108:104
+✖ fault append-before-write -> no lost/double logical transition (5.83275ms)
+  Error: ENOENT: no such file or directory, unlink '/tmp/wave-recorder-gHFDBU/writer.lock'
+      at Object.unlinkSync (node:fs:2439:11)
+      at Archive.close (file:///tmp/wave-implementation/src/archive.mjs:63:137)
+      at TestContext.<anonymous> (file:///tmp/wave-implementation/test/recorder.test.mjs:115:104)
+      at TestHook.runInAsyncScope (node:async_hooks:226:14)
+      at TestHook.run (node:internal/test_runner/test:1402:25)
+      at TestHook.run (node:internal/test_runner/test:1757:18)
+      at TestHook.run (node:internal/util:581:20)
+      at Test.runHook (node:internal/test_runner/test:1289:20)
+      at async after (node:internal/test_runner/test:1342:9)
+      at async Test.run (node:internal/test_runner/test:1428:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'unlink',
+    path: '/tmp/wave-recorder-gHFDBU/writer.lock'
+  }
+
+test at test/recorder.test.mjs:108:104
+✖ fault append-after-write -> no lost/double logical transition (5.184364ms)
+  Error: ENOENT: no such file or directory, unlink '/tmp/wave-recorder-crpJW2/writer.lock'
+      at Object.unlinkSync (node:fs:2439:11)
+      at Archive.close (file:///tmp/wave-implementation/src/archive.mjs:63:137)
+      at TestContext.<anonymous> (file:///tmp/wave-implementation/test/recorder.test.mjs:115:104)
+      at TestHook.runInAsyncScope (node:async_hooks:226:14)
+      at TestHook.run (node:internal/test_runner/test:1402:25)
+      at TestHook.run (node:internal/test_runner/test:1757:18)
+      at TestHook.run (node:internal/util:581:20)
+      at Test.runHook (node:internal/test_runner/test:1289:20)
+      at async after (node:internal/test_runner/test:1342:9)
+      at async Test.run (node:internal/test_runner/test:1428:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'unlink',
+    path: '/tmp/wave-recorder-crpJW2/writer.lock'
+  }
+
+test at test/recorder.test.mjs:108:104
+✖ fault append-after-fsync -> no lost/double logical transition (5.007361ms)
+  Error: ENOENT: no such file or directory, unlink '/tmp/wave-recorder-Ma0NiB/writer.lock'
+      at Object.unlinkSync (node:fs:2439:11)
+      at Archive.close (file:///tmp/wave-implementation/src/archive.mjs:63:137)
+      at TestContext.<anonymous> (file:///tmp/wave-implementation/test/recorder.test.mjs:115:104)
+      at TestHook.runInAsyncScope (node:async_hooks:226:14)
+      at TestHook.run (node:internal/test_runner/test:1402:25)
+      at TestHook.run (node:internal/test_runner/test:1757:18)
+      at TestHook.run (node:internal/util:581:20)
+      at Test.runHook (node:internal/test_runner/test:1289:20)
+      at async after (node:internal/test_runner/test:1342:9)
+      at async Test.run (node:internal/test_runner/test:1428:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'unlink',
+    path: '/tmp/wave-recorder-Ma0NiB/writer.lock'
+  }
+
+test at test/recorder.test.mjs:108:104
+✖ fault after-native-push -> no lost/double logical transition (4.805834ms)
+  Error: ENOENT: no such file or directory, unlink '/tmp/wave-recorder-Jrr5Kr/writer.lock'
+      at Object.unlinkSync (node:fs:2439:11)
+      at Archive.close (file:///tmp/wave-implementation/src/archive.mjs:63:137)
+      at TestContext.<anonymous> (file:///tmp/wave-implementation/test/recorder.test.mjs:115:104)
+      at TestHook.runInAsyncScope (node:async_hooks:226:14)
+      at TestHook.run (node:internal/test_runner/test:1402:25)
+      at TestHook.run (node:internal/test_runner/test:1757:18)
+      at TestHook.run (node:internal/util:581:20)
+      at Test.runHook (node:internal/test_runner/test:1289:20)
+      at async after (node:internal/test_runner/test:1342:9)
+      at async Test.run (node:internal/test_runner/test:1428:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'unlink',
+    path: '/tmp/wave-recorder-Jrr5Kr/writer.lock'
+  }
+
+test at test/recorder.test.mjs:118:1
+✖ gap reset censors previous sidecar and starts a new epoch (2.309636ms)
+  Error: ENOENT: no such file or directory, unlink '/tmp/wave-recorder-L1swO6/writer.lock'
+      at Object.unlinkSync (node:fs:2439:11)
+      at Archive.close (file:///tmp/wave-implementation/src/archive.mjs:63:137)
+      at TestContext.<anonymous> (file:///tmp/wave-implementation/test/recorder.test.mjs:16:281)
+      at TestHook.runInAsyncScope (node:async_hooks:226:14)
+      at TestHook.run (node:internal/test_runner/test:1402:25)
+      at TestHook.run (node:internal/test_runner/test:1757:18)
+      at TestHook.run (node:internal/util:581:20)
+      at Test.runHook (node:internal/test_runner/test:1289:20)
+      at async after (node:internal/test_runner/test:1342:9)
+      at async Test.run (node:internal/test_runner/test:1428:7) {
+    errno: -2,
+    code: 'ENOENT',
+    syscall: 'unlink',
+    path: '/tmp/wave-recorder-L1swO6/writer.lock'
+  }
