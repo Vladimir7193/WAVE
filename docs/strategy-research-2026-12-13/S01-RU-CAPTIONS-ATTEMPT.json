@@ -1,0 +1,11 @@
+{
+  "videoId": "3ST1jeb3tI4",
+  "language": "ru",
+  "status": 200,
+  "length": 0,
+  "body": "",
+  "playback": {
+    "state": -1,
+    "error": "ump.spsrejectfailure"
+  }
+}

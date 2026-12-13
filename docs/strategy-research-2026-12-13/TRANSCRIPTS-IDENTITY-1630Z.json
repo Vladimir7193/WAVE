@@ -1,0 +1,109 @@
+{
+  "dateUTC": "2026-12-13",
+  "baselineAuditHead": "75515e62c8932b03e74f391ba7690d0011d4d65f",
+  "source": "User-supplied YouTranscripts TXT attachments; raw byte copies, no audio/video verification",
+  "speakerCaution": "S02 contains >> dialogue with no speaker names. Do not attribute all lines to the author.",
+  "urlMappingBasis": "Existing CORPUS.json title match only, not independent media verification",
+  "transcripts": [
+    {
+      "id": "S01",
+      "originalFilename": "Отработка_сетапа_5_волн_вверх_пробой_наклонки_и_профит_в_680_Волны_эллиотта.txt",
+      "repoPath": "docs/strategy-research-2026-12-13/S01-USER-TRANSCRIPT-RU.txt",
+      "bytes": 16273,
+      "sha256": "1ace38167dd5cab0a1859f94ab2ab4bbf99e6cf0ae4618f2c8ea46ab6884b67b",
+      "lineCountPythonSplitlines": 303,
+      "hasSegmentTimestamps": false,
+      "exactDuplicateOfExistingS01": true,
+      "saveNewCopy": false
+    },
+    {
+      "id": "S02",
+      "originalFilename": "Забрал_1500_во_время_прямого_эфира_Отработали_коррекцию_АБС_после_5_волн_вверх.txt",
+      "repoPath": "docs/strategy-research-2026-12-13/S02-USER-TRANSCRIPT-RU.txt",
+      "bytes": 8219,
+      "sha256": "d3a7860095cd639e5b653553e41347c6fa39e07ca5bbec2995fe3a525525c68b",
+      "lineCountPythonSplitlines": 166,
+      "hasSegmentTimestamps": false,
+      "exactDuplicateOfExistingS01": false,
+      "saveNewCopy": true
+    },
+    {
+      "id": "S03",
+      "originalFilename": "Работа_с_позицией_в_онлайне_пятиволновой_импульс_и_фиксация_прибыли.txt",
+      "repoPath": "docs/strategy-research-2026-12-13/S03-USER-TRANSCRIPT-RU.txt",
+      "bytes": 8963,
+      "sha256": "c2745feb1d94888540451fb070cb04967646d01e84f94f7b703a0330d30b2245",
+      "lineCountPythonSplitlines": 169,
+      "hasSegmentTimestamps": false,
+      "exactDuplicateOfExistingS01": false,
+      "saveNewCopy": true
+    }
+  ],
+  "code": {
+    "zipGitBlob": "2aabea983d390b95d19725385c8336334c1ff9fa",
+    "zipSha256": "55c1fd24e5f84f978ae7c201b3a09e14e10fdc0097b254c61ce4c30f60587dd0",
+    "engineSha256": "6db2b12c6a9d1a3ff7bb91f5685449ae0ff13857f8c7d2025cd373046f56ecd5"
+  },
+  "syntheticGeometryWitness": {
+    "notMarketReplay": true,
+    "doesNotDemonstrateEngineEntry": true,
+    "prices": [
+      100,
+      110,
+      105,
+      125,
+      115,
+      130,
+      120,
+      125,
+      110
+    ],
+    "indices": [
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80
+    ],
+    "kinds": [
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1,
+      1,
+      -1
+    ],
+    "t": [
+      0,
+      300000,
+      600000,
+      900000,
+      1200000,
+      1500000,
+      1800000,
+      2100000,
+      2400000
+    ],
+    "config": "DEFAULTS",
+    "atr": 1,
+    "armedIdx": 83,
+    "abcDirection": 1,
+    "aLength": 10,
+    "cLength": 15,
+    "cToARatio": 1.5,
+    "retracement": 0.6666666666666666,
+    "sl": 109.9,
+    "targets": [
+      130,
+      140,
+      158.54
+    ]
+  }
+}

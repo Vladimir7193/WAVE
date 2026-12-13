@@ -1,0 +1,21 @@
+test_aggregation_closed_constituents (__main__.ValidationTests.test_aggregation_closed_constituents) ... ok
+test_bad_ohlc (__main__.ValidationTests.test_bad_ohlc) ... ok
+test_conflicting_duplicate (__main__.ValidationTests.test_conflicting_duplicate) ... ok
+test_duplicate_fails_closed (__main__.ValidationTests.test_duplicate_fails_closed) ... ok
+test_exclusive_end (__main__.ValidationTests.test_exclusive_end) ... ok
+test_fixed_window_counts (__main__.ValidationTests.test_fixed_window_counts) ... ok
+test_full_signed_funding_grid (__main__.ValidationTests.test_full_signed_funding_grid) ... ok
+test_incomplete_15m_rejected (__main__.ValidationTests.test_incomplete_15m_rejected) ... ok
+test_misaligned_15m_rejected (__main__.ValidationTests.test_misaligned_15m_rejected) ... ok
+test_missing (__main__.ValidationTests.test_missing) ... ok
+test_missing_funding_not_zero (__main__.ValidationTests.test_missing_funding_not_zero) ... ok
+test_negative_volume (__main__.ValidationTests.test_negative_volume) ... ok
+test_nonfinite (__main__.ValidationTests.test_nonfinite) ... ok
+test_offgrid (__main__.ValidationTests.test_offgrid) ... ok
+test_sorting (__main__.ValidationTests.test_sorting) ... ok
+test_valid (__main__.ValidationTests.test_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.003s
+
+OK

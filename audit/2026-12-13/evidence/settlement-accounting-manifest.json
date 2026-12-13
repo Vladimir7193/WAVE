@@ -1,0 +1,38 @@
+{
+  "purpose": "OFFLINE_SYNTHETIC_ACCOUNTING_CONTRACT_ONLY_NO_MARKET_REPLAY",
+  "baseCheckpoint": "7a8ada38c7c6c9a9bb46626336b013b5a26b5c09",
+  "existingReplayReference": "8ace9544ba17b616d08a735a55649bc9f2904392",
+  "runtime": "v26.12.1",
+  "tests": {
+    "passed": 20,
+    "failed": 0,
+    "syntaxChecks": "PASS",
+    "commands": [
+      "node --test audit/2026-12-13/scripts/settlement-accounting.test.mjs",
+      "node --check audit/2026-12-13/scripts/settlement-accounting.mjs",
+      "node --check audit/2026-12-13/scripts/settlement-accounting.test.mjs"
+    ]
+  },
+  "files": {
+    "audit/2026-12-13/scripts/settlement-accounting.mjs": {
+      "sha256": "89455a300c805b1ade55fe31ad55ff796837ec573e8dd32a2fb40bb5e0d08918",
+      "bytes": 7451
+    },
+    "audit/2026-12-13/scripts/settlement-accounting.test.mjs": {
+      "sha256": "d0f86072b99a9508dfdacc4ae9ff06af7acf6b95abfee21d0bb04901c61538bf",
+      "bytes": 7658
+    },
+    "audit/2026-12-13/evidence/settlement-accounting-tests.txt": {
+      "sha256": "60cd5d4bf0a34477cabb5885751f7e21f8d421562006cb00bc6ed8a2a037f987",
+      "bytes": 1846
+    },
+    "docs/audit-2026-12-13/DECISIONS.md": {
+      "sha256": "2d3c5b6f869e37b609f103fb8d06374529c4880b20e196439bb4e520653da348",
+      "bytes": 6503
+    },
+    "docs/audit-2026-12-13/CONTINUATION-2026-12-13-RU.md": {
+      "sha256": "dbfc8495f995193a4cf50a9a1d447c5aa6007a8ef7bcad3573a6d9994c05a3d9",
+      "bytes": 10950
+    }
+  }
+}

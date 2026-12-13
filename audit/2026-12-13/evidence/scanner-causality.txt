@@ -1,0 +1,5 @@
+PASS cold historical path reaches exact Engine state but suppresses ALL warmup journal events
+PASS warm catchup journals exact newly visible Engine events; restart equals continuous state/events
+PASS future suffix leaves previously recorded events byte-identical; Telegram disabled
+PASS historical candle gap fails closed and deletes partial Engine
+LIMITATION: fabricated 4000-bar fixture, NOT missing 200 market candles, NOT performance evidence
