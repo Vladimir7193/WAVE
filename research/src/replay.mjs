@@ -105,7 +105,7 @@ export function replay(raw){
    const d=s.dir,t=triggerAt(s,engine.idx,DEFAULTS),pt=triggerAt(s,engine.idx-1,DEFAULTS);
    if(d*(b.c-t)>(engine.atr??0)*DEFAULTS.breakoutATR&&d*(prev.c-pt)<=prevATR*DEFAULTS.breakoutATR){
     const risk=d*(b.c-s.sl),reward=d*(s.targets[0]-b.c),rr=risk>0?reward/risk:-1,budgetOK=!DEFAULTS.dailyLimit||(engine.dayEntries<DEFAULTS.maxDayEntries&&engine.dayRiskUsed+DEFAULTS.riskPct<=DEFAULTS.dayRiskBudget+.000001);
-    write('BASELINE_CROSS_REJECTED',{...timing,setupId:key(s),structure:s,reasons:[...(!(risk>(b.tickSize??0))?['RISK_TOO_SMALL']:[]),...(reward<=0?['NO_REWARD']:[]),...(rr<DEFAULTS.minRR?['MIN_RR']:[]),...(!budgetOK?['DAILY_BUDGET']:[])],risk,reward,rr});
+    write('BASELINE_CROSS_REJECTED',{...timing,setupId:key(s),structure:s,reasons:[...(!(risk>c.tickSize)?['RISK_TOO_SMALL']:[]),...(reward<=0?['NO_REWARD']:[]),...(rr<DEFAULTS.minRR?['MIN_RR']:[]),...(!budgetOK?['DAILY_BUDGET']:[])],risk,reward,rr});
    }
   }
   write('BAR_STATE',{...timing,index:idx,bar:b,pivots:engine.pivots,candidate:engine.candidate,active:engine.active,early:engine.early,status:engine.status,day:engine.day,dayEntries:engine.dayEntries,dayRiskUsed:engine.dayRiskUsed});

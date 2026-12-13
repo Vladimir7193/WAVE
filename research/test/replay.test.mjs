@@ -45,3 +45,11 @@ test('TIMEOUT is 250 bars after actual entry; end-of-data censored',()=>{
 });
 test('EARLY15 no trades, no expectancy, N/A only',()=>{const r=replay(fixture(1000,15));assert.equal(r.opportunities.length,0);assert(r.journal.filter(x=>x.type==='F2T_DECISION').every(x=>x.filter.status==='NOT_APPLICABLE'));});
 test('shadow reject never changes original state or opportunity stream',()=>{const r=replay(fixture(15000));assert(r.opportunities.some(x=>x.filter.status==='FAIL'));assert(r.opportunities.every(x=>x.trade.status));assert.equal(r.summary.S1.opportunities+r.summary.S2.opportunities,r.opportunities.length);});
+
+test('journal denied crossing uses supplied instrument tick, not absent raw bar tick',()=>{
+ const input=fixture(4000);input.execution={...input.execution,tickSize:10};
+ const r=replay(input),denied=r.journal.filter(x=>x.type==='BASELINE_CROSS_REJECTED');
+ const onlyTick=denied.filter(x=>x.risk>0&&x.risk<=10&&x.reward>0&&x.rr>=DEFAULTS.minRR&&x.reasons.length===1&&x.reasons[0]==='RISK_TOO_SMALL');
+ assert(onlyTick.length>0,'must exercise actual baseline denial with tick-only reason');
+ for(const row of denied.filter(x=>x.risk>0&&x.risk<=10))assert(row.reasons.includes('RISK_TOO_SMALL'));
+});
