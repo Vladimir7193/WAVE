@@ -1,0 +1,19 @@
+{
+  "commit": "22f6cfb1bd2377926a0a995636a58f31ae982196",
+  "git_blob_text_files_verified": 37,
+  "sha256_manifest_entries_verified": 24,
+  "source_zip_sha256": "55c1fd24e5f84f978ae7c201b3a09e14e10fdc0097b254c61ce4c30f60587dd0",
+  "baseline_zip_matches": [
+    "engine.mjs",
+    "scanner.mjs",
+    "store.mjs"
+  ],
+  "original_tests": {
+    "pass": 39,
+    "fail": 0,
+    "kernel_socket_probe": "EPERM"
+  },
+  "node": "v26.12.1",
+  "python": "3.15.1",
+  "normalization_sha256": "44125b7719b4e10d2f7dd0ded522dc0c1262932d614b166c834f327154204974"
+}

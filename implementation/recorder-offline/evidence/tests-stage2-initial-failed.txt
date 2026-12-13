@@ -1,0 +1,85 @@
+KERNEL_SOCKET_DENIED: seccomp EPERM
+✔ config strict validation (1.644343ms)
+✔ bull and bear impulses symmetric (0.204667ms)
+✔ overlap, wave3 shortest, truncation and duration (0.118952ms)
+✔ ABC zigzag and depth, symmetric (0.201313ms)
+✔ candidate targets and lines reflect Pine (1.778627ms)
+✔ alternation, threshold and last same-type replacement (0.245364ms)
+✔ pivot not known before rightBars closes; timestamp records confirmation (1.051922ms)
+✔ equal highs use rightmost; simultaneous high/low skipped (0.233259ms)
+✔ Wilder ATR SMA seed and RMA recurrence (0.268743ms)
+✔ duplicate/out-of-order bars are no-ops (0.310798ms)
+✔ invalid OHLC rejected (0.161188ms)
+✔ state serialization/restart produces identical replay (2.073138ms)
+✔ closed-only early15 defaults: no wick-only trigger; true crossing emits once (0.315084ms)
+✔ early15 wick mode still only evaluated on closed supplied bar; invalidation wins (0.141302ms)
+✔ SL-first conservative handling for ambiguous candle (0.162186ms)
+✔ break even applies only next candle, not TP1 candle low (0.181056ms)
+✔ S1 signal requires crossing, risk/reward and no invalidation (0.239095ms)
+✔ allocation-only Scanner adapter is reproducible and normalization is byte-pinned (0.739304ms)
+✔ raw exact bytes precede parse; last eligible duplicate wins without OHLC tightening (4.709157ms)
+✖ real Scanner cold/catchup/scheduler skip match stock state/events/health at both TFs (14.884585ms)
+✔ actual Scanner.record freshness boundaries and duplicate return are archived (4.563622ms)
+✔ malformed JSON captured before failure; no subsequent pipeline processing (2.634691ms)
+✖ Scanner gap deletes native series exactly as stock; coverage fails UNKNOWN and stops (3.265003ms)
+✔ frozen eligibility boundary is inclusive +2000 and missing universe cannot report complete (1.230608ms)
+✔ kernel seccomp rejects socket capability; JS sentinel fails before any network (0.324118ms)
+✔ pinned oracle source bytes match documented SHA256 (0.283299ms)
+✔ differential every state/event on 24 seeded causal tapes and both TFs (3900.302538ms)
+✔ S2 priority trace and S1 not counterfactually released (1.056195ms)
+✔ arm-bar ENTRY survives trace with full same-bar candidate snapshot (0.492864ms)
+✔ candidate replacement, invalidation before crossing, expiry and RR/budget gates (2.578853ms)
+✔ native entry-bar blind spot, ambiguity, BE, multiple targets and timeout unchanged (0.971564ms)
+✔ prefix invariance and observer records are defensive copies (4.258408ms)
+✔ WAL restart restores all state, events and IDs; warmup emissions remain suppressed (238.855381ms)
+✔ fault append-before-write -> no lost/double logical transition (6.007294ms)
+✔ fault append-after-write -> no lost/double logical transition (5.178059ms)
+✔ fault append-after-fsync -> no lost/double logical transition (4.518263ms)
+✔ fault after-native-push -> no lost/double logical transition (4.616463ms)
+✔ gap reset censors previous sidecar and starts a new epoch (2.044484ms)
+✔ writer lock, identity, torn tail, hash and blob corruption fail closed (2.815495ms)
+✔ JSON schema rejects undefined/nonfinite data rather than silent hash changes (0.213725ms)
+✔ same-bar candidate replacement and ENTRY retain a single new observer idea ID (3.484724ms)
+✔ checkpoint adopted active state keeps stable lifecycle linkage after resume (3.45448ms)
+✔ invalid native OHLC is rejected before WAL and cannot poison reopen (4.746725ms)
+✔ exported checkpoint config is a defensive copy (0.980549ms)
+✔ EARLY15 adopted state retains separate stable identity through restart and breakout (3.243899ms)
+✔ EARLY15 actual arm, invalidation and expiry hooks preserve oracle (0.585118ms)
+ℹ tests 46
+ℹ suites 0
+ℹ pass 44
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4288.986978
+
+✖ failing tests:
+
+test at test/offline-pipeline.test.mjs:40:1
+✖ real Scanner cold/catchup/scheduler skip match stock state/events/health at both TFs (14.884585ms)
+  Error: NOT_JSON
+      at sorted (file:///tmp/wave-offline/implementation/recorder-offline/src/archive.mjs:6:419)
+      at file:///tmp/wave-offline/implementation/recorder-offline/src/archive.mjs:6:395
+      at Array.map (<anonymous>)
+      at sorted (file:///tmp/wave-offline/implementation/recorder-offline/src/archive.mjs:6:327)
+      at canonical (file:///tmp/wave-offline/implementation/recorder-offline/src/archive.mjs:7:24)
+      at digest (file:///tmp/wave-offline/implementation/recorder-offline/src/archive.mjs:9:56)
+      at engine.push (file:///tmp/wave-offline/implementation/recorder-offline/src/offline-pipeline.mjs:53:134)
+      at Scanner.sync (file:///tmp/wave-offline/implementation/recorder-offline/src/scanner-offline.mjs:21:244)
+      at async OfflinePipeline.sync (file:///tmp/wave-offline/implementation/recorder-offline/src/offline-pipeline.mjs:73:66)
+      at async TestContext.<anonymous> (file:///tmp/wave-offline/implementation/recorder-offline/test/offline-pipeline.test.mjs:48:30)
+
+test at test/offline-pipeline.test.mjs:81:1
+✖ Scanner gap deletes native series exactly as stock; coverage fails UNKNOWN and stops (3.265003ms)
+  Error: NOT_JSON
+      at sorted (file:///tmp/wave-offline/implementation/recorder-offline/src/archive.mjs:6:419)
+      at file:///tmp/wave-offline/implementation/recorder-offline/src/archive.mjs:6:395
+      at Array.map (<anonymous>)
+      at sorted (file:///tmp/wave-offline/implementation/recorder-offline/src/archive.mjs:6:327)
+      at canonical (file:///tmp/wave-offline/implementation/recorder-offline/src/archive.mjs:7:24)
+      at digest (file:///tmp/wave-offline/implementation/recorder-offline/src/archive.mjs:9:56)
+      at engine.push (file:///tmp/wave-offline/implementation/recorder-offline/src/offline-pipeline.mjs:53:134)
+      at Scanner.sync (file:///tmp/wave-offline/implementation/recorder-offline/src/scanner-offline.mjs:21:244)
+      at async OfflinePipeline.sync (file:///tmp/wave-offline/implementation/recorder-offline/src/offline-pipeline.mjs:73:66)
+      at async TestContext.<anonymous> (file:///tmp/wave-offline/implementation/recorder-offline/test/offline-pipeline.test.mjs:83:3)

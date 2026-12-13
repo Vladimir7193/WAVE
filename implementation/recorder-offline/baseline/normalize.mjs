@@ -1,0 +1,1 @@
+export function normalizeKlines(list,tf,serverTime){const step=tf*60000,map=new Map();for(const x of list){const [t,o,h,l,c,v]=x.map(Number);if(t+step+2000<=serverTime&&[t,o,h,l,c,v].every(Number.isFinite)&&t%step===0)map.set(t,{t,o,h,l,c,v,tf});}return [...map.values()].sort((a,b)=>a.t-b.t);}

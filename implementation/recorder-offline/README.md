@@ -45,3 +45,7 @@ Use fresh archives only. This corrected prototype does not promise transparent r
 ## Next checkpoint, only after this one is actually saved
 
 Read the latest GitHub head/STOP and preserve foreign changes. Continue on this separate implementation branch, without changing signals. Next bounded work: wire the real Scanner paths to a fake offline public transport, preserve baseline normalization selection, capture exact synthetic raw response bytes and rejected/duplicate/conflicting rows, then reconcile cold/catchup/gap/reset/universe and freeze-watermark coverage. Prove Scanner decisions and native full-state/events match the oracle. Add pressure/rotation/recovery tests in later small checkpoints. Do not start market access or notifications. Production policy and a separate observation permission remain required.
+
+## Bounded continuation checkpoint 2 (offline harness only)
+
+See `docs/STOP-CHECKPOINT-2-RU.md` before continuing. Adds a reproducible allocation-only Scanner adapter, canned-byte fake public transport/raw diagnostics and conservative synthetic push-layer coverage. Baseline and original Recorder core stay unchanged. This is **not** complete Recorder/WAL/recovery/universe integration or observation readiness; new diagnostic archives must not be resumed by the original Recorder. The earlier original core limits above still apply except that a bounded Scanner harness now exists. New evidence logs distinguish initial failed experiments from final verification.
