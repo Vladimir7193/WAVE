@@ -1,0 +1,587 @@
+{
+  "schema": "WAVE_READONLY_REVALIDATION_PR4_V1",
+  "checked_at_utc": "2026-12-13T18:27:32.858Z",
+  "prepublication_head_recheck_date_utc": "2026-12-13",
+  "checked_commit": "0ab4ba0e415319ba47fca466d49a32009908dfb4",
+  "scope": "Read-only byte/hash verification of all 35 implementation/recorder-offline files and original source ZIP at the fixed PR4 SHA; not a semantic review or test run.",
+  "tests_run": false,
+  "repository_code_executed": false,
+  "ci_checks_queried": false,
+  "market_proxy_youtube_notifications_trading_used": false,
+  "secrets_received_or_saved": false,
+  "followup_requires_separate_agreement": true,
+  "publication_scope": "Documentation/evidence only; README and STOP instructions unchanged.",
+  "heads": {
+    "main": "c85efc59a2de44f519701caa2c841d24282dc3ef",
+    "audit/revalidation-2026-12-13": "b9dbffe1e1c5882a69fc93bc02a25a3b1d7fc2f3",
+    "implementation/recorder-offline-2026-12-13": "22f6cfb1bd2377926a0a995636a58f31ae982196",
+    "implementation/recorder-scanner-offline-checkpoint2-2026-12-13": "0ab4ba0e415319ba47fca466d49a32009908dfb4",
+    "research/f2t-causal-replay": "8ace9544ba17b616d08a735a55649bc9f2904392"
+  },
+  "pr4": {
+    "number": 4,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "review_status": "NO_REVIEWS",
+    "base_sha": "22f6cfb1bd2377926a0a995636a58f31ae982196",
+    "head_sha": "0ab4ba0e415319ba47fca466d49a32009908dfb4"
+  },
+  "compare_pr3_to_pr4": {
+    "ahead": 1,
+    "behind": 0,
+    "changed_files": 12,
+    "files_truncated": false
+  },
+  "compare_main_to_pr4": {
+    "ahead": 28,
+    "behind": 0,
+    "merge_base": "c85efc59a2de44f519701caa2c841d24282dc3ef",
+    "files_truncated": false
+  },
+  "blob_check": {
+    "checked": 36,
+    "matched": 36,
+    "files": [
+      {
+        "path": "implementation/recorder-offline/README.md",
+        "size": 6524,
+        "expectedBlob": "1c7c1a43d44d24d5a06cde32cb43aec95df0ab0d",
+        "actualBlob": "1c7c1a43d44d24d5a06cde32cb43aec95df0ab0d",
+        "blobMatch": true,
+        "sha256": "1bc058401af972171fd3a8f016df98daade924fc2e6718208588b274e1fa9ade"
+      },
+      {
+        "path": "implementation/recorder-offline/SHA256SUMS.txt",
+        "size": 3135,
+        "expectedBlob": "72db4bd37223da57e7b64257866eafb34eeee772",
+        "actualBlob": "72db4bd37223da57e7b64257866eafb34eeee772",
+        "blobMatch": true,
+        "sha256": "4b63105bf731c6166fe2409b4bc875243903ebb532cd8a29744bed97d67da988"
+      },
+      {
+        "path": "implementation/recorder-offline/baseline/engine.mjs",
+        "size": 9539,
+        "expectedBlob": "702332d86324f1f0967192b56f1c61f2f3f47ecd",
+        "actualBlob": "702332d86324f1f0967192b56f1c61f2f3f47ecd",
+        "blobMatch": true,
+        "sha256": "6db2b12c6a9d1a3ff7bb91f5685449ae0ff13857f8c7d2025cd373046f56ecd5"
+      },
+      {
+        "path": "implementation/recorder-offline/baseline/normalize.mjs",
+        "size": 295,
+        "expectedBlob": "1fdc70b4f8d3f58b4f27c552b49cef04b205a796",
+        "actualBlob": "1fdc70b4f8d3f58b4f27c552b49cef04b205a796",
+        "blobMatch": true,
+        "sha256": "44125b7719b4e10d2f7dd0ded522dc0c1262932d614b166c834f327154204974"
+      },
+      {
+        "path": "implementation/recorder-offline/baseline/scanner.mjs",
+        "size": 7190,
+        "expectedBlob": "fefe7c7bb343bd74109a78c0e1fc168bcf87e52c",
+        "actualBlob": "fefe7c7bb343bd74109a78c0e1fc168bcf87e52c",
+        "blobMatch": true,
+        "sha256": "e7b6216bc262cf04f0667fb2f227bf483956ec13e3b43242eff962ed26c0f956"
+      },
+      {
+        "path": "implementation/recorder-offline/baseline/store.mjs",
+        "size": 1355,
+        "expectedBlob": "ff6f38913bb83926f0691e19edd14e8ea9ecbe5a",
+        "actualBlob": "ff6f38913bb83926f0691e19edd14e8ea9ecbe5a",
+        "blobMatch": true,
+        "sha256": "3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead"
+      },
+      {
+        "path": "implementation/recorder-offline/docs/STOP-CHECKPOINT-1-RU.md",
+        "size": 5867,
+        "expectedBlob": "88c4b0d1ccc71b66b373144d7461fb2b31c72598",
+        "actualBlob": "88c4b0d1ccc71b66b373144d7461fb2b31c72598",
+        "blobMatch": true,
+        "sha256": "fa19c09651826adbeb5d32d2696d526a58cddf249e50b28da685df5d622be92f"
+      },
+      {
+        "path": "implementation/recorder-offline/docs/STOP-CHECKPOINT-2-RU.md",
+        "size": 5598,
+        "expectedBlob": "281c8164a4b9650fd725447356ca563c58e27130",
+        "actualBlob": "281c8164a4b9650fd725447356ca563c58e27130",
+        "blobMatch": true,
+        "sha256": "1967d4e81e470a4af44e0c1707587c1f075686d181bd6b187f48f2cb6223fcee"
+      },
+      {
+        "path": "implementation/recorder-offline/evidence/engine-instrumentation.patch",
+        "size": 9315,
+        "expectedBlob": "77dfd615856aafecdcadeb9f3428914191e4681d",
+        "actualBlob": "77dfd615856aafecdcadeb9f3428914191e4681d",
+        "blobMatch": true,
+        "sha256": "265ce40d6040a4c9af51b03f8fd31c682f83d5c244f52abdd9288e6a832e7a6a"
+      },
+      {
+        "path": "implementation/recorder-offline/evidence/fix-review.md",
+        "size": 2991,
+        "expectedBlob": "e78143d28d8e42dbc26a278f4a3c4ddd92bc4e3b",
+        "actualBlob": "e78143d28d8e42dbc26a278f4a3c4ddd92bc4e3b",
+        "blobMatch": true,
+        "sha256": "5bfc973055472e9d4bf73e11d90db1a6f93f81b03705e3f0db8f30d4dc976717"
+      },
+      {
+        "path": "implementation/recorder-offline/evidence/independent-review.md",
+        "size": 6674,
+        "expectedBlob": "c73e2364ee9a958b756b01bc4264be2b709141c2",
+        "actualBlob": "c73e2364ee9a958b756b01bc4264be2b709141c2",
+        "blobMatch": true,
+        "sha256": "6223211376a8f123c859fb4d5a71ed27ace413c55e9d14a4f396fd44752faf72"
+      },
+      {
+        "path": "implementation/recorder-offline/evidence/postpublication-verification.json",
+        "size": 547,
+        "expectedBlob": "d8d3b896b40ce90466be75a668aec1607b2960f9",
+        "actualBlob": "d8d3b896b40ce90466be75a668aec1607b2960f9",
+        "blobMatch": true,
+        "sha256": "84896eff9865d2a9086894ba4a63d93e25b2bd0b049c823bb924e235de8a7f62"
+      },
+      {
+        "path": "implementation/recorder-offline/evidence/provenance-revalidation.json",
+        "size": 873,
+        "expectedBlob": "0d5621555a3aee0a015cd620d13da76a5ce6200d",
+        "actualBlob": "0d5621555a3aee0a015cd620d13da76a5ce6200d",
+        "blobMatch": true,
+        "sha256": "6ff22b7f481997459b5dd207dd1db113388f0b1ce22b4b07af7f518afaa36d57"
+      },
+      {
+        "path": "implementation/recorder-offline/evidence/tests-checkpoint-1.txt",
+        "size": 2832,
+        "expectedBlob": "d987d819c4e78fb47c4212861204c0a07cfdf9a5",
+        "actualBlob": "d987d819c4e78fb47c4212861204c0a07cfdf9a5",
+        "blobMatch": true,
+        "sha256": "b7d343d7ae4dc950ce4751c36e6fece42a4f1ce8d3a7bae37ab3121da1b6f5c2"
+      },
+      {
+        "path": "implementation/recorder-offline/evidence/tests-fixed.txt",
+        "size": 3173,
+        "expectedBlob": "a53727402c2cd2cc35802480f44c6c0192311ec8",
+        "actualBlob": "a53727402c2cd2cc35802480f44c6c0192311ec8",
+        "blobMatch": true,
+        "sha256": "f5b23155b07cbf3283d24d52fa6e1ff329f9565099641c9a527e89a4179ba66a"
+      },
+      {
+        "path": "implementation/recorder-offline/evidence/tests-initial.txt",
+        "size": 1633,
+        "expectedBlob": "ec5545ecc0b171c0c2c3b4e6528f0c1541bc3ed4",
+        "actualBlob": "ec5545ecc0b171c0c2c3b4e6528f0c1541bc3ed4",
+        "blobMatch": true,
+        "sha256": "f0f14c3509445d780a462b96612946190dcb09c23471433415b9c612939270f0"
+      },
+      {
+        "path": "implementation/recorder-offline/evidence/tests-postpublication.txt",
+        "size": 3159,
+        "expectedBlob": "b8a930d017820dab361a290e2d2be4bad98c0a30",
+        "actualBlob": "b8a930d017820dab361a290e2d2be4bad98c0a30",
+        "blobMatch": true,
+        "sha256": "a8101616fdac1aad0be86d1d464591a4427e7949a89bd69967fd014e48e58e73"
+      },
+      {
+        "path": "implementation/recorder-offline/evidence/tests-revalidation.txt",
+        "size": 2831,
+        "expectedBlob": "f32ea1e63896622c3ef1d43f830cb0c74c504f7b",
+        "actualBlob": "f32ea1e63896622c3ef1d43f830cb0c74c504f7b",
+        "blobMatch": true,
+        "sha256": "e2bcc2fb2bfb2d4cebe71597f2db4e68c57ffd3ed026eec6a6a9959e8c6e076c"
+      },
+      {
+        "path": "implementation/recorder-offline/evidence/tests-second.txt",
+        "size": 10106,
+        "expectedBlob": "0209d4287b95e1efbf103331a8c1f90e5dcdd2e3",
+        "actualBlob": "0209d4287b95e1efbf103331a8c1f90e5dcdd2e3",
+        "blobMatch": true,
+        "sha256": "e43e460699ea959e744f888d5d62b1171643ca8ad7e97713b6c866e99c863f02"
+      },
+      {
+        "path": "implementation/recorder-offline/evidence/tests-stage2-initial-failed.txt",
+        "size": 6203,
+        "expectedBlob": "61f214d0c41b1f8fb591804d3d443671045458fe",
+        "actualBlob": "61f214d0c41b1f8fb591804d3d443671045458fe",
+        "blobMatch": true,
+        "sha256": "a6f8a5d4a17f1a44d4b4b1d2b64a33c035594387bd65fccdda4ded2e916f0918"
+      },
+      {
+        "path": "implementation/recorder-offline/evidence/tests-stage2.txt",
+        "size": 3862,
+        "expectedBlob": "8619cbe993dd2a3c43258aaf25f8eff39edbc74a",
+        "actualBlob": "8619cbe993dd2a3c43258aaf25f8eff39edbc74a",
+        "blobMatch": true,
+        "sha256": "9057c7fcdd356469636374dc66e2b4ac4a9f5849199fb57322367c93543c09cb"
+      },
+      {
+        "path": "implementation/recorder-offline/evidence/tests-third.txt",
+        "size": 2642,
+        "expectedBlob": "75c2474e419da52b3785972fbbca9c21e6f1b225",
+        "actualBlob": "75c2474e419da52b3785972fbbca9c21e6f1b225",
+        "blobMatch": true,
+        "sha256": "1a36e1cb876cfc734448fb705150a88f1ddb60b285fa2cc6f671e7e32a5f351c"
+      },
+      {
+        "path": "implementation/recorder-offline/src/archive.mjs",
+        "size": 5053,
+        "expectedBlob": "455ca70970570c757dfb788bb6a425f0366074b8",
+        "actualBlob": "455ca70970570c757dfb788bb6a425f0366074b8",
+        "blobMatch": true,
+        "sha256": "fec1c0fde05c6fab8b1a07f40f274ad4fcd32ea5568f6a717c491bd7d2015dd9"
+      },
+      {
+        "path": "implementation/recorder-offline/src/engine.mjs",
+        "size": 11257,
+        "expectedBlob": "a2d4bc88ea48ebf62b45303e8762b8450c6132aa",
+        "actualBlob": "a2d4bc88ea48ebf62b45303e8762b8450c6132aa",
+        "blobMatch": true,
+        "sha256": "1f992a06cebd2348fff3f5e020c0ea199ddde03022393076c06ed0373af97376"
+      },
+      {
+        "path": "implementation/recorder-offline/src/offline-pipeline.mjs",
+        "size": 7389,
+        "expectedBlob": "6f4641f71eccbb167279cf63a2cb14fc7431a019",
+        "actualBlob": "6f4641f71eccbb167279cf63a2cb14fc7431a019",
+        "blobMatch": true,
+        "sha256": "0b8b5eab40e79f7e28986e990f953a6a7dcbf1c57c3d829848113224a3cdac8d"
+      },
+      {
+        "path": "implementation/recorder-offline/src/recorder.mjs",
+        "size": 7472,
+        "expectedBlob": "edaa75d324564c6245c519f0f2aa6ec4af29d0f1",
+        "actualBlob": "edaa75d324564c6245c519f0f2aa6ec4af29d0f1",
+        "blobMatch": true,
+        "sha256": "f947766678a21b2e712c770f6627d6aacfba4c86d979c5a2a99e9d0e64ee0b8d"
+      },
+      {
+        "path": "implementation/recorder-offline/src/scanner-offline.mjs",
+        "size": 7429,
+        "expectedBlob": "2f3ac2b4a21bf0662aee7ab0301cf688bdeb1190",
+        "actualBlob": "2f3ac2b4a21bf0662aee7ab0301cf688bdeb1190",
+        "blobMatch": true,
+        "sha256": "47784922316cd186bef076f05a4c39210fac4c9c85adc0c48211e2d54cd9ca8e"
+      },
+      {
+        "path": "implementation/recorder-offline/src/store.mjs",
+        "size": 1355,
+        "expectedBlob": "ff6f38913bb83926f0691e19edd14e8ea9ecbe5a",
+        "actualBlob": "ff6f38913bb83926f0691e19edd14e8ea9ecbe5a",
+        "blobMatch": true,
+        "sha256": "3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead"
+      },
+      {
+        "path": "implementation/recorder-offline/test/baseline-engine.test.mjs",
+        "size": 6266,
+        "expectedBlob": "848e9470ffc5d153b16cc74d82e9f3a361d9f8c5",
+        "actualBlob": "848e9470ffc5d153b16cc74d82e9f3a361d9f8c5",
+        "blobMatch": true,
+        "sha256": "eb2706396349a0752c50e307c3abeb46cf9dfdfaa95e2e8dc556efbab51d9e14"
+      },
+      {
+        "path": "implementation/recorder-offline/test/offline-pipeline.test.mjs",
+        "size": 9629,
+        "expectedBlob": "9bdb155ea3d5e32157aeaa90b520be4857d05aed",
+        "actualBlob": "9bdb155ea3d5e32157aeaa90b520be4857d05aed",
+        "blobMatch": true,
+        "sha256": "e0419e76ac6821b4dcfb4d0c255bf948c9c46f77bf3901dfa1d2a72c81657a56"
+      },
+      {
+        "path": "implementation/recorder-offline/test/recorder.test.mjs",
+        "size": 16411,
+        "expectedBlob": "c08ccdc92028812a2a4f314bb8ec14c815f2cc18",
+        "actualBlob": "c08ccdc92028812a2a4f314bb8ec14c815f2cc18",
+        "blobMatch": true,
+        "sha256": "88392172c50db30891417aff847529f6c8c951686cec250f0c5d827b25834791"
+      },
+      {
+        "path": "implementation/recorder-offline/tools/deny-network.mjs",
+        "size": 792,
+        "expectedBlob": "74757eb2c2f2810a2c42e4cb327fca1a137f93cc",
+        "actualBlob": "74757eb2c2f2810a2c42e4cb327fca1a137f93cc",
+        "blobMatch": true,
+        "sha256": "524e31b5f68b27839b50e24b676f4a3aa41f86efbc6e0733b53a993621f3e315"
+      },
+      {
+        "path": "implementation/recorder-offline/tools/generate-scanner-offline.py",
+        "size": 980,
+        "expectedBlob": "961eae69802ccc2976b0668d7c8492a2b8a3a3b4",
+        "actualBlob": "961eae69802ccc2976b0668d7c8492a2b8a3a3b4",
+        "blobMatch": true,
+        "sha256": "f7076d8345ba2578f3b32a2680c72741045f242682dc93eae44ab10aa688be25"
+      },
+      {
+        "path": "implementation/recorder-offline/tools/instrument-engine.py",
+        "size": 3238,
+        "expectedBlob": "6500371ecf31c9623fe280fd4de82942c84cb55f",
+        "actualBlob": "6500371ecf31c9623fe280fd4de82942c84cb55f",
+        "blobMatch": true,
+        "sha256": "dff4707025f1c0c28471944500c1bf7fffed67162e6c1615ab3dc286c2609812"
+      },
+      {
+        "path": "implementation/recorder-offline/tools/no-egress.py",
+        "size": 1716,
+        "expectedBlob": "1e24179ac67d7baaf62225083ab0c5e09c36a2be",
+        "actualBlob": "1e24179ac67d7baaf62225083ab0c5e09c36a2be",
+        "blobMatch": true,
+        "sha256": "84c7ac8437bf26076a54653c9f923f64096945f5635df4730a50cb69ed11e676"
+      },
+      {
+        "path": "Bybit-Wave-Scanner (2).zip",
+        "size": 38196,
+        "expectedBlob": "2aabea983d390b95d19725385c8336334c1ff9fa",
+        "actualBlob": "2aabea983d390b95d19725385c8336334c1ff9fa",
+        "blobMatch": true,
+        "sha256": "55c1fd24e5f84f978ae7c201b3a09e14e10fdc0097b254c61ce4c30f60587dd0"
+      }
+    ]
+  },
+  "source_manifest_check": {
+    "path": "implementation/recorder-offline/SHA256SUMS.txt",
+    "checked": 34,
+    "matched": 34,
+    "entries": [
+      {
+        "path": "README.md",
+        "expected": "1bc058401af972171fd3a8f016df98daade924fc2e6718208588b274e1fa9ade",
+        "actual": "1bc058401af972171fd3a8f016df98daade924fc2e6718208588b274e1fa9ade",
+        "match": true
+      },
+      {
+        "path": "baseline/engine.mjs",
+        "expected": "6db2b12c6a9d1a3ff7bb91f5685449ae0ff13857f8c7d2025cd373046f56ecd5",
+        "actual": "6db2b12c6a9d1a3ff7bb91f5685449ae0ff13857f8c7d2025cd373046f56ecd5",
+        "match": true
+      },
+      {
+        "path": "baseline/normalize.mjs",
+        "expected": "44125b7719b4e10d2f7dd0ded522dc0c1262932d614b166c834f327154204974",
+        "actual": "44125b7719b4e10d2f7dd0ded522dc0c1262932d614b166c834f327154204974",
+        "match": true
+      },
+      {
+        "path": "baseline/scanner.mjs",
+        "expected": "e7b6216bc262cf04f0667fb2f227bf483956ec13e3b43242eff962ed26c0f956",
+        "actual": "e7b6216bc262cf04f0667fb2f227bf483956ec13e3b43242eff962ed26c0f956",
+        "match": true
+      },
+      {
+        "path": "baseline/store.mjs",
+        "expected": "3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead",
+        "actual": "3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead",
+        "match": true
+      },
+      {
+        "path": "docs/STOP-CHECKPOINT-1-RU.md",
+        "expected": "fa19c09651826adbeb5d32d2696d526a58cddf249e50b28da685df5d622be92f",
+        "actual": "fa19c09651826adbeb5d32d2696d526a58cddf249e50b28da685df5d622be92f",
+        "match": true
+      },
+      {
+        "path": "docs/STOP-CHECKPOINT-2-RU.md",
+        "expected": "1967d4e81e470a4af44e0c1707587c1f075686d181bd6b187f48f2cb6223fcee",
+        "actual": "1967d4e81e470a4af44e0c1707587c1f075686d181bd6b187f48f2cb6223fcee",
+        "match": true
+      },
+      {
+        "path": "evidence/engine-instrumentation.patch",
+        "expected": "265ce40d6040a4c9af51b03f8fd31c682f83d5c244f52abdd9288e6a832e7a6a",
+        "actual": "265ce40d6040a4c9af51b03f8fd31c682f83d5c244f52abdd9288e6a832e7a6a",
+        "match": true
+      },
+      {
+        "path": "evidence/fix-review.md",
+        "expected": "5bfc973055472e9d4bf73e11d90db1a6f93f81b03705e3f0db8f30d4dc976717",
+        "actual": "5bfc973055472e9d4bf73e11d90db1a6f93f81b03705e3f0db8f30d4dc976717",
+        "match": true
+      },
+      {
+        "path": "evidence/independent-review.md",
+        "expected": "6223211376a8f123c859fb4d5a71ed27ace413c55e9d14a4f396fd44752faf72",
+        "actual": "6223211376a8f123c859fb4d5a71ed27ace413c55e9d14a4f396fd44752faf72",
+        "match": true
+      },
+      {
+        "path": "evidence/postpublication-verification.json",
+        "expected": "84896eff9865d2a9086894ba4a63d93e25b2bd0b049c823bb924e235de8a7f62",
+        "actual": "84896eff9865d2a9086894ba4a63d93e25b2bd0b049c823bb924e235de8a7f62",
+        "match": true
+      },
+      {
+        "path": "evidence/provenance-revalidation.json",
+        "expected": "6ff22b7f481997459b5dd207dd1db113388f0b1ce22b4b07af7f518afaa36d57",
+        "actual": "6ff22b7f481997459b5dd207dd1db113388f0b1ce22b4b07af7f518afaa36d57",
+        "match": true
+      },
+      {
+        "path": "evidence/tests-checkpoint-1.txt",
+        "expected": "b7d343d7ae4dc950ce4751c36e6fece42a4f1ce8d3a7bae37ab3121da1b6f5c2",
+        "actual": "b7d343d7ae4dc950ce4751c36e6fece42a4f1ce8d3a7bae37ab3121da1b6f5c2",
+        "match": true
+      },
+      {
+        "path": "evidence/tests-fixed.txt",
+        "expected": "f5b23155b07cbf3283d24d52fa6e1ff329f9565099641c9a527e89a4179ba66a",
+        "actual": "f5b23155b07cbf3283d24d52fa6e1ff329f9565099641c9a527e89a4179ba66a",
+        "match": true
+      },
+      {
+        "path": "evidence/tests-initial.txt",
+        "expected": "f0f14c3509445d780a462b96612946190dcb09c23471433415b9c612939270f0",
+        "actual": "f0f14c3509445d780a462b96612946190dcb09c23471433415b9c612939270f0",
+        "match": true
+      },
+      {
+        "path": "evidence/tests-postpublication.txt",
+        "expected": "a8101616fdac1aad0be86d1d464591a4427e7949a89bd69967fd014e48e58e73",
+        "actual": "a8101616fdac1aad0be86d1d464591a4427e7949a89bd69967fd014e48e58e73",
+        "match": true
+      },
+      {
+        "path": "evidence/tests-revalidation.txt",
+        "expected": "e2bcc2fb2bfb2d4cebe71597f2db4e68c57ffd3ed026eec6a6a9959e8c6e076c",
+        "actual": "e2bcc2fb2bfb2d4cebe71597f2db4e68c57ffd3ed026eec6a6a9959e8c6e076c",
+        "match": true
+      },
+      {
+        "path": "evidence/tests-second.txt",
+        "expected": "e43e460699ea959e744f888d5d62b1171643ca8ad7e97713b6c866e99c863f02",
+        "actual": "e43e460699ea959e744f888d5d62b1171643ca8ad7e97713b6c866e99c863f02",
+        "match": true
+      },
+      {
+        "path": "evidence/tests-stage2-initial-failed.txt",
+        "expected": "a6f8a5d4a17f1a44d4b4b1d2b64a33c035594387bd65fccdda4ded2e916f0918",
+        "actual": "a6f8a5d4a17f1a44d4b4b1d2b64a33c035594387bd65fccdda4ded2e916f0918",
+        "match": true
+      },
+      {
+        "path": "evidence/tests-stage2.txt",
+        "expected": "9057c7fcdd356469636374dc66e2b4ac4a9f5849199fb57322367c93543c09cb",
+        "actual": "9057c7fcdd356469636374dc66e2b4ac4a9f5849199fb57322367c93543c09cb",
+        "match": true
+      },
+      {
+        "path": "evidence/tests-third.txt",
+        "expected": "1a36e1cb876cfc734448fb705150a88f1ddb60b285fa2cc6f671e7e32a5f351c",
+        "actual": "1a36e1cb876cfc734448fb705150a88f1ddb60b285fa2cc6f671e7e32a5f351c",
+        "match": true
+      },
+      {
+        "path": "src/archive.mjs",
+        "expected": "fec1c0fde05c6fab8b1a07f40f274ad4fcd32ea5568f6a717c491bd7d2015dd9",
+        "actual": "fec1c0fde05c6fab8b1a07f40f274ad4fcd32ea5568f6a717c491bd7d2015dd9",
+        "match": true
+      },
+      {
+        "path": "src/engine.mjs",
+        "expected": "1f992a06cebd2348fff3f5e020c0ea199ddde03022393076c06ed0373af97376",
+        "actual": "1f992a06cebd2348fff3f5e020c0ea199ddde03022393076c06ed0373af97376",
+        "match": true
+      },
+      {
+        "path": "src/offline-pipeline.mjs",
+        "expected": "0b8b5eab40e79f7e28986e990f953a6a7dcbf1c57c3d829848113224a3cdac8d",
+        "actual": "0b8b5eab40e79f7e28986e990f953a6a7dcbf1c57c3d829848113224a3cdac8d",
+        "match": true
+      },
+      {
+        "path": "src/recorder.mjs",
+        "expected": "f947766678a21b2e712c770f6627d6aacfba4c86d979c5a2a99e9d0e64ee0b8d",
+        "actual": "f947766678a21b2e712c770f6627d6aacfba4c86d979c5a2a99e9d0e64ee0b8d",
+        "match": true
+      },
+      {
+        "path": "src/scanner-offline.mjs",
+        "expected": "47784922316cd186bef076f05a4c39210fac4c9c85adc0c48211e2d54cd9ca8e",
+        "actual": "47784922316cd186bef076f05a4c39210fac4c9c85adc0c48211e2d54cd9ca8e",
+        "match": true
+      },
+      {
+        "path": "src/store.mjs",
+        "expected": "3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead",
+        "actual": "3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead",
+        "match": true
+      },
+      {
+        "path": "test/baseline-engine.test.mjs",
+        "expected": "eb2706396349a0752c50e307c3abeb46cf9dfdfaa95e2e8dc556efbab51d9e14",
+        "actual": "eb2706396349a0752c50e307c3abeb46cf9dfdfaa95e2e8dc556efbab51d9e14",
+        "match": true
+      },
+      {
+        "path": "test/offline-pipeline.test.mjs",
+        "expected": "e0419e76ac6821b4dcfb4d0c255bf948c9c46f77bf3901dfa1d2a72c81657a56",
+        "actual": "e0419e76ac6821b4dcfb4d0c255bf948c9c46f77bf3901dfa1d2a72c81657a56",
+        "match": true
+      },
+      {
+        "path": "test/recorder.test.mjs",
+        "expected": "88392172c50db30891417aff847529f6c8c951686cec250f0c5d827b25834791",
+        "actual": "88392172c50db30891417aff847529f6c8c951686cec250f0c5d827b25834791",
+        "match": true
+      },
+      {
+        "path": "tools/deny-network.mjs",
+        "expected": "524e31b5f68b27839b50e24b676f4a3aa41f86efbc6e0733b53a993621f3e315",
+        "actual": "524e31b5f68b27839b50e24b676f4a3aa41f86efbc6e0733b53a993621f3e315",
+        "match": true
+      },
+      {
+        "path": "tools/generate-scanner-offline.py",
+        "expected": "f7076d8345ba2578f3b32a2680c72741045f242682dc93eae44ab10aa688be25",
+        "actual": "f7076d8345ba2578f3b32a2680c72741045f242682dc93eae44ab10aa688be25",
+        "match": true
+      },
+      {
+        "path": "tools/instrument-engine.py",
+        "expected": "dff4707025f1c0c28471944500c1bf7fffed67162e6c1615ab3dc286c2609812",
+        "actual": "dff4707025f1c0c28471944500c1bf7fffed67162e6c1615ab3dc286c2609812",
+        "match": true
+      },
+      {
+        "path": "tools/no-egress.py",
+        "expected": "84c7ac8437bf26076a54653c9f923f64096945f5635df4730a50cb69ed11e676",
+        "actual": "84c7ac8437bf26076a54653c9f923f64096945f5635df4730a50cb69ed11e676",
+        "match": true
+      }
+    ],
+    "self_entry": false
+  },
+  "source_zip_baseline_checks": {
+    "comparisons": [
+      {
+        "path": "engine.mjs",
+        "baselineEqualsZip": true,
+        "sha256": "6db2b12c6a9d1a3ff7bb91f5685449ae0ff13857f8c7d2025cd373046f56ecd5"
+      },
+      {
+        "path": "scanner.mjs",
+        "baselineEqualsZip": true,
+        "sha256": "e7b6216bc262cf04f0667fb2f227bf483956ec13e3b43242eff962ed26c0f956"
+      },
+      {
+        "path": "store.mjs",
+        "baselineEqualsZip": true,
+        "sha256": "3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead"
+      }
+    ],
+    "zipSha256": "55c1fd24e5f84f978ae7c201b3a09e14e10fdc0097b254c61ce4c30f60587dd0",
+    "repositoryCodeExecuted": false,
+    "normalizationExactExportLineMatch": true,
+    "normalizationSha256": "44125b7719b4e10d2f7dd0ded522dc0c1262932d614b166c834f327154204974"
+  },
+  "historical_tests_not_rerun": {
+    "evidence/tests-stage2.txt": {
+      "pass": 46,
+      "fail": 0
+    },
+    "evidence/tests-postpublication.txt": {
+      "pass": 39,
+      "fail": 0,
+      "commit": "22f6cfb1bd2377926a0a995636a58f31ae982196"
+    },
+    "evidence/postpublication-verification.json": {
+      "commit": "22f6cfb1bd2377926a0a995636a58f31ae982196",
+      "historical_text_blob_count": 37,
+      "historical_manifest_count": 24
+    }
+  }
+}
