@@ -1,0 +1,20 @@
+--- a/waves/src/scanner.mjs
++++ b/waves/src/scanner.mjs
+@@ -12,7 +12,7 @@
+  this.state.outbox=this.state.outbox.filter(x=>x.status==='pending'||this.now()-(x.sentAt??x.createdAt)<7*86400000).slice(-5000);
+  }
+  async sync(pair,tf){const key=pair.symbol+':'+tf,step=tf*60000;let eng=this.engines.get(key);const cold=!eng;let result;
+- if(cold){result=await this.bybit.candles(pair.symbol,tf);eng=new Engine(this.state.config);this.engines.set(key,eng);}
++ if(cold){result=await this.bybit.candles(pair.symbol,tf);eng=new Engine(this.state.config);}
+  else {if(eng.last+2*step+3000>this.now()+this.clockOffset)return;result=await this.bybit.candles(pair.symbol,tf,{start:eng.last+step,end:Math.min(eng.last+1000*step,this.now()+this.clockOffset)});}
+  this.clockOffset=result.serverTime-this.now();if(Math.abs(this.clockOffset)>60000)this.log('Часы хоста отличаются от Bybit >60с; используется время сервера биржи');
+  // Bounded forward pagination. A very long outage is intentionally re-warmed, not replay-alerted.
+@@ -24,6 +24,8 @@
+  }
+  if(!eng.bars.length)throw Error('Нет закрытых свечей');
+  const lag=result.serverTime-(eng.last+step);this.health.set(key,{updatedAt:this.now(),lag,error:lag>step+30000?'Устаревшие данные биржи':null,warmup:cold});
++ // Publish a cold engine only after the entire nonempty warmup is healthy.
++ if(cold&&lag<=step+30000)this.engines.set(key,eng);
+  }
+  async tick(){if(this.busy||this.stopping)return;this.busy=true;try{
+   if(!this.state.universe.length||this.now()-this.state.universeAt>=3600000){try{const pairs=await this.bybit.universe(this.top);if(!pairs.length)throw Error('Пустой список активных инструментов');this.state.universe=pairs;this.state.universeAt=this.now();const valid=new Set(pairs.flatMap(p=>[p.symbol+':5',p.symbol+':15']));for(const k of this.engines.keys())if(!valid.has(k))this.engines.delete(k);this.log('Обновлён список: '+pairs.length+' USDT perpetual по turnover24h');this.refreshWarning=null;}catch(e){this.refreshWarning='Список рынка не обновлён: '+e.message;if(!this.state.universe.length)throw e;this.log(this.refreshWarning+'; продолжаю с последним сохранённым списком');}}

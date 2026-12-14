@@ -1,0 +1,226 @@
+Raw launcher diagnostic attempts, not runtime regression results.
+
+===== attempt1/RUN.sh =====
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+side=$1
+base="$ROOT/$side"
+mkdir -p "$base/results"
+node --version > "$base/results/runtime.txt"
+sha256sum /usr/bin/node >> "$base/results/runtime.txt"
+(cd "$base"; sha256sum waves/src/*.mjs waves/test/*.mjs replay/source/*.mjs replay/replay.mjs) > "$base/results/pre.sha256"
+for suite in r1 engine replay; do
+ case "$suite" in r1) cmd="--test $base/waves/test/r1-cold-publication.test.mjs";; engine) cmd="--test $base/waves/test/engine.test.mjs";; replay) cmd="$base/replay/replay.mjs";; esac
+ printf '%s\n' "unshare --user --map-root-user --net -- /usr/bin/env -i PATH=/usr/bin:/bin timeout --signal=TERM --kill-after=5s 90s /usr/bin/node --permission --allow-fs-read=$base $cmd" > "$base/results/$suite.command.txt"
+ set +e
+ unshare --user --map-root-user --net -- /usr/bin/env -i PATH=/usr/bin:/bin timeout --signal=TERM --kill-after=5s 90s /usr/bin/node --permission --allow-fs-read="$base" $cmd > "$base/results/$suite.stdout.txt" 2> "$base/results/$suite.stderr.txt"
+ status=$?
+ set -e
+ printf '%s\n' "$status" > "$base/results/$suite.exit.txt"
+done
+(cd "$base"; sha256sum waves/src/*.mjs waves/test/*.mjs replay/source/*.mjs replay/replay.mjs) > "$base/results/post.sha256"
+cmp "$base/results/pre.sha256" "$base/results/post.sha256"
+
+===== attempt1/before-results/engine.command.txt =====
+unshare --user --map-root-user --net -- /usr/bin/env -i PATH=/usr/bin:/bin timeout --signal=TERM --kill-after=5s 90s /usr/bin/node --permission --allow-fs-read=/tmp/wave-r1/before --test /tmp/wave-r1/before/waves/test/engine.test.mjs
+
+===== attempt1/before-results/engine.exit.txt =====
+1
+
+===== attempt1/before-results/engine.stderr.txt =====
+Could not find '/tmp/wave-r1/before/waves/test/engine.test.mjs'
+
+===== attempt1/before-results/engine.stdout.txt =====
+
+===== attempt1/before-results/post.sha256 =====
+581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2  waves/src/engine.mjs
+f3b0c265ad0d5676b4f4546ba91899364d9b630b7c3a4c3af7399287d5a98612  waves/src/network.mjs
+49843a0f377f6fbb0cdbc1d479249d0ea063a50f26f9ebb77db360385e01eea0  waves/src/scanner.mjs
+3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead  waves/src/store.mjs
+0d5ad09d8cf3041acc4ecd2ebc5425590e8c39ac7e5d13e818176f3c35334ecc  waves/src/telegram.mjs
+d1ec83d52890855d1ac1ffb3b79bcc5dec1da9337b4555029ae94967beb2de56  waves/test/engine.test.mjs
+17858e955bbce840aae5ab941b935552594509a2940c889bcbe56570933cfd38  waves/test/http.test.mjs
+ef556fe49af4eb25b311eff14590521700ad083ce2b66d51a7c97499210342e5  waves/test/r1-cold-publication.test.mjs
+c04be2c0397dacee3186ed6c06ce6fa4b3f175dac287bc37f355bd4e5395b7c0  waves/test/safeguards.test.mjs
+b3cefb65af56dcd09e80ca105c902a13b59b3da0b169ba56a1f2449cf4dd4c44  waves/test/system.test.mjs
+581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2  replay/source/engine.mjs
+f3b0c265ad0d5676b4f4546ba91899364d9b630b7c3a4c3af7399287d5a98612  replay/source/network.mjs
+49843a0f377f6fbb0cdbc1d479249d0ea063a50f26f9ebb77db360385e01eea0  replay/source/scanner.mjs
+3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead  replay/source/store.mjs
+7cc773659388d3ffab3c41c64f0076b85cdc8a5fe4ea784a057159cb8bff60b1  replay/replay.mjs
+
+===== attempt1/before-results/pre.sha256 =====
+581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2  waves/src/engine.mjs
+f3b0c265ad0d5676b4f4546ba91899364d9b630b7c3a4c3af7399287d5a98612  waves/src/network.mjs
+49843a0f377f6fbb0cdbc1d479249d0ea063a50f26f9ebb77db360385e01eea0  waves/src/scanner.mjs
+3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead  waves/src/store.mjs
+0d5ad09d8cf3041acc4ecd2ebc5425590e8c39ac7e5d13e818176f3c35334ecc  waves/src/telegram.mjs
+d1ec83d52890855d1ac1ffb3b79bcc5dec1da9337b4555029ae94967beb2de56  waves/test/engine.test.mjs
+17858e955bbce840aae5ab941b935552594509a2940c889bcbe56570933cfd38  waves/test/http.test.mjs
+ef556fe49af4eb25b311eff14590521700ad083ce2b66d51a7c97499210342e5  waves/test/r1-cold-publication.test.mjs
+c04be2c0397dacee3186ed6c06ce6fa4b3f175dac287bc37f355bd4e5395b7c0  waves/test/safeguards.test.mjs
+b3cefb65af56dcd09e80ca105c902a13b59b3da0b169ba56a1f2449cf4dd4c44  waves/test/system.test.mjs
+581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2  replay/source/engine.mjs
+f3b0c265ad0d5676b4f4546ba91899364d9b630b7c3a4c3af7399287d5a98612  replay/source/network.mjs
+49843a0f377f6fbb0cdbc1d479249d0ea063a50f26f9ebb77db360385e01eea0  replay/source/scanner.mjs
+3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead  replay/source/store.mjs
+7cc773659388d3ffab3c41c64f0076b85cdc8a5fe4ea784a057159cb8bff60b1  replay/replay.mjs
+
+===== attempt1/before-results/r1.command.txt =====
+unshare --user --map-root-user --net -- /usr/bin/env -i PATH=/usr/bin:/bin timeout --signal=TERM --kill-after=5s 90s /usr/bin/node --permission --allow-fs-read=/tmp/wave-r1/before --test /tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs
+
+===== attempt1/before-results/r1.exit.txt =====
+1
+
+===== attempt1/before-results/r1.stderr.txt =====
+Could not find '/tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs'
+
+===== attempt1/before-results/r1.stdout.txt =====
+
+===== attempt1/before-results/runtime.txt =====
+v26.12.1
+08f12d42fb304468e8ee86247fe686aae5b225836ea65e9d6566c11ae6ba2e8e  /usr/bin/node
+
+===== attempt2/RUN.sh =====
+#!/bin/sh
+set -eu
+ROOT=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+side=$1
+base="$ROOT/$side"
+mkdir -p "$base/results"
+node --version > "$base/results/runtime.txt"
+sha256sum /usr/bin/node >> "$base/results/runtime.txt"
+(cd "$base"; sha256sum waves/src/*.mjs waves/test/*.mjs replay/source/*.mjs replay/replay.mjs) > "$base/results/pre.sha256"
+for suite in r1 engine replay; do
+ case "$suite" in r1) cmd="--test-isolation=none --test $base/waves/test/r1-cold-publication.test.mjs";; engine) cmd="--test-isolation=none --test $base/waves/test/engine.test.mjs";; replay) cmd="$base/replay/replay.mjs";; esac
+ printf '%s\n' "unshare --user --map-root-user --net -- /usr/bin/env -i PATH=/usr/bin:/bin timeout --signal=TERM --kill-after=5s 90s /usr/bin/node --permission --allow-fs-read=$base $cmd" > "$base/results/$suite.command.txt"
+ set +e
+ unshare --user --map-root-user --net -- /usr/bin/env -i PATH=/usr/bin:/bin timeout --signal=TERM --kill-after=5s 90s /usr/bin/node --permission --allow-fs-read="$base" $cmd > "$base/results/$suite.stdout.txt" 2> "$base/results/$suite.stderr.txt"
+ status=$?
+ set -e
+ printf '%s\n' "$status" > "$base/results/$suite.exit.txt"
+done
+(cd "$base"; sha256sum waves/src/*.mjs waves/test/*.mjs replay/source/*.mjs replay/replay.mjs) > "$base/results/post.sha256"
+cmp "$base/results/pre.sha256" "$base/results/post.sha256"
+
+===== attempt2/after-results/engine.command.txt =====
+unshare --user --map-root-user --net -- /usr/bin/env -i PATH=/usr/bin:/bin timeout --signal=TERM --kill-after=5s 90s /usr/bin/node --permission --allow-fs-read=/tmp/wave-r1/after --test-isolation=none --test /tmp/wave-r1/after/waves/test/engine.test.mjs
+
+===== attempt2/after-results/engine.exit.txt =====
+1
+
+===== attempt2/after-results/engine.stderr.txt =====
+Could not find '/tmp/wave-r1/after/waves/test/engine.test.mjs'
+
+===== attempt2/after-results/engine.stdout.txt =====
+
+===== attempt2/after-results/post.sha256 =====
+581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2  waves/src/engine.mjs
+f3b0c265ad0d5676b4f4546ba91899364d9b630b7c3a4c3af7399287d5a98612  waves/src/network.mjs
+7b7111284f8e30f00ce2500283e5385fffecc6ff02bbc253ed0ca58d912190aa  waves/src/scanner.mjs
+3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead  waves/src/store.mjs
+0d5ad09d8cf3041acc4ecd2ebc5425590e8c39ac7e5d13e818176f3c35334ecc  waves/src/telegram.mjs
+d1ec83d52890855d1ac1ffb3b79bcc5dec1da9337b4555029ae94967beb2de56  waves/test/engine.test.mjs
+17858e955bbce840aae5ab941b935552594509a2940c889bcbe56570933cfd38  waves/test/http.test.mjs
+ef556fe49af4eb25b311eff14590521700ad083ce2b66d51a7c97499210342e5  waves/test/r1-cold-publication.test.mjs
+c04be2c0397dacee3186ed6c06ce6fa4b3f175dac287bc37f355bd4e5395b7c0  waves/test/safeguards.test.mjs
+b3cefb65af56dcd09e80ca105c902a13b59b3da0b169ba56a1f2449cf4dd4c44  waves/test/system.test.mjs
+581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2  replay/source/engine.mjs
+f3b0c265ad0d5676b4f4546ba91899364d9b630b7c3a4c3af7399287d5a98612  replay/source/network.mjs
+7b7111284f8e30f00ce2500283e5385fffecc6ff02bbc253ed0ca58d912190aa  replay/source/scanner.mjs
+3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead  replay/source/store.mjs
+7cc773659388d3ffab3c41c64f0076b85cdc8a5fe4ea784a057159cb8bff60b1  replay/replay.mjs
+
+===== attempt2/after-results/pre.sha256 =====
+581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2  waves/src/engine.mjs
+f3b0c265ad0d5676b4f4546ba91899364d9b630b7c3a4c3af7399287d5a98612  waves/src/network.mjs
+7b7111284f8e30f00ce2500283e5385fffecc6ff02bbc253ed0ca58d912190aa  waves/src/scanner.mjs
+3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead  waves/src/store.mjs
+0d5ad09d8cf3041acc4ecd2ebc5425590e8c39ac7e5d13e818176f3c35334ecc  waves/src/telegram.mjs
+d1ec83d52890855d1ac1ffb3b79bcc5dec1da9337b4555029ae94967beb2de56  waves/test/engine.test.mjs
+17858e955bbce840aae5ab941b935552594509a2940c889bcbe56570933cfd38  waves/test/http.test.mjs
+ef556fe49af4eb25b311eff14590521700ad083ce2b66d51a7c97499210342e5  waves/test/r1-cold-publication.test.mjs
+c04be2c0397dacee3186ed6c06ce6fa4b3f175dac287bc37f355bd4e5395b7c0  waves/test/safeguards.test.mjs
+b3cefb65af56dcd09e80ca105c902a13b59b3da0b169ba56a1f2449cf4dd4c44  waves/test/system.test.mjs
+581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2  replay/source/engine.mjs
+f3b0c265ad0d5676b4f4546ba91899364d9b630b7c3a4c3af7399287d5a98612  replay/source/network.mjs
+7b7111284f8e30f00ce2500283e5385fffecc6ff02bbc253ed0ca58d912190aa  replay/source/scanner.mjs
+3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead  replay/source/store.mjs
+7cc773659388d3ffab3c41c64f0076b85cdc8a5fe4ea784a057159cb8bff60b1  replay/replay.mjs
+
+===== attempt2/after-results/r1.command.txt =====
+unshare --user --map-root-user --net -- /usr/bin/env -i PATH=/usr/bin:/bin timeout --signal=TERM --kill-after=5s 90s /usr/bin/node --permission --allow-fs-read=/tmp/wave-r1/after --test-isolation=none --test /tmp/wave-r1/after/waves/test/r1-cold-publication.test.mjs
+
+===== attempt2/after-results/r1.exit.txt =====
+1
+
+===== attempt2/after-results/r1.stderr.txt =====
+Could not find '/tmp/wave-r1/after/waves/test/r1-cold-publication.test.mjs'
+
+===== attempt2/after-results/r1.stdout.txt =====
+
+===== attempt2/after-results/runtime.txt =====
+v26.12.1
+08f12d42fb304468e8ee86247fe686aae5b225836ea65e9d6566c11ae6ba2e8e  /usr/bin/node
+
+===== attempt2/before-results/engine.command.txt =====
+unshare --user --map-root-user --net -- /usr/bin/env -i PATH=/usr/bin:/bin timeout --signal=TERM --kill-after=5s 90s /usr/bin/node --permission --allow-fs-read=/tmp/wave-r1/before --test-isolation=none --test /tmp/wave-r1/before/waves/test/engine.test.mjs
+
+===== attempt2/before-results/engine.exit.txt =====
+1
+
+===== attempt2/before-results/engine.stderr.txt =====
+Could not find '/tmp/wave-r1/before/waves/test/engine.test.mjs'
+
+===== attempt2/before-results/engine.stdout.txt =====
+
+===== attempt2/before-results/post.sha256 =====
+581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2  waves/src/engine.mjs
+f3b0c265ad0d5676b4f4546ba91899364d9b630b7c3a4c3af7399287d5a98612  waves/src/network.mjs
+49843a0f377f6fbb0cdbc1d479249d0ea063a50f26f9ebb77db360385e01eea0  waves/src/scanner.mjs
+3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead  waves/src/store.mjs
+0d5ad09d8cf3041acc4ecd2ebc5425590e8c39ac7e5d13e818176f3c35334ecc  waves/src/telegram.mjs
+d1ec83d52890855d1ac1ffb3b79bcc5dec1da9337b4555029ae94967beb2de56  waves/test/engine.test.mjs
+17858e955bbce840aae5ab941b935552594509a2940c889bcbe56570933cfd38  waves/test/http.test.mjs
+ef556fe49af4eb25b311eff14590521700ad083ce2b66d51a7c97499210342e5  waves/test/r1-cold-publication.test.mjs
+c04be2c0397dacee3186ed6c06ce6fa4b3f175dac287bc37f355bd4e5395b7c0  waves/test/safeguards.test.mjs
+b3cefb65af56dcd09e80ca105c902a13b59b3da0b169ba56a1f2449cf4dd4c44  waves/test/system.test.mjs
+581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2  replay/source/engine.mjs
+f3b0c265ad0d5676b4f4546ba91899364d9b630b7c3a4c3af7399287d5a98612  replay/source/network.mjs
+49843a0f377f6fbb0cdbc1d479249d0ea063a50f26f9ebb77db360385e01eea0  replay/source/scanner.mjs
+3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead  replay/source/store.mjs
+7cc773659388d3ffab3c41c64f0076b85cdc8a5fe4ea784a057159cb8bff60b1  replay/replay.mjs
+
+===== attempt2/before-results/pre.sha256 =====
+581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2  waves/src/engine.mjs
+f3b0c265ad0d5676b4f4546ba91899364d9b630b7c3a4c3af7399287d5a98612  waves/src/network.mjs
+49843a0f377f6fbb0cdbc1d479249d0ea063a50f26f9ebb77db360385e01eea0  waves/src/scanner.mjs
+3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead  waves/src/store.mjs
+0d5ad09d8cf3041acc4ecd2ebc5425590e8c39ac7e5d13e818176f3c35334ecc  waves/src/telegram.mjs
+d1ec83d52890855d1ac1ffb3b79bcc5dec1da9337b4555029ae94967beb2de56  waves/test/engine.test.mjs
+17858e955bbce840aae5ab941b935552594509a2940c889bcbe56570933cfd38  waves/test/http.test.mjs
+ef556fe49af4eb25b311eff14590521700ad083ce2b66d51a7c97499210342e5  waves/test/r1-cold-publication.test.mjs
+c04be2c0397dacee3186ed6c06ce6fa4b3f175dac287bc37f355bd4e5395b7c0  waves/test/safeguards.test.mjs
+b3cefb65af56dcd09e80ca105c902a13b59b3da0b169ba56a1f2449cf4dd4c44  waves/test/system.test.mjs
+581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2  replay/source/engine.mjs
+f3b0c265ad0d5676b4f4546ba91899364d9b630b7c3a4c3af7399287d5a98612  replay/source/network.mjs
+49843a0f377f6fbb0cdbc1d479249d0ea063a50f26f9ebb77db360385e01eea0  replay/source/scanner.mjs
+3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead  replay/source/store.mjs
+7cc773659388d3ffab3c41c64f0076b85cdc8a5fe4ea784a057159cb8bff60b1  replay/replay.mjs
+
+===== attempt2/before-results/r1.command.txt =====
+unshare --user --map-root-user --net -- /usr/bin/env -i PATH=/usr/bin:/bin timeout --signal=TERM --kill-after=5s 90s /usr/bin/node --permission --allow-fs-read=/tmp/wave-r1/before --test-isolation=none --test /tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs
+
+===== attempt2/before-results/r1.exit.txt =====
+1
+
+===== attempt2/before-results/r1.stderr.txt =====
+Could not find '/tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs'
+
+===== attempt2/before-results/r1.stdout.txt =====
+
+===== attempt2/before-results/runtime.txt =====
+v26.12.1
+08f12d42fb304468e8ee86247fe686aae5b225836ea65e9d6566c11ae6ba2e8e  /usr/bin/node
+

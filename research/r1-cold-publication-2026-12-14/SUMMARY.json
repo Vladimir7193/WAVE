@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "head": "ff8387a16d355489d1a3e44c64cc2c9770a0c97c",
+  "sourceBaseline": "a7de024b30f7219cda60c5ac96776b9814f8867b",
+  "r1": {
+    "before": {
+      "exit": 1,
+      "pass": 10,
+      "fail": 9,
+      "note": "19 includes parent tests and subtests; empty/malformed retention and retry/live failures plus stale rejection fail as expected"
+    },
+    "after": {
+      "exit": 0,
+      "pass": 19,
+      "fail": 0
+    }
+  },
+  "nativeEngine": {
+    "before": {
+      "exit": 0,
+      "pass": 17
+    },
+    "after": {
+      "exit": 0,
+      "pass": 17
+    }
+  },
+  "replay": {
+    "before": {
+      "exit": 0,
+      "checksPassed": 48,
+      "scenarios": 11
+    },
+    "after": {
+      "exit": 0,
+      "checksPassed": 48,
+      "scenarios": 11
+    },
+    "identicalSections": [
+      "config",
+      "checks",
+      "robust (including unchanged R2/R3)",
+      "scenarios (all events/traces/states)",
+      "fixtures"
+    ],
+    "r1FindingsBefore": [
+      {
+        "name": "R1 empty cold then retry",
+        "finding": true,
+        "error": "Нет закрытых свечей",
+        "retainedAfterFailure": true,
+        "calls": [
+          [
+            "SYNTHETICUSDT",
+            5
+          ],
+          [
+            "SYNTHETICUSDT",
+            5,
+            {
+              "start": 300000,
+              "end": 300000000
+            }
+          ]
+        ],
+        "engineIdx": 29
+      },
+      {
+        "name": "R1 malformed cold prefix then retry leaks warmup notification",
+        "finding": true,
+        "error": "Некорректная OHLC",
+        "retainedIdx": 66,
+        "calls": [
+          [
+            "SYNTHETICUSDT",
+            5
+          ],
+          [
+            "SYNTHETICUSDT",
+            5,
+            {
+              "start": 1767245700000,
+              "end": 1767246007000
+            }
+          ]
+        ],
+        "events": [
+          {
+            "type": "ENTRY",
+            "setup": "S1",
+            "dir": -1,
+            "time": 1767246300000,
+            "candleTime": 1767246000000,
+            "pivotTime": 1767243600000,
+            "price": 125.2,
+            "setupId": "1|SYNTHETICUSDT|5|S1|-1|1767228600000:99.9|1767231600000:110.1|1767234600000:104.9|1767237600000:123.1|1767240600000:115.9|1767243600000:130.1",
+            "initialEntry": 125.2,
+            "initialSL": 130.21728314328038,
+            "initialRisk": 5.01728314328038,
+            "sl": 130.21728314328038,
+            "targets": [
+              118.5636,
+              115,
+              111.4364
+            ],
+            "rr": 1.3227078900037967,
+            "netRR": 1.3227078900037967,
+            "economics": {
+              "risk": 5.01728314328038,
+              "reward": 6.636400000000009,
+              "rr": 1.3227078900037967,
+              "netRR": 1.3227078900037967,
+              "winCosts": 0,
+              "lossCosts": 0,
+              "feeBps": 0,
+              "slippageBps": 0
+            },
+            "symbol": "SYNTHETICUSDT",
+            "tf": 5,
+            "revision": 1,
+            "observedAt": 1767246307000,
+            "id": "444efbe8600d955eb8129ff9",
+            "delivery": "live"
+          }
+        ],
+        "outbox": [
+          {
+            "id": "444efbe8600d955eb8129ff9",
+            "event": {
+              "type": "ENTRY",
+              "setup": "S1",
+              "dir": -1,
+              "time": 1767246300000,
+              "candleTime": 1767246000000,
+              "pivotTime": 1767243600000,
+              "price": 125.2,
+              "setupId": "1|SYNTHETICUSDT|5|S1|-1|1767228600000:99.9|1767231600000:110.1|1767234600000:104.9|1767237600000:123.1|1767240600000:115.9|1767243600000:130.1",
+              "initialEntry": 125.2,
+              "initialSL": 130.21728314328038,
+              "initialRisk": 5.01728314328038,
+              "sl": 130.21728314328038,
+              "targets": [
+                118.5636,
+                115,
+                111.4364
+              ],
+              "rr": 1.3227078900037967,
+              "netRR": 1.3227078900037967,
+              "economics": {
+                "risk": 5.01728314328038,
+                "reward": 6.636400000000009,
+                "rr": 1.3227078900037967,
+                "netRR": 1.3227078900037967,
+                "winCosts": 0,
+                "lossCosts": 0,
+                "feeBps": 0,
+                "slippageBps": 0
+              },
+              "symbol": "SYNTHETICUSDT",
+              "tf": 5,
+              "revision": 1,
+              "observedAt": 1767246307000,
+              "id": "444efbe8600d955eb8129ff9",
+              "delivery": "live"
+            },
+            "status": "pending",
+            "attempts": 0,
+            "createdAt": 1767246307000,
+            "nextAt": 1767246307000
+          }
+        ]
+      }
+    ],
+    "r1FindingsAfter": [
+      {
+        "name": "R1 empty cold then retry",
+        "finding": false,
+        "error": "Нет закрытых свечей",
+        "retainedAfterFailure": false,
+        "calls": [
+          [
+            "SYNTHETICUSDT",
+            5
+          ],
+          [
+            "SYNTHETICUSDT",
+            5
+          ]
+        ],
+        "engineIdx": 29
+      },
+      {
+        "name": "R1 malformed cold prefix then retry leaks warmup notification",
+        "finding": false,
+        "error": "Некорректная OHLC",
+        "calls": [
+          [
+            "SYNTHETICUSDT",
+            5
+          ],
+          [
+            "SYNTHETICUSDT",
+            5
+          ]
+        ],
+        "events": [],
+        "outbox": []
+      }
+    ]
+  },
+  "integrity": {
+    "beforeAfterRegressionTestIdentical": true,
+    "beforeAfterReplayHarnessIdentical": true,
+    "sourcePrePostHashesIdentical": true,
+    "engineUnchanged": true,
+    "runtimeAndReplayScannerIdentical": true
+  },
+  "scope": "No strategy, R2/R3, merge/deploy/live network/delivery changes."
+}

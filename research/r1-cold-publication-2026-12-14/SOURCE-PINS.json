@@ -1,0 +1,234 @@
+{
+  "head": "ff8387a16d355489d1a3e44c64cc2c9770a0c97c",
+  "runtimeBaseline": "a7de024b30f7219cda60c5ac96776b9814f8867b",
+  "entries": [
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/CHECKPOINT-RU.md",
+      "sha": "34059fdf2bee49d6151ff5c46974b0e4fb654ec6",
+      "sha256": "daee603621e1962773a7b5076eb843c12fcebff6e8221292291a20bfe55de061",
+      "size": 15416
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/EVENTS.jsonl",
+      "sha": "636271aaa3aa94a5668926a30e4df41ac88260ce",
+      "sha256": "0bd4fd59202fc644aca0b6b6b857c2685967aa892795df71de35751060dab16b",
+      "size": 47702
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/FIXTURES.json",
+      "sha": "10478a37433dbb601ab260710372f6952101499b",
+      "sha256": "adfaf7f57abd6e2fd7b3b5d25884f8d91a921ab17278ab71434c304b5338e18e",
+      "size": 168305
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/MANIFEST.json",
+      "sha": "260d2a0d884488d83b9692e3dc5bb17ceb2a755c",
+      "sha256": "5f1660b7a244f50aceb31220b706ed50771b38b2bd3c6af809c2e30ce9ffc0cd",
+      "size": 4284
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/RUN.sh",
+      "sha": "9d074b47045cf2c86014b553fc9487e57541b0a6",
+      "sha256": "78fe16ba3e960b56205c6a3c87cbee7f6757ce62fcf102c9070460a0bc831046",
+      "size": 754
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/SOURCE-PINS.json",
+      "sha": "dea1cda8bdf2b423eec3cb3f3893f5a1371bdbea",
+      "sha256": "3246756daeeec836ef2170369eda2a885f9a89d98f8fe2c53932cfc013f14b1d",
+      "size": 946
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/SUMMARY.json",
+      "sha": "845824b847e7d5b4049fb83630ffdcbc81057dde",
+      "sha256": "04aac0180951371ea5333390a6a8b55c0da5da7c10443ea18e37faa619f029c1",
+      "size": 16213
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/attempt1/exit.txt",
+      "sha": "d00491fd7e5bb6fa28c517a0bb32b8b506539d4d",
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
+      "size": 2
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/attempt1/post.sha256",
+      "sha": "f2f7186f5fe46e0f63c9b05d1f44f38d39e85085",
+      "sha256": "9a6581540f662abc9d10b625b79d8f3dd21a2b95aeeafa9f7e94fb3339245ae9",
+      "size": 503
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/attempt1/pre.sha256",
+      "sha": "f2f7186f5fe46e0f63c9b05d1f44f38d39e85085",
+      "sha256": "9a6581540f662abc9d10b625b79d8f3dd21a2b95aeeafa9f7e94fb3339245ae9",
+      "size": 503
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/attempt1/replay.json",
+      "sha": "8d31ffba2f34e8113a9808cba38c498d1260824c",
+      "sha256": "20177ee1db49738fa79628d1f569846248d5af34ed2b51eed2a12fb5004a051e",
+      "size": 1876923
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/attempt1/replay.mjs",
+      "sha": "2330689bb3b34d92696161c2baffb8301dbd6aa6",
+      "sha256": "206933d0cd39eb9243450ac63869c79edb422340d02048ea69fe4c01be22b274",
+      "size": 11584
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/attempt1/runtime.txt",
+      "sha": "33ed797cb909a6281562e1b6f33e226c0d967ba3",
+      "sha256": "400625a66ec79cb33ca3402bb6a421603b88b4d4067aa1e67782025b17ef5763",
+      "size": 89
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/attempt1/stderr.txt",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/explore.log",
+      "sha": "4d1d14374974f65ec5175d0a2eaf817e38eae6c6",
+      "sha256": "c8ad8cbf4117965e1b9d28ea876980b691b1d641c0e2b3e6ef20f38a12905176",
+      "size": 9563
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/explore.mjs",
+      "sha": "74b9202e0c00f4d4b6a81d8b8d833f48439a6823",
+      "sha256": "6051639e7f606d8cb4a65c3546080c28369a3997051ff70b7a1cf10f074f1db9",
+      "size": 860
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/replay.mjs",
+      "sha": "080c2de30c89823e9ccc31c1078d7c06f77b609c",
+      "sha256": "dc17e3389ff6251b565c27c999c74c2541f4b4ea0aed907c21ed3f5e7684809a",
+      "size": 11713
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/results/exit.txt",
+      "sha": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56",
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+      "size": 2
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/results/post.sha256",
+      "sha": "101c9437d604788735f12184667d7265f4dd52e5",
+      "sha256": "063c9e58c964aa08ad6bd816f2baeea3338a7e22dfb157c0c4ac0a9d81781bc8",
+      "size": 503
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/results/pre.sha256",
+      "sha": "101c9437d604788735f12184667d7265f4dd52e5",
+      "sha256": "063c9e58c964aa08ad6bd816f2baeea3338a7e22dfb157c0c4ac0a9d81781bc8",
+      "size": 503
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/results/replay.json",
+      "sha": "1da398b5d630b585bdbcfe9cbf34070254797586",
+      "sha256": "79f0746b705c238a99605ca31ddb1c2f89c4edf2627b4b8a661d0be1ededab13",
+      "size": 1880096
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/results/runtime.txt",
+      "sha": "33ed797cb909a6281562e1b6f33e226c0d967ba3",
+      "sha256": "400625a66ec79cb33ca3402bb6a421603b88b4d4067aa1e67782025b17ef5763",
+      "size": 89
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/results/stderr.txt",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size": 0
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/source/engine.mjs",
+      "sha": "4e1c5c8a7a598b11f8aab1918c0fc82fb26c574b",
+      "sha256": "581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2",
+      "size": 10426
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/source/network.mjs",
+      "sha": "877a78c7df0eece04789021dd994774c9dcce43b",
+      "sha256": "f3b0c265ad0d5676b4f4546ba91899364d9b630b7c3a4c3af7399287d5a98612",
+      "size": 4814
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/source/package.json",
+      "sha": "02ad648c35bd879dffa68e58f8bc4473e278d099",
+      "sha256": "7b9b092954cfac81442b077b73218bd061d860a826067ca6a9e0743b9b90c420",
+      "size": 360
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/source/scanner.mjs",
+      "sha": "c3771c5f59353388eca2aad28a788eb3d3d9cae9",
+      "sha256": "49843a0f377f6fbb0cdbc1d479249d0ea063a50f26f9ebb77db360385e01eea0",
+      "size": 7581
+    },
+    {
+      "repoPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/native-synthetic-replay-2026-12-14/source/store.mjs",
+      "sha": "ff6f38913bb83926f0691e19edd14e8ea9ecbe5a",
+      "sha256": "3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead",
+      "size": 1355
+    },
+    {
+      "repoPath": "waves/package.json",
+      "sha": "02ad648c35bd879dffa68e58f8bc4473e278d099",
+      "sha256": "7b9b092954cfac81442b077b73218bd061d860a826067ca6a9e0743b9b90c420",
+      "size": 360
+    },
+    {
+      "repoPath": "waves/src/engine.mjs",
+      "sha": "4e1c5c8a7a598b11f8aab1918c0fc82fb26c574b",
+      "sha256": "581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2",
+      "size": 10426
+    },
+    {
+      "repoPath": "waves/src/network.mjs",
+      "sha": "877a78c7df0eece04789021dd994774c9dcce43b",
+      "sha256": "f3b0c265ad0d5676b4f4546ba91899364d9b630b7c3a4c3af7399287d5a98612",
+      "size": 4814
+    },
+    {
+      "repoPath": "waves/src/scanner.mjs",
+      "sha": "c3771c5f59353388eca2aad28a788eb3d3d9cae9",
+      "sha256": "49843a0f377f6fbb0cdbc1d479249d0ea063a50f26f9ebb77db360385e01eea0",
+      "size": 7581
+    },
+    {
+      "repoPath": "waves/src/store.mjs",
+      "sha": "ff6f38913bb83926f0691e19edd14e8ea9ecbe5a",
+      "sha256": "3c37ce7a2f2dedf22073c1168642ddad3a79253335657dbdb10aaa0454ae5ead",
+      "size": 1355
+    },
+    {
+      "repoPath": "waves/src/telegram.mjs",
+      "sha": "b9ca24aa6f2aa12331315a80628d1e52150d0e6b",
+      "sha256": "0d5ad09d8cf3041acc4ecd2ebc5425590e8c39ac7e5d13e818176f3c35334ecc",
+      "size": 2495
+    },
+    {
+      "repoPath": "waves/test/engine.test.mjs",
+      "sha": "3e55b1ea4acc69fb37032b6236300054e77f9860",
+      "sha256": "d1ec83d52890855d1ac1ffb3b79bcc5dec1da9337b4555029ae94967beb2de56",
+      "size": 6284
+    },
+    {
+      "repoPath": "waves/test/http.test.mjs",
+      "sha": "c489aa25c2fb668510b3ff32455a51b66c7ab05d",
+      "sha256": "17858e955bbce840aae5ab941b935552594509a2940c889bcbe56570933cfd38",
+      "size": 1937
+    },
+    {
+      "repoPath": "waves/test/safeguards.test.mjs",
+      "sha": "c3951d703a8092e0cc04c959fa00ecfe5f9a2365",
+      "sha256": "c04be2c0397dacee3186ed6c06ce6fa4b3f175dac287bc37f355bd4e5395b7c0",
+      "size": 3340
+    },
+    {
+      "repoPath": "waves/test/system.test.mjs",
+      "sha": "1c0b75d945cede2b62dca0e0409bc1713a80097d",
+      "sha256": "b3cefb65af56dcd09e80ca105c902a13b59b3da0b169ba56a1f2449cf4dd4c44",
+      "size": 6088
+    }
+  ]
+}

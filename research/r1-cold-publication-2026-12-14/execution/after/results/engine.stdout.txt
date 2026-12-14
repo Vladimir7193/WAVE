@@ -1,0 +1,112 @@
+TAP version 13
+# Subtest: config strict validation
+ok 1 - config strict validation
+  ---
+  duration_ms: 2.171837
+  type: 'test'
+  ...
+# Subtest: bull and bear impulses symmetric
+ok 2 - bull and bear impulses symmetric
+  ---
+  duration_ms: 0.204598
+  type: 'test'
+  ...
+# Subtest: overlap, wave3 shortest, truncation and duration
+ok 3 - overlap, wave3 shortest, truncation and duration
+  ---
+  duration_ms: 0.149184
+  type: 'test'
+  ...
+# Subtest: ABC zigzag and depth, symmetric
+ok 4 - ABC zigzag and depth, symmetric
+  ---
+  duration_ms: 0.294354
+  type: 'test'
+  ...
+# Subtest: candidate targets and lines reflect Pine
+ok 5 - candidate targets and lines reflect Pine
+  ---
+  duration_ms: 0.808578
+  type: 'test'
+  ...
+# Subtest: alternation, threshold and last same-type replacement
+ok 6 - alternation, threshold and last same-type replacement
+  ---
+  duration_ms: 0.207637
+  type: 'test'
+  ...
+# Subtest: pivot not known before rightBars closes; timestamp records confirmation
+ok 7 - pivot not known before rightBars closes; timestamp records confirmation
+  ---
+  duration_ms: 0.88056
+  type: 'test'
+  ...
+# Subtest: equal highs use rightmost; simultaneous high/low skipped
+ok 8 - equal highs use rightmost; simultaneous high/low skipped
+  ---
+  duration_ms: 0.240351
+  type: 'test'
+  ...
+# Subtest: Wilder ATR SMA seed and RMA recurrence
+ok 9 - Wilder ATR SMA seed and RMA recurrence
+  ---
+  duration_ms: 0.261107
+  type: 'test'
+  ...
+# Subtest: duplicate/out-of-order bars are no-ops
+ok 10 - duplicate/out-of-order bars are no-ops
+  ---
+  duration_ms: 0.350978
+  type: 'test'
+  ...
+# Subtest: invalid OHLC rejected
+ok 11 - invalid OHLC rejected
+  ---
+  duration_ms: 0.258132
+  type: 'test'
+  ...
+# Subtest: state serialization/restart produces identical replay
+ok 12 - state serialization/restart produces identical replay
+  ---
+  duration_ms: 1.314209
+  type: 'test'
+  ...
+# Subtest: closed-only early15 defaults: no wick-only trigger; true crossing emits once
+ok 13 - closed-only early15 defaults: no wick-only trigger; true crossing emits once
+  ---
+  duration_ms: 0.321269
+  type: 'test'
+  ...
+# Subtest: early15 wick mode still only evaluated on closed supplied bar; invalidation wins
+ok 14 - early15 wick mode still only evaluated on closed supplied bar; invalidation wins
+  ---
+  duration_ms: 0.199919
+  type: 'test'
+  ...
+# Subtest: SL-first conservative handling for ambiguous candle
+ok 15 - SL-first conservative handling for ambiguous candle
+  ---
+  duration_ms: 0.187883
+  type: 'test'
+  ...
+# Subtest: break even applies only next candle, not TP1 candle low
+ok 16 - break even applies only next candle, not TP1 candle low
+  ---
+  duration_ms: 0.211304
+  type: 'test'
+  ...
+# Subtest: S1 signal requires crossing, risk/reward and no invalidation
+ok 17 - S1 signal requires crossing, risk/reward and no invalidation
+  ---
+  duration_ms: 0.819037
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 17
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19.29495

@@ -1,0 +1,282 @@
+TAP version 13
+# Subtest: empty cold failure is transactional and retry stays cold
+    # Subtest: failed engine never published
+    not ok 1 - failed engine never published
+      ---
+      duration_ms: 1.173951
+      type: 'test'
+      location: '/tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:18:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        true !== false
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: false
+      actual: true
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:18:59)
+        Test.runInAsyncScope (node:async_hooks:226:14)
+        Test.run (node:internal/test_runner/test:1402:25)
+        Test.start (node:internal/test_runner/test:1262:17)
+        TestContext.test (node:internal/test_runner/test:400:20)
+        TestContext.<anonymous> (file:///tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:18:11)
+        async Test.run (node:internal/test_runner/test:1409:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    # Subtest: retry uses cold request without start/end
+    not ok 2 - retry uses cold request without start/end
+      ---
+      duration_ms: 0.197146
+      type: 'test'
+      location: '/tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:19:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        3 !== 2
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 2
+      actual: 3
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:19:71)
+        Test.runInAsyncScope (node:async_hooks:226:14)
+        Test.run (node:internal/test_runner/test:1402:25)
+        Test.start (node:internal/test_runner/test:1262:17)
+        TestContext.test (node:internal/test_runner/test:400:20)
+        TestContext.<anonymous> (file:///tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:19:11)
+        async Test.run (node:internal/test_runner/test:1409:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    # Subtest: retry suppresses all historical events and outbox
+    not ok 3 - retry suppresses all historical events and outbox
+      ---
+      duration_ms: 0.165972
+      type: 'test'
+      location: '/tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:20:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        2 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 2
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:20:80)
+        Test.runInAsyncScope (node:async_hooks:226:14)
+        Test.run (node:internal/test_runner/test:1402:25)
+        Test.start (node:internal/test_runner/test:1262:17)
+        TestContext.test (node:internal/test_runner/test:400:20)
+        TestContext.<anonymous> (file:///tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:20:11)
+        async Test.run (node:internal/test_runner/test:1409:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3)
+      ...
+    1..3
+not ok 1 - empty cold failure is transactional and retry stays cold
+  ---
+  duration_ms: 6.88859
+  type: 'test'
+  location: '/tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:11:2'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# {"failure":"empty","publishedAfterFailure":true,"calls":[["SYNTHETICUSDT",5],["SYNTHETICUSDT",5,{"start":300000,"end":300000000}]],"events":[{"type":"CANDIDATE","setup":"S1","dir":-1,"time":1767244800000,"candleTime":1767244500000,"pivotTime":1767243600000,"price":128.2,"setupId":"1|SYNTHETICUSDT|5|S1|-1|1767228600000:99.9|1767231600000:110.1|1767234600000:104.9|1767237600000:123.1|1767240600000:115.9|1767243600000:130.1","initialEntry":null,"initialSL":130.21728314328038,"initialRisk":null,"sl":130.21728314328038,"targets":[118.5636,115,111.4364],"symbol":"SYNTHETICUSDT","tf":5,"revision":1,"observedAt":1767246307000,"id":"1904ea03249e003ef675cb7f","delivery":"catchup-no-notification"},{"type":"ENTRY","setup":"S1","dir":-1,"time":1767246300000,"candleTime":1767246000000,"pivotTime":1767243600000,"price":125.2,"setupId":"1|SYNTHETICUSDT|5|S1|-1|1767228600000:99.9|1767231600000:110.1|1767234600000:104.9|1767237600000:123.1|1767240600000:115.9|1767243600000:130.1","initialEntry":125.2,"initialSL":130.21728314328038,"initialRisk":5.01728314328038,"sl":130.21728314328038,"targets":[118.5636,115,111.4364],"rr":1.3227078900037967,"netRR":1.3227078900037967,"economics":{"risk":5.01728314328038,"reward":6.636400000000009,"rr":1.3227078900037967,"netRR":1.3227078900037967,"winCosts":0,"lossCosts":0,"feeBps":0,"slippageBps":0},"symbol":"SYNTHETICUSDT","tf":5,"revision":1,"observedAt":1767246307000,"id":"444efbe8600d955eb8129ff9","delivery":"live"}],"outbox":[{"id":"444efbe8600d955eb8129ff9","event":{"type":"ENTRY","setup":"S1","dir":-1,"time":1767246300000,"candleTime":1767246000000,"pivotTime":1767243600000,"price":125.2,"setupId":"1|SYNTHETICUSDT|5|S1|-1|1767228600000:99.9|1767231600000:110.1|1767234600000:104.9|1767237600000:123.1|1767240600000:115.9|1767243600000:130.1","initialEntry":125.2,"initialSL":130.21728314328038,"initialRisk":5.01728314328038,"sl":130.21728314328038,"targets":[118.5636,115,111.4364],"rr":1.3227078900037967,"netRR":1.3227078900037967,"economics":{"risk":5.01728314328038,"reward":6.636400000000009,"rr":1.3227078900037967,"netRR":1.3227078900037967,"winCosts":0,"lossCosts":0,"feeBps":0,"slippageBps":0},"symbol":"SYNTHETICUSDT","tf":5,"revision":1,"observedAt":1767246307000,"id":"444efbe8600d955eb8129ff9","delivery":"live"},"status":"pending","attempts":0,"createdAt":1767246307000,"nextAt":1767246307000}]}
+# Subtest: malformed cold failure is transactional and retry stays cold
+    # Subtest: failed engine never published
+    not ok 1 - failed engine never published
+      ---
+      duration_ms: 0.175428
+      type: 'test'
+      location: '/tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:18:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        true !== false
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: false
+      actual: true
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:18:59)
+        Test.runInAsyncScope (node:async_hooks:226:14)
+        Test.run (node:internal/test_runner/test:1402:25)
+        Test.start (node:internal/test_runner/test:1262:17)
+        TestContext.test (node:internal/test_runner/test:400:20)
+        TestContext.<anonymous> (file:///tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:18:11)
+        async Test.run (node:internal/test_runner/test:1409:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+      ...
+    # Subtest: retry uses cold request without start/end
+    not ok 2 - retry uses cold request without start/end
+      ---
+      duration_ms: 0.144026
+      type: 'test'
+      location: '/tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:19:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        3 !== 2
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 2
+      actual: 3
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:19:71)
+        Test.runInAsyncScope (node:async_hooks:226:14)
+        Test.run (node:internal/test_runner/test:1402:25)
+        Test.start (node:internal/test_runner/test:1262:17)
+        TestContext.test (node:internal/test_runner/test:400:20)
+        TestContext.<anonymous> (file:///tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:19:11)
+        async Test.run (node:internal/test_runner/test:1409:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+      ...
+    # Subtest: retry suppresses all historical events and outbox
+    not ok 3 - retry suppresses all historical events and outbox
+      ---
+      duration_ms: 0.110775
+      type: 'test'
+      location: '/tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:20:11'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        1 !== 0
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 0
+      actual: 1
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (file:///tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:20:80)
+        Test.runInAsyncScope (node:async_hooks:226:14)
+        Test.run (node:internal/test_runner/test:1402:25)
+        Test.start (node:internal/test_runner/test:1262:17)
+        TestContext.test (node:internal/test_runner/test:400:20)
+        TestContext.<anonymous> (file:///tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:20:11)
+        async Test.run (node:internal/test_runner/test:1409:7)
+        async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+      ...
+    1..3
+not ok 2 - malformed cold failure is transactional and retry stays cold
+  ---
+  duration_ms: 1.631167
+  type: 'test'
+  location: '/tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:11:2'
+  failureType: 'subtestsFailed'
+  error: '3 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# {"failure":"malformed","publishedAfterFailure":true,"calls":[["SYNTHETICUSDT",5],["SYNTHETICUSDT",5,{"start":1767245700000,"end":1767246007000}]],"events":[{"type":"ENTRY","setup":"S1","dir":-1,"time":1767246300000,"candleTime":1767246000000,"pivotTime":1767243600000,"price":125.2,"setupId":"1|SYNTHETICUSDT|5|S1|-1|1767228600000:99.9|1767231600000:110.1|1767234600000:104.9|1767237600000:123.1|1767240600000:115.9|1767243600000:130.1","initialEntry":125.2,"initialSL":130.21728314328038,"initialRisk":5.01728314328038,"sl":130.21728314328038,"targets":[118.5636,115,111.4364],"rr":1.3227078900037967,"netRR":1.3227078900037967,"economics":{"risk":5.01728314328038,"reward":6.636400000000009,"rr":1.3227078900037967,"netRR":1.3227078900037967,"winCosts":0,"lossCosts":0,"feeBps":0,"slippageBps":0},"symbol":"SYNTHETICUSDT","tf":5,"revision":1,"observedAt":1767246307000,"id":"444efbe8600d955eb8129ff9","delivery":"live"}],"outbox":[{"id":"444efbe8600d955eb8129ff9","event":{"type":"ENTRY","setup":"S1","dir":-1,"time":1767246300000,"candleTime":1767246000000,"pivotTime":1767243600000,"price":125.2,"setupId":"1|SYNTHETICUSDT|5|S1|-1|1767228600000:99.9|1767231600000:110.1|1767234600000:104.9|1767237600000:123.1|1767240600000:115.9|1767243600000:130.1","initialEntry":125.2,"initialSL":130.21728314328038,"initialRisk":5.01728314328038,"sl":130.21728314328038,"targets":[118.5636,115,111.4364],"rr":1.3227078900037967,"netRR":1.3227078900037967,"economics":{"risk":5.01728314328038,"reward":6.636400000000009,"rr":1.3227078900037967,"netRR":1.3227078900037967,"winCosts":0,"lossCosts":0,"feeBps":0,"slippageBps":0},"symbol":"SYNTHETICUSDT","tf":5,"revision":1,"observedAt":1767246307000,"id":"444efbe8600d955eb8129ff9","delivery":"live"},"status":"pending","attempts":0,"createdAt":1767246307000,"nextAt":1767246307000}]}
+# Subtest: gap cold failure is transactional and retry stays cold
+    # Subtest: failed engine never published
+    ok 1 - failed engine never published
+      ---
+      duration_ms: 0.199949
+      type: 'test'
+      ...
+    # Subtest: retry uses cold request without start/end
+    ok 2 - retry uses cold request without start/end
+      ---
+      duration_ms: 0.167757
+      type: 'test'
+      ...
+    # Subtest: retry suppresses all historical events and outbox
+    ok 3 - retry suppresses all historical events and outbox
+      ---
+      duration_ms: 0.076962
+      type: 'test'
+      ...
+    1..3
+ok 3 - gap cold failure is transactional and retry stays cold
+  ---
+  duration_ms: 1.686477
+  type: 'test'
+  ...
+# {"failure":"gap","publishedAfterFailure":false,"calls":[["SYNTHETICUSDT",5],["SYNTHETICUSDT",5]],"events":[],"outbox":[]}
+# Subtest: fetch cold failure is transactional and retry stays cold
+    # Subtest: failed engine never published
+    ok 1 - failed engine never published
+      ---
+      duration_ms: 0.091567
+      type: 'test'
+      ...
+    # Subtest: retry uses cold request without start/end
+    ok 2 - retry uses cold request without start/end
+      ---
+      duration_ms: 0.055598
+      type: 'test'
+      ...
+    # Subtest: retry suppresses all historical events and outbox
+    ok 3 - retry suppresses all historical events and outbox
+      ---
+      duration_ms: 0.071073
+      type: 'test'
+      ...
+    1..3
+ok 4 - fetch cold failure is transactional and retry stays cold
+  ---
+  duration_ms: 1.211248
+  type: 'test'
+  ...
+# {"failure":"fetch","publishedAfterFailure":false,"calls":[["SYNTHETICUSDT",5],["SYNTHETICUSDT",5]],"events":[],"outbox":[]}
+# Subtest: healthy cold suppresses history, real incremental ENTRY stays live
+ok 5 - healthy cold suppresses history, real incremental ENTRY stays live
+  ---
+  duration_ms: 1.441214
+  type: 'test'
+  ...
+# Subtest: healthy cold full history with ENTRY publishes only completed engine
+ok 6 - healthy cold full history with ENTRY publishes only completed engine
+  ---
+  duration_ms: 0.543402
+  type: 'test'
+  ...
+# Subtest: unhealthy stale cold history is not published and retries cold
+not ok 7 - unhealthy stale cold history is not published and retries cold
+  ---
+  duration_ms: 0.84644
+  type: 'test'
+  location: '/tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:31:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    true !== false
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: false
+  actual: true
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///tmp/wave-r1/before/waves/test/r1-cold-publication.test.mjs:36:9)
+    async Test.run (node:internal/test_runner/test:1409:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:974:7)
+  ...
+1..7
+# tests 19
+# suites 0
+# pass 10
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24.428323

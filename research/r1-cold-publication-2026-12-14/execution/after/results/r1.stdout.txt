@@ -1,0 +1,132 @@
+TAP version 13
+# Subtest: empty cold failure is transactional and retry stays cold
+    # Subtest: failed engine never published
+    ok 1 - failed engine never published
+      ---
+      duration_ms: 0.473109
+      type: 'test'
+      ...
+    # Subtest: retry uses cold request without start/end
+    ok 2 - retry uses cold request without start/end
+      ---
+      duration_ms: 0.117002
+      type: 'test'
+      ...
+    # Subtest: retry suppresses all historical events and outbox
+    ok 3 - retry suppresses all historical events and outbox
+      ---
+      duration_ms: 0.116749
+      type: 'test'
+      ...
+    1..3
+ok 1 - empty cold failure is transactional and retry stays cold
+  ---
+  duration_ms: 5.338133
+  type: 'test'
+  ...
+# {"failure":"empty","publishedAfterFailure":false,"calls":[["SYNTHETICUSDT",5],["SYNTHETICUSDT",5]],"events":[],"outbox":[]}
+# Subtest: malformed cold failure is transactional and retry stays cold
+    # Subtest: failed engine never published
+    ok 1 - failed engine never published
+      ---
+      duration_ms: 0.118339
+      type: 'test'
+      ...
+    # Subtest: retry uses cold request without start/end
+    ok 2 - retry uses cold request without start/end
+      ---
+      duration_ms: 0.091734
+      type: 'test'
+      ...
+    # Subtest: retry suppresses all historical events and outbox
+    ok 3 - retry suppresses all historical events and outbox
+      ---
+      duration_ms: 0.099808
+      type: 'test'
+      ...
+    1..3
+ok 2 - malformed cold failure is transactional and retry stays cold
+  ---
+  duration_ms: 1.727543
+  type: 'test'
+  ...
+# {"failure":"malformed","publishedAfterFailure":false,"calls":[["SYNTHETICUSDT",5],["SYNTHETICUSDT",5]],"events":[],"outbox":[]}
+# Subtest: gap cold failure is transactional and retry stays cold
+    # Subtest: failed engine never published
+    ok 1 - failed engine never published
+      ---
+      duration_ms: 0.140298
+      type: 'test'
+      ...
+    # Subtest: retry uses cold request without start/end
+    ok 2 - retry uses cold request without start/end
+      ---
+      duration_ms: 0.13259
+      type: 'test'
+      ...
+    # Subtest: retry suppresses all historical events and outbox
+    ok 3 - retry suppresses all historical events and outbox
+      ---
+      duration_ms: 0.082761
+      type: 'test'
+      ...
+    1..3
+ok 3 - gap cold failure is transactional and retry stays cold
+  ---
+  duration_ms: 1.546074
+  type: 'test'
+  ...
+# {"failure":"gap","publishedAfterFailure":false,"calls":[["SYNTHETICUSDT",5],["SYNTHETICUSDT",5]],"events":[],"outbox":[]}
+# Subtest: fetch cold failure is transactional and retry stays cold
+    # Subtest: failed engine never published
+    ok 1 - failed engine never published
+      ---
+      duration_ms: 0.093081
+      type: 'test'
+      ...
+    # Subtest: retry uses cold request without start/end
+    ok 2 - retry uses cold request without start/end
+      ---
+      duration_ms: 0.053558
+      type: 'test'
+      ...
+    # Subtest: retry suppresses all historical events and outbox
+    ok 3 - retry suppresses all historical events and outbox
+      ---
+      duration_ms: 0.052923
+      type: 'test'
+      ...
+    1..3
+ok 4 - fetch cold failure is transactional and retry stays cold
+  ---
+  duration_ms: 1.585365
+  type: 'test'
+  ...
+# {"failure":"fetch","publishedAfterFailure":false,"calls":[["SYNTHETICUSDT",5],["SYNTHETICUSDT",5]],"events":[],"outbox":[]}
+# Subtest: healthy cold suppresses history, real incremental ENTRY stays live
+ok 5 - healthy cold suppresses history, real incremental ENTRY stays live
+  ---
+  duration_ms: 1.453575
+  type: 'test'
+  ...
+# Subtest: healthy cold full history with ENTRY publishes only completed engine
+ok 6 - healthy cold full history with ENTRY publishes only completed engine
+  ---
+  duration_ms: 0.54584
+  type: 'test'
+  ...
+# Subtest: unhealthy stale cold history is not published and retries cold
+ok 7 - unhealthy stale cold history is not published and retries cold
+  ---
+  duration_ms: 1.051513
+  type: 'test'
+  ...
+1..7
+# tests 19
+# suites 0
+# pass 19
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 22.771404
