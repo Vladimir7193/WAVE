@@ -1,0 +1,32 @@
+✔ P1/common: frozen constants and accounting bytes (1.506939ms)
+✔ P1/adapter: raw vs engine boundary tf5 (0.609217ms)
+✔ P1/adapter: raw vs engine boundary tf15 (0.227388ms)
+✔ P1/schedule: validate all raw evidence before boundary filtering (0.927623ms)
+✔ P1/runner: independent timing guard and partial batch tf5 (0.331203ms)
+✔ P1/runner: independent timing guard and partial batch tf15 (0.118866ms)
+✔ P1/wrapper: B0 tf5 reject-before-mutation (1.66856ms)
+✔ P1/wrapper: B0 tf15 reject-before-mutation (0.353881ms)
+✔ P1/wrapper: B+L tf5 reject-before-mutation (0.319159ms)
+✔ P1/wrapper: B+L tf15 reject-before-mutation (0.357657ms)
+✔ P1/wrapper: B+ATR+L tf5 reject-before-mutation (0.96404ms)
+✔ P1/wrapper: B+ATR+L tf15 reject-before-mutation (0.313456ms)
+✔ P1/wrapper: B+NET+L tf5 reject-before-mutation (0.906742ms)
+✔ P1/wrapper: B+NET+L tf15 reject-before-mutation (0.639351ms)
+✔ P1/wrapper: B+ATR+NET+L tf5 reject-before-mutation (0.908687ms)
+✔ P1/wrapper: B+ATR+NET+L tf15 reject-before-mutation (0.251881ms)
+✔ P1/wrapper: N0 tf5 reject-before-mutation (0.160792ms)
+✔ P1/wrapper: N0 tf15 reject-before-mutation (0.160323ms)
+✔ P1/common: continuous warmup, split restore and B0/B+L interior parity (1.850672ms)
+✔ P1/selection: equality forbidden before exclusion tf5 (1.283625ms)
+✔ P1/selection: equality forbidden before exclusion tf15 (0.470974ms)
+✔ P1/selection: EARLY15 alert-only and causal validation (0.475649ms)
+✔ P1/fill helper: strict decision equality and execution closed-information cutoff (0.171741ms)
+✔ P1/common shadow: pending/open censoring, no-fill, boundary and timeout controls (3.162664ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25.464348

@@ -1,0 +1,147 @@
+{
+  "base_sha": "0b9decee66e9c8893fd4d031df5e2bc80bc47a1c",
+  "status": "BOUNDED_ASSERTIONS_PASS_WITH_DISCLOSED_PROTOCOL_DEVIATIONS",
+  "original_package_note": "Selected review docs/patches only; original SHA256SUMS references pinned/proposed files not all republished in checkpoint. Retrieve source at base SHA and original package attachment for full package.",
+  "files": [
+    {
+      "path": "CHECKPOINT-RU.md",
+      "bytes": 16422,
+      "sha256": "82e4b176587314a01c2fbc56214b359537b349c8ab501bdd1a202fabebd9cd3f"
+    },
+    {
+      "path": "STRATEGY-PUBLIC-SOURCES.md",
+      "bytes": 16578,
+      "sha256": "f1292affbb925d75c24933b82e288b623f8af45e4b81952cf6f2425d97911449"
+    },
+    {
+      "path": "results/launcher.log",
+      "bytes": 1066,
+      "sha256": "7d625278a4cbe672409e1d5de299e802bcf4ac9e735cbfd1b98bcde2aae9d0f0"
+    },
+    {
+      "path": "results/launcher.exit",
+      "bytes": 2,
+      "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    },
+    {
+      "path": "results/system-node-version.txt",
+      "bytes": 89,
+      "sha256": "400625a66ec79cb33ca3402bb6a421603b88b4d4067aa1e67782025b17ef5763"
+    },
+    {
+      "path": "results/adapted-launcher.log",
+      "bytes": 1184,
+      "sha256": "2aeeb91a088aa2e38956ddcaa5b5187303e8050ad2c95abadc8e3e8b961f6b76"
+    },
+    {
+      "path": "results/adapted-launcher.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "results/adaptation-hashes.txt",
+      "bytes": 259,
+      "sha256": "3bd492ea36280d2cf655668b553f200949b08256fe99c6fb62e1190072df03fb"
+    },
+    {
+      "path": "results/NODE24-SHASUMS256.txt",
+      "bytes": 3171,
+      "sha256": "b32739fdcdf461db1b6a446350f9fbc8fe147e65bc38976015c6553181de21cb"
+    },
+    {
+      "path": "results/RUN-ADAPTED-NODE24.sh",
+      "bytes": 3279,
+      "sha256": "ca01ef31668af91a80e9c749ec701c07c000d90eb5e13cb97a8c442bc46e1b85"
+    },
+    {
+      "path": "results/verified-summary.json",
+      "bytes": 490,
+      "sha256": "2f1ebbf363729dc18d793e4948ed6f3735a1c4b7454a0d6301d2ea44428831dc"
+    },
+    {
+      "path": "results/runtime.txt",
+      "bytes": 125,
+      "sha256": "22c4e26326e237a407b19d2e47c91b7b1a14df4ee6f3c2db17dbefba7778fef3"
+    },
+    {
+      "path": "results/commands.txt",
+      "bytes": 284,
+      "sha256": "4288004c315da0c9444cb62665e6cda36eb39cc9756e51a180b2b5420a3bc59c"
+    },
+    {
+      "path": "results/before.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "results/after.exit",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "results/before-pre.sha256",
+      "bytes": 1219,
+      "sha256": "f1c55b747aeee7c16e21d3af8b2d307ff328c28f6cbf2d753df5bd885c2673d9"
+    },
+    {
+      "path": "results/before-post.sha256",
+      "bytes": 1219,
+      "sha256": "f1c55b747aeee7c16e21d3af8b2d307ff328c28f6cbf2d753df5bd885c2673d9"
+    },
+    {
+      "path": "results/after-pre.sha256",
+      "bytes": 1219,
+      "sha256": "c0f6131f449e8e6406f5b611e51c18b0c96742aac40024983cc11c4b754814cc"
+    },
+    {
+      "path": "results/after-post.sha256",
+      "bytes": 1219,
+      "sha256": "c0f6131f449e8e6406f5b611e51c18b0c96742aac40024983cc11c4b754814cc"
+    },
+    {
+      "path": "results/before.spec.txt",
+      "bytes": 1779,
+      "sha256": "b5bb41da6d9ed99b18126d197ea41c3a146a307769b2054288f29e5227f67fae"
+    },
+    {
+      "path": "results/after.spec.txt",
+      "bytes": 1778,
+      "sha256": "0e109b5041fd7c4284a66060f5edce184dfb836a507bf87c6f6f8be4e7d5a4b4"
+    },
+    {
+      "path": "reviewed-package/RUN-PROPOSED.sh",
+      "bytes": 3234,
+      "sha256": "884074144cbdaf82e9f47cb9f1a87ef592bfb59e87aed7051b79c83d39a49805"
+    },
+    {
+      "path": "reviewed-package/P1-IMPLEMENTATION-EXACT.patch",
+      "bytes": 6455,
+      "sha256": "4156239937cccfe360c06c18be87bf84fba0ff69cc81b35b868c2f27a59f838f"
+    },
+    {
+      "path": "reviewed-package/P1-FIXTURES-PROPOSED.patch",
+      "bytes": 13957,
+      "sha256": "5146629a138c3d30bd02e009676357c2c98f3af54eb606a5c5d8a2083efc6291"
+    },
+    {
+      "path": "reviewed-package/PINNED-INPUTS.json",
+      "bytes": 2270,
+      "sha256": "404652096c426d244eae6186195e4ae124438df78411eaca26bae0aca9eef719"
+    },
+    {
+      "path": "reviewed-package/PACKAGE-MANIFEST.json",
+      "bytes": 3502,
+      "sha256": "7e1f1c7b976f02f9f81ba686d1002f00d02bddf283f02161893341ad87c068a4"
+    },
+    {
+      "path": "reviewed-package/SHA256SUMS",
+      "bytes": 2016,
+      "sha256": "e03ac7f346272802566866c816e3e29a4b86f105ba4f4b019a298763e33799ca"
+    },
+    {
+      "path": "reviewed-package/REVIEW-PACKAGE-RU.md",
+      "bytes": 15900,
+      "sha256": "66430053a8418b601c4170a032c8ed2bc823bbb4d1f6738f3400334ac5e75644"
+    }
+  ]
+}
