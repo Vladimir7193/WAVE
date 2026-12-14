@@ -4,6 +4,9 @@
 
 PR9 `smoke/fresh-btc-2026-12-14`. Session began at verified2bd75dbb0dc01df3d578f60a3ff22a1b757efac4; first saved+re-read HEAD c0ba178fb6bc5c8b26e65b31d4696940d3a438ae. This handoff/second increment requires separate commit verification; use actual PR9 HEAD next session, never assume publication from local files. Do not overwrite others' later work. B0 remains c85efc59a2de44f519701caa2c841d24282dc3ef.
 
+## Latest bounded80-credit continuation
+After b394b3b, added `train-data/b/entry-shadow-bridge.mjs` and8/8 synthetic integration fixtures (`entry-shadow-integration.test.mjs`, actual saved log adjacent). All six actual Engines create one native ENTRY→known metadata→immutable stream→delayed shadow TP1, native state unchanged. Unknown linkage/original-level mismatch fail closed; non-entry lifecycle does not become another trade. See ENTRY-SHADOW-SMOKE-RU.md. This is NOT full integration/report or independent acceptance. Bridge intentionally rejects out-of-evaluation entries; full warmup/purge selection adapter is not implemented. Prior shadow114 and variants23 logs unchanged, not rerun here. NO market/reviewer/C work.80 was remaining session budget, not new400; do not carry it to another session.
+
 ## Current delivered work
 - Explicit known-open precedence interpretation confirmed by coordinator event evt_b11dt4axkvm2a88786kq, NOT an author quote/tick-accuracy claim. Already-filled open on/beyond SL ⇒ SL at worse/equal open BOTH branches; open on/beyond TP ⇒ original TP BOTH branches; ambiguity only open strictly inside+both touched. Conservative bar-close exitAt/funding window unchanged. See train-data/b/GAP-OPEN-POLICY-RU.md.
 - Shadow114/114 PASS, zero skips. Includes long/short, all3 costs, stop/target gap+equality with opposite wick, no later-TP resurrection, adverse-fill-valid raw-SL entry behavior. No market statistics.
@@ -14,7 +17,7 @@ PR9 `smoke/fresh-btc-2026-12-14`. Session began at verified2bd75dbb0dc01df3d578f
 
 ## Remaining hard gates, in order
 1. Finish independently reviewed feasible native S1/S2 priority and complete lifecycle/crossing matrix incl terminal/candidate interactions, same-bar and legacy provenance.23 fixtures are NOT an exhaustive matrix.
-2. Implement actual six trajectories→ENTRY stream→shadow→report synthetic integration, metadata linkage and stable retained/common-resolved opportunity rules, family/EARLY15 separation, uncertainty/censoring/tie-DD and inference/sample-limit contracts. Current independent modules are not end-to-end integration. Mandatory independent FULL-B review before PASS.
+2. Expand the narrow single-opportunity six-trajectory→ENTRY→shadow smoke into full synthetic integration→report, metadata linkage and stable retained/common-resolved opportunity rules, family/EARLY15 separation, uncertainty/censoring/tie-DD and inference/sample-limit contracts. Current independent modules are not end-to-end integration. Mandatory independent FULL-B review before PASS.
 3. Missing archive remains unavailable. Prior DATA-GATE-RU.md is historical, not current accessible-byte proof. NEW retrieval only warmup+TRAIN [2025-11-01,2026-07-08), with NEW identity, explicit persistent archive path, SHA256 and fresh independent DATA-GATE. Never reuse missing archive identity or gate; user does not possess it, do not repeatedly request upload. Credentials only transient from verified user event, never repo/logs/docs.
 4. No C until FULL B PASS, current verified dataset and separate remaining-budget clearance. Do not shrink fixtures to fit budget. This session explicitly400 total with save reserve, not carried into next session: obtain next session budget before new implementation/retrieval/run.
 

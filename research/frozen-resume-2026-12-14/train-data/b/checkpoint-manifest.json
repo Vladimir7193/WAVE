@@ -1,12 +1,13 @@
 {
   "schema": "WAVE_PARTIAL_B_CHECKPOINT_V2",
   "status": "PARTIAL_B_NOT_COMPLETE_C_NOT_RUN",
-  "sourceHead": "c0ba178fb6bc5c8b26e65b31d4696940d3a438ae",
+  "sourceHead": "b394b3b316ff41bc6152bca6cade1ac69d26f0c8",
   "pathBase": "research/frozen-resume-2026-12-14",
   "runtime": "v26.12.1",
   "commands": [
     "node --test train-data/b/variants.test.mjs > train-data/b/variants-tests.txt 2>&1",
-    "node --test train-data/b/shadow-execution.test.mjs > train-data/b/shadow-execution-tests.txt 2>&1"
+    "node --test train-data/b/shadow-execution.test.mjs > train-data/b/shadow-execution-tests.txt 2>&1",
+    "node --test train-data/b/entry-shadow-integration.test.mjs > train-data/b/entry-shadow-integration-tests.txt 2>&1"
   ],
   "tests": {
     "variants": {
@@ -18,6 +19,11 @@
       "pass": 114,
       "fail": 0,
       "skip": 0
+    },
+    "entryShadowSmoke": {
+      "pass": 8,
+      "fail": 0,
+      "skip": 0
     }
   },
   "sizing": "APPROVED_HYPOTHETICAL_RESEARCH_FRACTIONAL_NO_FILTERS",
@@ -25,8 +31,8 @@
   "fullBAcceptance": "NOT_ACCEPTED",
   "files": {
     "NEXT-SESSION-RU.md": {
-      "sha256": "0b85da5aa0b6cd14b90dfed6011908fd5157e909033bf9f3fc959a75e84b7280",
-      "bytes": 6985
+      "sha256": "da3d1d63ac941e369a9d53f406403f218d77455f8dd16a1e05ff0dacad88f52b",
+      "bytes": 7825
     },
     "train-data/DATA-GATE-RU.md": {
       "sha256": "5a89fa51fa9642dae6db531e29297463bda55adca70901e241dab58e1971b422",
@@ -105,8 +111,8 @@
       "bytes": 3788
     },
     "STATUS.md": {
-      "sha256": "8c412818f20deda6062d257692bc499d42c37dc81cd3e165f9cd835afcd817fc",
-      "bytes": 275
+      "sha256": "ded0481ef9ca592548c1af2235abbf57c41bfe3839ec41c2cfc9c7fa79aef0d1",
+      "bytes": 447
     },
     "train-data/b/LIFECYCLE-INCREMENT-RU.md": {
       "sha256": "091edf8d0ab2724db3c84ecc9bbd8a329cd5bbbc841af70a48a7f2354e4720d9",
@@ -119,6 +125,22 @@
     "train-data/b/gap-open-test-output.txt": {
       "sha256": "8b49796495dbb83e814a1b76e0fb33814dd6d7166ca8679d830c8bc17a04fcf2",
       "bytes": 8209
+    },
+    "train-data/b/entry-shadow-bridge.mjs": {
+      "sha256": "1c3f343f27b6e5f5a31acd274c15b28e025c0c52e13381ca7948acc674215f01",
+      "bytes": 1272
+    },
+    "train-data/b/entry-shadow-integration.test.mjs": {
+      "sha256": "77589c9de9d08976af4a23ea17aa3c421df0e9d07ab3b7b38d0c17abc79e2bc5",
+      "bytes": 3009
+    },
+    "train-data/b/entry-shadow-integration-tests.txt": {
+      "sha256": "ce6188384051d3ae6c32ea1f5ab6593cd20c896186bff03f7fc579d2da2d2c65",
+      "bytes": 871
+    },
+    "train-data/b/ENTRY-SHADOW-SMOKE-RU.md": {
+      "sha256": "01f0887850488ecd52468dfd6e88dbb354de58083f056a562b12df413d293a88",
+      "bytes": 2091
     }
   },
   "manifestSelfHash": "Excluded to avoid recursive hash; Git commit pins manifest.",
