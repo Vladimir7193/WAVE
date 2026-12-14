@@ -1,0 +1,4 @@
+import {Engine} from './source/engine.mjs';
+const T=Date.UTC(2026,0,1),D=300000;
+function series(points,tf=5){let out=[];for(let k=0;k<points.length-1;k++){const [a,x]=points[k],[b,y]=points[k+1];for(let i=a;i<b;i++){const c=x+(y-x)*(i-a)/(b-a);out.push({t:T+i*tf*60000,o:c,h:c+.1,l:c-.1,c,tf});}}const [i,c]=points.at(-1);out.push({t:T+i*tf*60000,o:c,h:c+.1,l:c-.1,c,tf});return out;}
+for(const [name,p] of Object.entries({s1:[[0,106],[10,100],[20,110],[30,105],[40,123],[50,116],[60,130],[75,121],[90,110]],s2:[[0,106],[10,100],[20,110],[30,105],[40,122],[50,114],[60,130],[70,120],[80,125],[90,115],[105,130],[120,140]]})){const e=new Engine();const events=[];for(const b of series(p)){const r=e.push(b);if(r.length)events.push({idx:e.idx,c:b.c,events:r,status:e.status});}console.log(JSON.stringify({name,events,pivots:e.pivots,status:e.status},null,2));}
