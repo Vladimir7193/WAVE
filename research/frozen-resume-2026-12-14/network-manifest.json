@@ -1,0 +1,17 @@
+{
+  "method": "GET",
+  "url": "https://api.bybit.com/v5/market/time",
+  "httpStatus": 403,
+  "responseDate": "2026-12-14T05:29:14Z",
+  "meaning": "direct sandbox request denied by country; no conclusion about user status",
+  "files": {
+    "bybit-direct-body.txt": {
+      "sha256": "7ef856c945703d5772f1b1f2a8c65913247c9b0769302b10facfe14fa1e2083c",
+      "bytes": 96
+    },
+    "bybit-direct-headers.txt": {
+      "sha256": "8a9722ccf518aa1b93354b39a93b8dc7c2a3a2c9fb68c677e8517105a03c4ede",
+      "bytes": 322
+    }
+  }
+}

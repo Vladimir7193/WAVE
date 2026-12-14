@@ -1,0 +1,9 @@
+{
+  "attempted": true,
+  "endpoint": "https://api.bybit.com/v5/market/time",
+  "credentialSource": "user event; no credentials stored",
+  "httpStatus": 200,
+  "retCode": 0,
+  "bybitServerTime": 1797226276242,
+  "result": "success"
+}

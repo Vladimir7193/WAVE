@@ -1,0 +1,16 @@
+✔ B0: actual native ENTRY metadata -> immutable stream -> delayed shadow TP1 (6.402509ms)
+✔ B+L: actual native ENTRY metadata -> immutable stream -> delayed shadow TP1 (2.195559ms)
+✔ B+ATR+L: actual native ENTRY metadata -> immutable stream -> delayed shadow TP1 (2.732278ms)
+✔ B+NET+L: actual native ENTRY metadata -> immutable stream -> delayed shadow TP1 (2.823732ms)
+✔ B+ATR+NET+L: actual native ENTRY metadata -> immutable stream -> delayed shadow TP1 (2.397497ms)
+✔ N0: actual native ENTRY metadata -> immutable stream -> delayed shadow TP1 (2.744878ms)
+✔ bridge fails closed for unknown legacy ENTRY provenance and original-level mismatch (0.980623ms)
+✔ non-entry native lifecycle journal is not invented as another trade (0.845103ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105.3286

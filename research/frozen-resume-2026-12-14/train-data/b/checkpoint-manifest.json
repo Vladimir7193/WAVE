@@ -1,0 +1,219 @@
+{
+  "schema": "wave-unified-checkpoint-v1",
+  "status": "PARTIAL B / FULL B NOT ACCEPTED / C NOT RUN",
+  "expected_head": "bd88f90a4fd8642cb3af0a67a2123e672b58517c",
+  "source_zip_sha256": "cb72a4c1f4c465e51159c0b68e534be176e986dbb08d2a0d8e8866e54f421f90",
+  "test_evidence": "Historical ZIP logs only; no fresh tests in this checkpoint",
+  "historical_layers": [
+    "history/github-checkpoint-manifest.json",
+    "history/increment1-manifest.json",
+    "history/increment2-manifest.json"
+  ],
+  "inventory_scope": "Packaged research snapshot only; excludes this manifest itself, complete repository not claimed",
+  "files": {
+    "research/frozen-resume-2026-12-14/ACCEPTANCE.md": {
+      "bytes": 557,
+      "sha256": "0a482298cb9d8b39e8e4bcd76d32033fb5aec6fdcb4063b4cf3c91640221ca35"
+    },
+    "research/frozen-resume-2026-12-14/AMENDMENT-PROPOSAL-RU.md": {
+      "bytes": 9984,
+      "sha256": "8cc9961d8160711dd76d50e4734187c9a593a38935411aecc039c85b9371be40"
+    },
+    "research/frozen-resume-2026-12-14/FROZEN-PROTOCOL-PR8.md": {
+      "bytes": 12115,
+      "sha256": "0c32b47d60e23af186ecca4d6e8b7fd1f2c7295a07e116c5cd696a7c30a0bc67"
+    },
+    "research/frozen-resume-2026-12-14/NEXT-SESSION-RU.md": {
+      "bytes": 4778,
+      "sha256": "bb5ccbd5015816924c1300d07abb8760635fd7c93832817929650afe68852872"
+    },
+    "research/frozen-resume-2026-12-14/STATUS.md": {
+      "bytes": 4778,
+      "sha256": "bb5ccbd5015816924c1300d07abb8760635fd7c93832817929650afe68852872"
+    },
+    "research/frozen-resume-2026-12-14/train-data/DATA-GATE-RU.md": {
+      "bytes": 4548,
+      "sha256": "5a89fa51fa9642dae6db531e29297463bda55adca70901e241dab58e1971b422"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/ENTRY-SHADOW-SMOKE-RU.md": {
+      "bytes": 2091,
+      "sha256": "01f0887850488ecd52468dfd6e88dbb354de58083f056a562b12df413d293a88"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/GAP-OPEN-INDEPENDENT-REVIEW.md": {
+      "bytes": 3493,
+      "sha256": "ebe9f5844924deb5036f36ebcaa00e3de0eedb6b673ebe59657ad72f93a60c6a"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/GAP-OPEN-POLICY-RU.md": {
+      "bytes": 3788,
+      "sha256": "dcdf4a966fff0832df9d5b09219fc1797275f6438ff11ad68edb7258491d1f0d"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/LIFECYCLE-INCREMENT-RU.md": {
+      "bytes": 2552,
+      "sha256": "091edf8d0ab2724db3c84ecc9bbd8a329cd5bbbc841af70a48a7f2354e4720d9"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/LIFECYCLE-MATRIX-REPORT.md": {
+      "bytes": 7035,
+      "sha256": "9257a4e8780c9c737cb9d123bfc8fe341f255e4e3f0135d76788cfff844c15c8"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/PARTIAL-B-RU.md": {
+      "bytes": 4073,
+      "sha256": "f621242744fd9894e08dbf94ade8009112cdfa3fce3dddeba59216e2071acef6"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/SHADOW-REVIEW-RU.md": {
+      "bytes": 3573,
+      "sha256": "bd89035a4622a941bf026de5792061be6136fbb8cd5417880e9d9ce2ccd907fd"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/SYNTHETIC-B-CHECKPOINT-RU.md": {
+      "bytes": 7855,
+      "sha256": "40de7859d3b9c0cc857836fa99a9c3a1cc5f1747a6aefea3521aadbda6ce6086"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/b0-engine.mjs": {
+      "bytes": 9539,
+      "sha256": "6db2b12c6a9d1a3ff7bb91f5685449ae0ff13857f8c7d2025cd373046f56ecd5"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/entry-shadow-bridge.mjs": {
+      "bytes": 1272,
+      "sha256": "1c3f343f27b6e5f5a31acd274c15b28e025c0c52e13381ca7948acc674215f01"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/entry-shadow-integration-tests.txt": {
+      "bytes": 871,
+      "sha256": "ce6188384051d3ae6c32ea1f5ab6593cd20c896186bff03f7fc579d2da2d2c65"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/entry-shadow-integration.test.mjs": {
+      "bytes": 3009,
+      "sha256": "77589c9de9d08976af4a23ea17aa3c421df0e9d07ab3b7b38d0c17abc79e2bc5"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/gap-open-test-output.txt": {
+      "bytes": 8209,
+      "sha256": "8b49796495dbb83e814a1b76e0fb33814dd6d7166ca8679d830c8bc17a04fcf2"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/history/SYNTHETIC-REPORT-INCREMENT-RU.md": {
+      "bytes": 2790,
+      "sha256": "f013161a4ac901adf0679270e20a8cb2ea3867d3e6d3f16a94f29b9e719da7cb"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/history/github-checkpoint-manifest.json": {
+      "bytes": 5401,
+      "sha256": "da49b0f14c1bfbc017514599f81fbb47cbe6db28c142465e1c73a65d9e883107"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/history/increment1-manifest.json": {
+      "bytes": 1161,
+      "sha256": "62f1f2d4c1940aa0eb5843b8c979283d84b34e7f47c390f9f99271fedb0b7148"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/history/increment2-NEXT-SESSION-RU.md": {
+      "bytes": 4441,
+      "sha256": "6f50c369fbff58680ecbfd6ef9b5dca8290142482aaf4c89c5ac55b73588028b"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/history/increment2-STATUS.md": {
+      "bytes": 4427,
+      "sha256": "8555eaf009341bada99a6a462a3034ba7c1c03f956940d75daffd033ec7391f3"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/history/increment2-manifest.json": {
+      "bytes": 2372,
+      "sha256": "55d3a10338ae76be262c63facc771ee6346ff2630c92a4f0e58e4232094f4eb0"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/input-adapter-tests.txt": {
+      "bytes": 850,
+      "sha256": "e2d636c55084bf57ffcb3ff83c74d7078de256e0dd77f070ca0ba75d4a50e869"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/input-adapter.mjs": {
+      "bytes": 4376,
+      "sha256": "1a37db6139852bc8c63d27c3d649fa63162baf79eec97434e8355852e3451f0f"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/input-adapter.test.mjs": {
+      "bytes": 3690,
+      "sha256": "8661a6b02da71df58adb150ad1e69fec42a1dc0478fcf10259e5cf1fa1a07aa6"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/latest-synthetic-regression.txt": {
+      "bytes": 219913,
+      "sha256": "d15c4ee24f13a17945a8f39f57fdc45f713635dae9dcb74390313d14f1b31076"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/lifecycle-matrix-manifest.json": {
+      "bytes": 1459,
+      "sha256": "92e8e282da46918e90e34825884ea4be2b724991e826ed8eca93d1b0287f2313"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/lifecycle-matrix.test.mjs": {
+      "bytes": 16202,
+      "sha256": "ba68484a111625cb6821aa7ee12ad518e0df124cc719f61cc50f3f85c8773d50"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/manifest.json": {
+      "bytes": 1265,
+      "sha256": "1411a9ef78fe4589fd898690d2a282c7f2b2b46f348181023ae246d1ade83393"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/metadata-only-proposal.patch": {
+      "bytes": 1364,
+      "sha256": "9c0d8917ba9d59be39486a4dc1c6c7471d8121671230ac7dad6742361a8340b3"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/original-lifecycle-tests.txt": {
+      "bytes": 382750,
+      "sha256": "c50f7ef3aa5131a31b400d57cdc85b9b026cba707978aca0d92ee138d9e3ada1"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/pr7-engine.mjs": {
+      "bytes": 10426,
+      "sha256": "581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/pr7-syntax-check.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/proposed-lifecycle-tests.txt": {
+      "bytes": 194315,
+      "sha256": "16c6c612a824b37b9275aa1fc654ddef2bfecd35fbc69514e8bde6e7981d60c0"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/report-increment-regression.txt": {
+      "bytes": 14435,
+      "sha256": "c56d9047d0cf947eea7fd330f33b43ad247f0ccf07aa66d4f16c679fb6ea5397"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/report-pairing-tests.txt": {
+      "bytes": 1326,
+      "sha256": "5816f89dce27b768d5ba0398725d3ffa2b4cf16a89fdf8166f21bb6cd397c920"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/shadow-execution-tests.txt": {
+      "bytes": 8407,
+      "sha256": "0e6c88530f16945375c21895bccb5551dc0f1c926449eeac43738a2eceec4217"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/shadow-execution.mjs": {
+      "bytes": 15605,
+      "sha256": "e27791e241509fc58aed99695bf299f75a2c03154d862eef7a4da5ec52fdf994"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/shadow-execution.test.mjs": {
+      "bytes": 24549,
+      "sha256": "a685c78775d6cf6de5226e00b3030ce45b25816bd6588b7004a309f7fd4ec349"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/synthetic-final-report.json": {
+      "bytes": 609754,
+      "sha256": "5b40275b81e661bff5951e9069d969937ccd782e033673e1268d9814a28c1f20"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/synthetic-increment-regression.txt": {
+      "bytes": 12582,
+      "sha256": "061bd73b2f6a61b124c945e3aa94705f1da10858a45cc660ba56d37d6bbc3934"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/synthetic-report-tests.txt": {
+      "bytes": 1217,
+      "sha256": "db126a6e99f10b43fc43a684f3f97cc3be90fb1823f4b69ea9dacc21cc246819"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/synthetic-report.mjs": {
+      "bytes": 10549,
+      "sha256": "5906de36bcb40c1f2a5bc232e1b420919179392ce465830acce501641efd927b"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/synthetic-report.test.mjs": {
+      "bytes": 7876,
+      "sha256": "1f49636533d59ac0de585e134521b0b1d4b3a943770e16d9e8747a107a7dba82"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/variants-tests.txt": {
+      "bytes": 2428,
+      "sha256": "38f011e875f4528ea2657309a806ebaa48b2feaebbc0ca1927ca199d4c4d0755"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/variants.mjs": {
+      "bytes": 6853,
+      "sha256": "489b25bb33d38d532b6ef0e3acdb5f14a358a7a7cfbd0809f4d1d3b649b7e05b"
+    },
+    "research/frozen-resume-2026-12-14/train-data/b/variants.test.mjs": {
+      "bytes": 12767,
+      "sha256": "418518d0eaa0aa34a9bb2c218bc7898329f9f86e5f6f61fa0761ed43932d4c09"
+    },
+    "research/frozen-resume-2026-12-14/train-data/reference/accounting/settlement-accounting.mjs": {
+      "bytes": 7451,
+      "sha256": "89455a300c805b1ade55fe31ad55ff796837ec573e8dd32a2fb40bb5e0d08918"
+    }
+  }
+}

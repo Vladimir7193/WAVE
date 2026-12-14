@@ -1,0 +1,48 @@
+{
+  "candles": {
+    "mark": {
+      "count": 71712,
+      "duplicates": 0,
+      "gaps": 0,
+      "last_open_ms": 1783468500000,
+      "pages": 72,
+      "raw_normalized_exact": true,
+      "start_ms": 1761955200000
+    },
+    "trade": {
+      "count": 71712,
+      "duplicates": 0,
+      "gaps": 0,
+      "last_open_ms": 1783468500000,
+      "pages": 72,
+      "raw_normalized_exact": true,
+      "start_ms": 1761955200000
+    }
+  },
+  "checks": {
+    "all_market_request_and_response_bounds_pre_OOS": true,
+    "closed_before_acquisition": true,
+    "compressed_hash_inventory": true,
+    "derived15m_exact": 23904,
+    "funding_8h_diagnostic_count": 747,
+    "funding_mark_open_coverage": true,
+    "funding_pages": 5,
+    "ohlc_positive_decimal": true,
+    "raw_to_normalized_exact": true,
+    "repeated_boundary_response_consistency": true,
+    "train_5m": 63072,
+    "unique_contiguous_utc_5m": true,
+    "warmup_5m": 8640
+  },
+  "dataset_id": "bybit-linear-BTCUSDT-warmup-TRAIN-20251101-20260708-retrieved-20261214",
+  "limitations": [
+    "Independent verifier is a separate implementation, not an independent exchange data source",
+    "Historical funding schedule remains uncertified; 8h grid is diagnostic",
+    "Funding sampled mark open approximation/entry-exit ordering uncertainty remains for B/C",
+    "No acquisition or outcome evaluation of validation/final; no B/C run"
+  ],
+  "manifest_sha256": "6bd45aa44a9a945ad67bc1b1ee8c57a7f6f63d0e6fe4747aaa57898b804ac498",
+  "python": "3.15.1",
+  "status": "PASS_STRUCTURAL_TRAIN_DATA_GATE",
+  "verifier_sha256": "fae548d811fcc4a1cfaf9988a6176e4e176208814f8eb56315a4447d824ed59f"
+}

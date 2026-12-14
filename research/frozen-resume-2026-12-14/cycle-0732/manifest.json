@@ -1,0 +1,16 @@
+{
+  "schema": "wave-early-cycle-checkpoint-v1",
+  "status": "PARTIAL B / FULL B NOT ACCEPTED / C NOT RUN",
+  "parent_head": "a204a295b2c044366bdd0bff31d2f00dbf5da690",
+  "authorization_message": "msg_x60ap2cdcm47hp3sa3qx",
+  "github_writes_performed_by_worker": false,
+  "new_tests_claimed": false,
+  "zip_independently_verified": false,
+  "files": {
+    "CYCLE-CHECKPOINT-RU.md": {
+      "bytes": 2245,
+      "sha256": "0a5ede4bdddb7ecbec5375c7d82ee6b466f0508c2276c5ccecd47442c475a37d"
+    }
+  },
+  "self_hash": "excluded; commit pins manifest"
+}

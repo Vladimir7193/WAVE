@@ -1,0 +1,37 @@
+{
+  "files": {
+    "input-adapter-tests.txt": {
+      "bytes": 850,
+      "sha256": "e2d636c55084bf57ffcb3ff83c74d7078de256e0dd77f070ca0ba75d4a50e869"
+    },
+    "input-adapter.mjs": {
+      "bytes": 4376,
+      "sha256": "1a37db6139852bc8c63d27c3d649fa63162baf79eec97434e8355852e3451f0f"
+    },
+    "input-adapter.test.mjs": {
+      "bytes": 3690,
+      "sha256": "8661a6b02da71df58adb150ad1e69fec42a1dc0478fcf10259e5cf1fa1a07aa6"
+    },
+    "pr7-engine.mjs": {
+      "bytes": 10426,
+      "sha256": "581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2"
+    },
+    "pr7-syntax-check.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "market_replay": "NOT_RUN",
+  "node": "v26.12.1",
+  "pinned_engine_blob": "4e1c5c8a7a598b11f8aab1918c0fc82fb26c574b",
+  "pinned_pr7_commit": "8a125b00e0541bc169fadef2903f7532b7067011",
+  "six_variants": "NOT_IMPLEMENTED",
+  "status": "PARTIAL_B_NOT_COMPLETE",
+  "tests": {
+    "fail": 0,
+    "pass": 10,
+    "scope": "Input adapter/pinned PR7 synthetic only; NOT full B acceptance",
+    "skip": 0
+  },
+  "historical_scope": "First input-adapter increment only; current aggregate status in checkpoint-manifest.json and ../../NEXT-SESSION-RU.md"
+}

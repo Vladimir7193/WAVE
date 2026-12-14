@@ -1,0 +1,143 @@
+{
+  "status": "PASS",
+  "checks": [
+    {
+      "boundary": "warmup_start",
+      "kind": "trade",
+      "http": 200,
+      "retCode": 0,
+      "rows": 1,
+      "params": {
+        "category": "linear",
+        "symbol": "BTCUSDT",
+        "interval": "5",
+        "start": 1761955200000,
+        "end": 1761955499999,
+        "limit": 1
+      }
+    },
+    {
+      "boundary": "warmup_start",
+      "kind": "mark",
+      "http": 200,
+      "retCode": 0,
+      "rows": 1,
+      "params": {
+        "category": "linear",
+        "symbol": "BTCUSDT",
+        "interval": "5",
+        "start": 1761955200000,
+        "end": 1761955499999,
+        "limit": 1
+      }
+    },
+    {
+      "boundary": "warmup_start",
+      "kind": "funding",
+      "http": 200,
+      "retCode": 0,
+      "rows": 1,
+      "params": {
+        "category": "linear",
+        "symbol": "BTCUSDT",
+        "startTime": 1761955200000,
+        "endTime": 1761983999999,
+        "limit": 200
+      }
+    },
+    {
+      "boundary": "train_start",
+      "kind": "trade",
+      "http": 200,
+      "retCode": 0,
+      "rows": 1,
+      "params": {
+        "category": "linear",
+        "symbol": "BTCUSDT",
+        "interval": "5",
+        "start": 1764547200000,
+        "end": 1764547499999,
+        "limit": 1
+      }
+    },
+    {
+      "boundary": "train_start",
+      "kind": "mark",
+      "http": 200,
+      "retCode": 0,
+      "rows": 1,
+      "params": {
+        "category": "linear",
+        "symbol": "BTCUSDT",
+        "interval": "5",
+        "start": 1764547200000,
+        "end": 1764547499999,
+        "limit": 1
+      }
+    },
+    {
+      "boundary": "train_start",
+      "kind": "funding",
+      "http": 200,
+      "retCode": 0,
+      "rows": 1,
+      "params": {
+        "category": "linear",
+        "symbol": "BTCUSDT",
+        "startTime": 1764547200000,
+        "endTime": 1764575999999,
+        "limit": 200
+      }
+    },
+    {
+      "boundary": "train_end",
+      "kind": "trade",
+      "http": 200,
+      "retCode": 0,
+      "rows": 1,
+      "params": {
+        "category": "linear",
+        "symbol": "BTCUSDT",
+        "interval": "5",
+        "start": 1783468500000,
+        "end": 1783468799999,
+        "limit": 1
+      }
+    },
+    {
+      "boundary": "train_end",
+      "kind": "mark",
+      "http": 200,
+      "retCode": 0,
+      "rows": 1,
+      "params": {
+        "category": "linear",
+        "symbol": "BTCUSDT",
+        "interval": "5",
+        "start": 1783468500000,
+        "end": 1783468799999,
+        "limit": 1
+      }
+    },
+    {
+      "boundary": "train_end",
+      "kind": "funding",
+      "http": 200,
+      "retCode": 0,
+      "rows": 1,
+      "params": {
+        "category": "linear",
+        "symbol": "BTCUSDT",
+        "startTime": 1783440000000,
+        "endTime": 1783468799999,
+        "limit": 200
+      }
+    }
+  ],
+  "counts": {
+    "clock": 1,
+    "trade": 3,
+    "mark": 3,
+    "funding": 3
+  }
+}

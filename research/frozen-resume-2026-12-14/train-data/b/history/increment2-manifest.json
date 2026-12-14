@@ -1,0 +1,70 @@
+{
+  "status": "PARTIAL_B_FULL_B_NOT_ACCEPTED",
+  "parent_head": "bd88f90a4fd8642cb3af0a67a2123e672b58517c",
+  "latest_synthetic_tests": {
+    "total": 1106,
+    "pass": 1106,
+    "fail": 0,
+    "skipped": 0
+  },
+  "data_gate": "BLOCKED_MISSING_BYTES",
+  "independent_full_b": "NOT_ACCEPTED_LATEST_FIXES_NOT_CERTIFIED",
+  "files": {
+    "variants.mjs": {
+      "sha256": "489b25bb33d38d532b6ef0e3acdb5f14a358a7a7cfbd0809f4d1d3b649b7e05b",
+      "bytes": 6853
+    },
+    "lifecycle-matrix.test.mjs": {
+      "sha256": "ba68484a111625cb6821aa7ee12ad518e0df124cc719f61cc50f3f85c8773d50",
+      "bytes": 16202
+    },
+    "synthetic-report.mjs": {
+      "sha256": "5906de36bcb40c1f2a5bc232e1b420919179392ce465830acce501641efd927b",
+      "bytes": 10549
+    },
+    "synthetic-report.test.mjs": {
+      "sha256": "1f49636533d59ac0de585e134521b0b1d4b3a943770e16d9e8747a107a7dba82",
+      "bytes": 7876
+    },
+    "synthetic-final-report.json": {
+      "sha256": "5b40275b81e661bff5951e9069d969937ccd782e033673e1268d9814a28c1f20",
+      "bytes": 609754
+    },
+    "report-pairing-tests.txt": {
+      "sha256": "5816f89dce27b768d5ba0398725d3ffa2b4cf16a89fdf8166f21bb6cd397c920",
+      "bytes": 1326
+    },
+    "latest-synthetic-regression.txt": {
+      "sha256": "d15c4ee24f13a17945a8f39f57fdc45f713635dae9dcb74390313d14f1b31076",
+      "bytes": 219913
+    },
+    "LIFECYCLE-MATRIX-REPORT.md": {
+      "sha256": "9257a4e8780c9c737cb9d123bfc8fe341f255e4e3f0135d76788cfff844c15c8",
+      "bytes": 7035
+    },
+    "proposed-lifecycle-tests.txt": {
+      "sha256": "16c6c612a824b37b9275aa1fc654ddef2bfecd35fbc69514e8bde6e7981d60c0",
+      "bytes": 194315
+    },
+    "lifecycle-matrix-manifest.json": {
+      "sha256": "92e8e282da46918e90e34825884ea4be2b724991e826ed8eca93d1b0287f2313",
+      "bytes": 1459
+    },
+    "original-lifecycle-tests.txt": {
+      "sha256": "c50f7ef3aa5131a31b400d57cdc85b9b026cba707978aca0d92ee138d9e3ada1",
+      "bytes": 382750
+    },
+    "metadata-only-proposal.patch": {
+      "sha256": "9c0d8917ba9d59be39486a4dc1c6c7471d8121671230ac7dad6742361a8340b3",
+      "bytes": 1364
+    },
+    "NEXT-SESSION-RU.md": {
+      "sha256": "6f50c369fbff58680ecbfd6ef9b5dca8290142482aaf4c89c5ac55b73588028b",
+      "bytes": 4441
+    },
+    "STATUS.md": {
+      "sha256": "8555eaf009341bada99a6a462a3034ba7c1c03f956940d75daffd033ec7391f3",
+      "bytes": 4427
+    }
+  }
+}

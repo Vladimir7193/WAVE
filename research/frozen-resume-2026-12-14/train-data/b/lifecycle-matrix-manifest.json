@@ -1,0 +1,31 @@
+{
+  "runtime": "v26.12.1",
+  "scope": "synthetic only; implementation evidence, not independent acceptance",
+  "source_snapshot": "/tasklet/threads/a_ktrzkm7ftjasa50gsgcs/work/snapshot/research/frozen-resume-2026-12-14/train-data/b",
+  "files": {
+    "b0-engine.mjs": "6db2b12c6a9d1a3ff7bb91f5685449ae0ff13857f8c7d2025cd373046f56ecd5",
+    "pr7-engine.mjs": "581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2",
+    "input-adapter.mjs": "1a37db6139852bc8c63d27c3d649fa63162baf79eec97434e8355852e3451f0f",
+    "variants.original.mjs": "fbbbd43836dea9cc8614322c3792c9a66347267c7e0f2ac4ac7531d5d742ce0d",
+    "variants.proposed.mjs": "489b25bb33d38d532b6ef0e3acdb5f14a358a7a7cfbd0809f4d1d3b649b7e05b",
+    "variants.test.mjs": "418518d0eaa0aa34a9bb2c218bc7898329f9f86e5f6f61fa0761ed43932d4c09",
+    "lifecycle-matrix.test.mjs": "ba68484a111625cb6821aa7ee12ad518e0df124cc719f61cc50f3f85c8773d50",
+    "metadata-only-proposal.patch": "9c0d8917ba9d59be39486a4dc1c6c7471d8121671230ac7dad6742361a8340b3",
+    "original-lifecycle-tests.txt": "c50f7ef3aa5131a31b400d57cdc85b9b026cba707978aca0d92ee138d9e3ada1",
+    "proposed-lifecycle-tests.txt": "16c6c612a824b37b9275aa1fc654ddef2bfecd35fbc69514e8bde6e7981d60c0"
+  },
+  "original": {
+    "matrixTests": 948,
+    "pass": 732,
+    "fail": 216,
+    "exitCode": 1
+  },
+  "proposal": {
+    "matrixTests": 948,
+    "existingTests": 23,
+    "total": 971,
+    "pass": 971,
+    "fail": 0,
+    "exitCode": 0
+  }
+}

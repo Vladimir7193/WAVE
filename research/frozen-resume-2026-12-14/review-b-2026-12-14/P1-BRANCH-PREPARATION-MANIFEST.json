@@ -1,0 +1,73 @@
+{
+  "schema": "WAVE_P1_BRANCH_PREPARATION_V1",
+  "status": "PROPOSAL_ONLY_FULL_B_NOT_ACCEPTED_C_NOT_RUN",
+  "baseHEAD": "22e9e0d997aac2d8745114cb099e8a5e957d00c5",
+  "branch": "smoke/fresh-btc-2026-12-14",
+  "pullRequest": 9,
+  "candidate": {
+    "files": 60,
+    "bytes": 3313091,
+    "sizeAndSha256": "all match inventory",
+    "construction": "58 emergency snapshot + 2 pinned 0fd76162 cycle0732 docs; no overlay"
+  },
+  "implementationProposal": {
+    "files": 3,
+    "addedLines": 19,
+    "removedLines": 8,
+    "codeApplied": false,
+    "checksOrTestsRun": false,
+    "candidatePatchDelta": "Only report hunk header -14/+14 retargeted to -13/+13; source semantics unchanged"
+  },
+  "files": [
+    {
+      "path": "research/frozen-resume-2026-12-14/review-b-2026-12-14/P1-BRANCH-TARGETED-PROPOSAL-RU.md",
+      "bytes": 12700,
+      "sha256": "96f898d56ca16d4b7410fab2b2dc019b68c06ab7d18704bcb9fdec5b8af44874",
+      "existsAtPinnedHEAD": false,
+      "role": "documentation-only"
+    },
+    {
+      "path": "research/frozen-resume-2026-12-14/review-b-2026-12-14/P1-BRANCH-TARGETED-22e9e0d.patch",
+      "bytes": 6455,
+      "sha256": "4156239937cccfe360c06c18be87bf84fba0ff69cc81b35b868c2f27a59f838f",
+      "existsAtPinnedHEAD": false,
+      "role": "proposal-text-only"
+    },
+    {
+      "path": "research/frozen-resume-2026-12-14/review-b-2026-12-14/P1-TARGETED-REGRESSIONS-PROPOSAL-RU.md",
+      "bytes": 13985,
+      "sha256": "30d768178e4fa764ea80bfc63ff19ef948abe5a9def7fbe66c1d5af247ae7b9f",
+      "existsAtPinnedHEAD": false,
+      "role": "documentation-only"
+    }
+  ],
+  "selfExcluded": true,
+  "manifestPath": "research/frozen-resume-2026-12-14/review-b-2026-12-14/P1-BRANCH-PREPARATION-MANIFEST.json",
+  "manifestExistsAtPinnedHEAD": false,
+  "ciReview": {
+    "inspection": "static trees only; no workflow/check run tools called",
+    "head": {
+      "sha": "22e9e0d997aac2d8745114cb099e8a5e957d00c5",
+      "truncated": false,
+      "workflows": []
+    },
+    "base": {
+      "sha": "8a125b00e0541bc169fadef2903f7532b7067011",
+      "truncated": false,
+      "workflows": []
+    },
+    "externalCI": "UNKNOWN; apps/webhooks/organization settings not inspected",
+    "zeroTriggerRiskOption": "Local checkpoint; defer GitHub push until external-trigger review or explicit permission for possible auto-CI"
+  },
+  "approvalRequired": [
+    "exact GitHub documentation-only publication",
+    "implementation patch application",
+    "exact future regression code changes and execution"
+  ],
+  "limitations": [
+    "No new behavioral PASS",
+    "No real dataset/archive workaround",
+    "B-R2/B-R4/F2/F3 NOT VERIFIED",
+    "Missing HEAD candidate report enhancements not restored"
+  ]
+}

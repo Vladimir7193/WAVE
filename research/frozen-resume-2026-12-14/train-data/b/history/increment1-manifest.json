@@ -1,0 +1,34 @@
+{
+  "parent": "bd88f90a4fd8642cb3af0a67a2123e672b58517c",
+  "status": "PARTIAL_B_NOT_ACCEPTED",
+  "files": {
+    "synthetic-report.mjs": {
+      "bytes": 10103,
+      "sha256": "e1d295790a571902dd89d9a7f588caa1d8fc85cf25852bf4f9c4bb8f19ad59e6"
+    },
+    "synthetic-report.test.mjs": {
+      "bytes": 7276,
+      "sha256": "b3268289e6b6e032c59f76305f35c36efc99f550f4ab0fab8d3f09de767e2abe"
+    },
+    "synthetic-report-tests.txt": {
+      "bytes": 1217,
+      "sha256": "db126a6e99f10b43fc43a684f3f97cc3be90fb1823f4b69ea9dacc21cc246819"
+    },
+    "synthetic-final-report.json": {
+      "bytes": 598576,
+      "sha256": "94b101ac4b1948107ef04d5cb309c8b3c7b0f1901273c4c8f7605d7b2be5c5fb"
+    },
+    "report-increment-regression.txt": {
+      "bytes": 14435,
+      "sha256": "c56d9047d0cf947eea7fd330f33b43ad247f0ccf07aa66d4f16c679fb6ea5397"
+    },
+    "synthetic-increment-regression.txt": {
+      "bytes": 12582,
+      "sha256": "061bd73b2f6a61b124c945e3aa94705f1da10858a45cc660ba56d37d6bbc3934"
+    },
+    "SYNTHETIC-REPORT-INCREMENT-RU.md": {
+      "bytes": 2790,
+      "sha256": "f013161a4ac901adf0679270e20a8cb2ea3867d3e6d3f16a94f29b9e719da7cb"
+    }
+  }
+}
