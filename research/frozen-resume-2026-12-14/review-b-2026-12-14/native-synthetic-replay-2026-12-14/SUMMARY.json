@@ -1,0 +1,632 @@
+{
+  "baseline": "a7de024b30f7219cda60c5ac96776b9814f8867b",
+  "nativeConfig": "DEFAULTS unchanged",
+  "scenarios": [
+    {
+      "name": "monotone-up",
+      "expected": "no-pattern",
+      "bars": 151,
+      "counts": {},
+      "pivotReplacementObservations": 0
+    },
+    {
+      "name": "range",
+      "expected": "no impulse in equal alternating range",
+      "bars": 141,
+      "counts": {},
+      "pivotReplacementObservations": 0
+    },
+    {
+      "name": "incomplete-wave",
+      "expected": "sixth pivot lacks right=3 confirmation",
+      "bars": 63,
+      "counts": {},
+      "pivotReplacementObservations": 0
+    },
+    {
+      "name": "S1-short-native",
+      "expected": "natural S1 short ENTRY and complete TP lifecycle",
+      "bars": 91,
+      "counts": {
+        "CANDIDATE": 1,
+        "ENTRY": 1,
+        "TP1": 1,
+        "TP2": 1,
+        "TP3": 1
+      },
+      "pivotReplacementObservations": 0
+    },
+    {
+      "name": "S1-long-native",
+      "expected": "natural mirrored S1 long ENTRY and complete TP lifecycle",
+      "bars": 91,
+      "counts": {
+        "CANDIDATE": 1,
+        "ENTRY": 1,
+        "TP1": 1,
+        "TP2": 1,
+        "TP3": 1
+      },
+      "pivotReplacementObservations": 0
+    },
+    {
+      "name": "S2-long-native",
+      "expected": "natural S2 long ENTRY after ABC; old S1 may fail RR",
+      "bars": 121,
+      "counts": {
+        "CANDIDATE": 2,
+        "ENTRY": 1,
+        "TP1": 1
+      },
+      "pivotReplacementObservations": 0
+    },
+    {
+      "name": "S2-short-native",
+      "expected": "natural mirrored S2 short ENTRY",
+      "bars": 121,
+      "counts": {
+        "CANDIDATE": 2,
+        "ENTRY": 1,
+        "TP1": 1
+      },
+      "pivotReplacementObservations": 0
+    },
+    {
+      "name": "wick-only-false-breakout",
+      "expected": "wick crosses but close does not: no ENTRY",
+      "bars": 81,
+      "counts": {
+        "CANDIDATE": 1,
+        "INVALIDATED": 1
+      },
+      "pivotReplacementObservations": 0
+    },
+    {
+      "name": "closed-breakout-then-failure",
+      "expected": "valid close ENTRY followed by STOP, not a forbidden-signal test",
+      "bars": 81,
+      "counts": {
+        "CANDIDATE": 1,
+        "ENTRY": 1,
+        "STOP": 1
+      },
+      "pivotReplacementObservations": 0
+    },
+    {
+      "name": "early15-native",
+      "expected": "natural BREAKOUT_15 alert only",
+      "bars": 61,
+      "counts": {
+        "BREAKOUT_15": 1
+      },
+      "pivotReplacementObservations": 0
+    },
+    {
+      "name": "S1-on-15m",
+      "expected": "never trading ENTRY on15m",
+      "bars": 91,
+      "counts": {
+        "BREAKOUT_15": 2
+      },
+      "pivotReplacementObservations": 0
+    }
+  ],
+  "checks": [
+    {
+      "name": "monotone-up: expected forbidden events absent",
+      "pass": true
+    },
+    {
+      "name": "monotone-up: prefix-only causality",
+      "pass": true
+    },
+    {
+      "name": "monotone-up: split serialize/restore exact events and final state",
+      "pass": true
+    },
+    {
+      "name": "monotone-up: duplicate/out-of-order no mutation",
+      "pass": true
+    },
+    {
+      "name": "range: expected forbidden events absent",
+      "pass": true
+    },
+    {
+      "name": "range: prefix-only causality",
+      "pass": true
+    },
+    {
+      "name": "range: split serialize/restore exact events and final state",
+      "pass": true
+    },
+    {
+      "name": "range: duplicate/out-of-order no mutation",
+      "pass": true
+    },
+    {
+      "name": "incomplete-wave: expected forbidden events absent",
+      "pass": true
+    },
+    {
+      "name": "incomplete-wave: prefix-only causality",
+      "pass": true
+    },
+    {
+      "name": "incomplete-wave: split serialize/restore exact events and final state",
+      "pass": true
+    },
+    {
+      "name": "incomplete-wave: duplicate/out-of-order no mutation",
+      "pass": true
+    },
+    {
+      "name": "S1-short-native: expected forbidden events absent",
+      "pass": true
+    },
+    {
+      "name": "S1-short-native: prefix-only causality",
+      "pass": true
+    },
+    {
+      "name": "S1-short-native: split serialize/restore exact events and final state",
+      "pass": true
+    },
+    {
+      "name": "S1-short-native: duplicate/out-of-order no mutation",
+      "pass": true
+    },
+    {
+      "name": "S1-long-native: expected forbidden events absent",
+      "pass": true
+    },
+    {
+      "name": "S1-long-native: prefix-only causality",
+      "pass": true
+    },
+    {
+      "name": "S1-long-native: split serialize/restore exact events and final state",
+      "pass": true
+    },
+    {
+      "name": "S1-long-native: duplicate/out-of-order no mutation",
+      "pass": true
+    },
+    {
+      "name": "S2-long-native: expected forbidden events absent",
+      "pass": true
+    },
+    {
+      "name": "S2-long-native: prefix-only causality",
+      "pass": true
+    },
+    {
+      "name": "S2-long-native: split serialize/restore exact events and final state",
+      "pass": true
+    },
+    {
+      "name": "S2-long-native: duplicate/out-of-order no mutation",
+      "pass": true
+    },
+    {
+      "name": "S2-short-native: expected forbidden events absent",
+      "pass": true
+    },
+    {
+      "name": "S2-short-native: prefix-only causality",
+      "pass": true
+    },
+    {
+      "name": "S2-short-native: split serialize/restore exact events and final state",
+      "pass": true
+    },
+    {
+      "name": "S2-short-native: duplicate/out-of-order no mutation",
+      "pass": true
+    },
+    {
+      "name": "wick-only-false-breakout: expected forbidden events absent",
+      "pass": true
+    },
+    {
+      "name": "wick-only-false-breakout: prefix-only causality",
+      "pass": true
+    },
+    {
+      "name": "wick-only-false-breakout: split serialize/restore exact events and final state",
+      "pass": true
+    },
+    {
+      "name": "wick-only-false-breakout: duplicate/out-of-order no mutation",
+      "pass": true
+    },
+    {
+      "name": "closed-breakout-then-failure: expected forbidden events absent",
+      "pass": true
+    },
+    {
+      "name": "closed-breakout-then-failure: prefix-only causality",
+      "pass": true
+    },
+    {
+      "name": "closed-breakout-then-failure: split serialize/restore exact events and final state",
+      "pass": true
+    },
+    {
+      "name": "closed-breakout-then-failure: duplicate/out-of-order no mutation",
+      "pass": true
+    },
+    {
+      "name": "early15-native: expected forbidden events absent",
+      "pass": true
+    },
+    {
+      "name": "early15-native: prefix-only causality",
+      "pass": true
+    },
+    {
+      "name": "early15-native: split serialize/restore exact events and final state",
+      "pass": true
+    },
+    {
+      "name": "early15-native: duplicate/out-of-order no mutation",
+      "pass": true
+    },
+    {
+      "name": "S1-on-15m: expected forbidden events absent",
+      "pass": true
+    },
+    {
+      "name": "S1-on-15m: prefix-only causality",
+      "pass": true
+    },
+    {
+      "name": "S1-on-15m: split serialize/restore exact events and final state",
+      "pass": true
+    },
+    {
+      "name": "S1-on-15m: duplicate/out-of-order no mutation",
+      "pass": true
+    },
+    {
+      "name": "natural nonzero S1 both sides",
+      "pass": true
+    },
+    {
+      "name": "natural nonzero S2 both sides",
+      "pass": true
+    },
+    {
+      "name": "closed false breakout produces real stop",
+      "pass": true
+    },
+    {
+      "name": "natural EARLY15 emitted",
+      "pass": true
+    }
+  ],
+  "scannerCases": [
+    {
+      "name": "native cold warmup suppresses historical signals",
+      "pass": true,
+      "engineIdx": 90,
+      "events": []
+    },
+    {
+      "name": "native incremental live ENTRY matches Engine",
+      "pass": true,
+      "calls": [
+        [
+          "SYNTHETICUSDT",
+          5
+        ],
+        [
+          "SYNTHETICUSDT",
+          5,
+          {
+            "start": 1767246000000,
+            "end": 1767246304000
+          }
+        ]
+      ],
+      "events": [
+        {
+          "type": "ENTRY",
+          "setup": "S1",
+          "dir": -1,
+          "time": 1767246300000,
+          "candleTime": 1767246000000,
+          "pivotTime": 1767243600000,
+          "price": 125.2,
+          "setupId": "1|SYNTHETICUSDT|5|S1|-1|1767228600000:99.9|1767231600000:110.1|1767234600000:104.9|1767237600000:123.1|1767240600000:115.9|1767243600000:130.1",
+          "initialEntry": 125.2,
+          "initialSL": 130.21728314328038,
+          "initialRisk": 5.01728314328038,
+          "sl": 130.21728314328038,
+          "targets": [
+            118.5636,
+            115,
+            111.4364
+          ],
+          "rr": 1.3227078900037967,
+          "netRR": 1.3227078900037967,
+          "economics": {
+            "risk": 5.01728314328038,
+            "reward": 6.636400000000009,
+            "rr": 1.3227078900037967,
+            "netRR": 1.3227078900037967,
+            "winCosts": 0,
+            "lossCosts": 0,
+            "feeBps": 0,
+            "slippageBps": 0
+          },
+          "symbol": "SYNTHETICUSDT",
+          "tf": 5,
+          "revision": 1,
+          "observedAt": 1767246304000,
+          "id": "444efbe8600d955eb8129ff9",
+          "delivery": "live"
+        }
+      ],
+      "outbox": [
+        {
+          "id": "444efbe8600d955eb8129ff9",
+          "event": {
+            "type": "ENTRY",
+            "setup": "S1",
+            "dir": -1,
+            "time": 1767246300000,
+            "candleTime": 1767246000000,
+            "pivotTime": 1767243600000,
+            "price": 125.2,
+            "setupId": "1|SYNTHETICUSDT|5|S1|-1|1767228600000:99.9|1767231600000:110.1|1767234600000:104.9|1767237600000:123.1|1767240600000:115.9|1767243600000:130.1",
+            "initialEntry": 125.2,
+            "initialSL": 130.21728314328038,
+            "initialRisk": 5.01728314328038,
+            "sl": 130.21728314328038,
+            "targets": [
+              118.5636,
+              115,
+              111.4364
+            ],
+            "rr": 1.3227078900037967,
+            "netRR": 1.3227078900037967,
+            "economics": {
+              "risk": 5.01728314328038,
+              "reward": 6.636400000000009,
+              "rr": 1.3227078900037967,
+              "netRR": 1.3227078900037967,
+              "winCosts": 0,
+              "lossCosts": 0,
+              "feeBps": 0,
+              "slippageBps": 0
+            },
+            "symbol": "SYNTHETICUSDT",
+            "tf": 5,
+            "revision": 1,
+            "observedAt": 1767246304000,
+            "id": "444efbe8600d955eb8129ff9",
+            "delivery": "live"
+          },
+          "status": "pending",
+          "attempts": 0,
+          "createdAt": 1767246304000,
+          "nextAt": 1767246304000
+        }
+      ]
+    },
+    {
+      "name": "R1 empty cold then retry",
+      "finding": true,
+      "error": "Нет закрытых свечей",
+      "retainedAfterFailure": true,
+      "calls": [
+        [
+          "SYNTHETICUSDT",
+          5
+        ],
+        [
+          "SYNTHETICUSDT",
+          5,
+          {
+            "start": 300000,
+            "end": 300000000
+          }
+        ]
+      ],
+      "engineIdx": 29
+    },
+    {
+      "name": "R1 malformed cold prefix then retry leaks warmup notification",
+      "finding": true,
+      "error": "Некорректная OHLC",
+      "retainedIdx": 66,
+      "calls": [
+        [
+          "SYNTHETICUSDT",
+          5
+        ],
+        [
+          "SYNTHETICUSDT",
+          5,
+          {
+            "start": 1767245700000,
+            "end": 1767246007000
+          }
+        ]
+      ],
+      "events": [
+        {
+          "type": "ENTRY",
+          "setup": "S1",
+          "dir": -1,
+          "time": 1767246300000,
+          "candleTime": 1767246000000,
+          "pivotTime": 1767243600000,
+          "price": 125.2,
+          "setupId": "1|SYNTHETICUSDT|5|S1|-1|1767228600000:99.9|1767231600000:110.1|1767234600000:104.9|1767237600000:123.1|1767240600000:115.9|1767243600000:130.1",
+          "initialEntry": 125.2,
+          "initialSL": 130.21728314328038,
+          "initialRisk": 5.01728314328038,
+          "sl": 130.21728314328038,
+          "targets": [
+            118.5636,
+            115,
+            111.4364
+          ],
+          "rr": 1.3227078900037967,
+          "netRR": 1.3227078900037967,
+          "economics": {
+            "risk": 5.01728314328038,
+            "reward": 6.636400000000009,
+            "rr": 1.3227078900037967,
+            "netRR": 1.3227078900037967,
+            "winCosts": 0,
+            "lossCosts": 0,
+            "feeBps": 0,
+            "slippageBps": 0
+          },
+          "symbol": "SYNTHETICUSDT",
+          "tf": 5,
+          "revision": 1,
+          "observedAt": 1767246307000,
+          "id": "444efbe8600d955eb8129ff9",
+          "delivery": "live"
+        }
+      ],
+      "outbox": [
+        {
+          "id": "444efbe8600d955eb8129ff9",
+          "event": {
+            "type": "ENTRY",
+            "setup": "S1",
+            "dir": -1,
+            "time": 1767246300000,
+            "candleTime": 1767246000000,
+            "pivotTime": 1767243600000,
+            "price": 125.2,
+            "setupId": "1|SYNTHETICUSDT|5|S1|-1|1767228600000:99.9|1767231600000:110.1|1767234600000:104.9|1767237600000:123.1|1767240600000:115.9|1767243600000:130.1",
+            "initialEntry": 125.2,
+            "initialSL": 130.21728314328038,
+            "initialRisk": 5.01728314328038,
+            "sl": 130.21728314328038,
+            "targets": [
+              118.5636,
+              115,
+              111.4364
+            ],
+            "rr": 1.3227078900037967,
+            "netRR": 1.3227078900037967,
+            "economics": {
+              "risk": 5.01728314328038,
+              "reward": 6.636400000000009,
+              "rr": 1.3227078900037967,
+              "netRR": 1.3227078900037967,
+              "winCosts": 0,
+              "lossCosts": 0,
+              "feeBps": 0,
+              "slippageBps": 0
+            },
+            "symbol": "SYNTHETICUSDT",
+            "tf": 5,
+            "revision": 1,
+            "observedAt": 1767246307000,
+            "id": "444efbe8600d955eb8129ff9",
+            "delivery": "live"
+          },
+          "status": "pending",
+          "attempts": 0,
+          "createdAt": 1767246307000,
+          "nextAt": 1767246307000
+        }
+      ]
+    },
+    {
+      "name": "native gap deletes warm state before future bar push",
+      "pass": true,
+      "error": "Пропуск свечей: безопасный повторный прогрев на следующем цикле",
+      "calls": [
+        [
+          "SYNTHETICUSDT",
+          5
+        ],
+        [
+          "SYNTHETICUSDT",
+          5,
+          {
+            "start": 1767234600000,
+            "end": 1767235202000
+          }
+        ]
+      ],
+      "events": []
+    }
+  ],
+  "robust": {
+    "normalizeSourceSHA256": "44125b7719b4e10d2f7dd0ded522dc0c1262932d614b166c834f327154204974",
+    "conflictingDuplicate": {
+      "input": [
+        [
+          "1767228600000",
+          "100",
+          "100.1",
+          "99.9",
+          "100",
+          "1"
+        ],
+        [
+          "1767228600000",
+          "100",
+          "100.1",
+          "99.9",
+          "100.05",
+          "1"
+        ]
+      ],
+      "AB": [
+        {
+          "t": 1767228600000,
+          "o": 100,
+          "h": 100.1,
+          "l": 99.9,
+          "c": 100.05,
+          "v": 1,
+          "tf": 5
+        }
+      ],
+      "BA": [
+        {
+          "t": 1767228600000,
+          "o": 100,
+          "h": 100.1,
+          "l": 99.9,
+          "c": 100,
+          "v": 1,
+          "tf": 5
+        }
+      ],
+      "orderDependent": true
+    },
+    "identicalDuplicateCount": 1,
+    "nonpositiveOHLC": {
+      "normalized": [
+        {
+          "t": 1767225600000,
+          "o": 0,
+          "h": 1,
+          "l": -1,
+          "c": 0,
+          "v": 1,
+          "tf": 5
+        }
+      ],
+      "engineAccepted": true,
+      "error": null
+    },
+    "engineGap": {
+      "note": "Engine is not the continuity boundary; Scanner is tested above",
+      "accepted": true
+    }
+  },
+  "totalScenarioBars": 1093
+}

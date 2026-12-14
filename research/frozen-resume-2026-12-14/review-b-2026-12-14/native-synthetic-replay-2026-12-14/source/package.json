@@ -1,0 +1,1 @@
+{"name":"bybit-wave-scanner","version":"1.0.0","private":true,"type":"module","engines":{"node":">=22"},"scripts":{"start":"node --env-file-if-exists=.env server.mjs","test":"node --test","check":"node --check server.mjs && node --check src/engine.mjs && node --check public/app.js"},"dependencies":{"https-proxy-agent":"^7.0.6","socks-proxy-agent":"^8.0.5"}}
