@@ -1,0 +1,73 @@
+{
+  "status": "PARTIAL INDEPENDENT REVIEW / FULL B NOT ACCEPTED / C NOT RUN",
+  "candidateHead": "0fd76162d7f118dfe651b137e485a53d626c2028",
+  "selfExcluded": true,
+  "files": [
+    {
+      "path": "ADAPTER-ACCOUNTING-REVIEW.md",
+      "bytes": 13250,
+      "sha256": "d66b8c164976cbf2b58a01599eb41c1bb1e8d664a9e88df3529a36b14845124c",
+      "execution": "see report"
+    },
+    {
+      "path": "CHECKPOINT.md",
+      "bytes": 1860,
+      "sha256": "760a14a2ba3bcd34b858cafdd88cff4db4d2cdbc54e0d4afe456a00eb27f7d48",
+      "execution": "see report"
+    },
+    {
+      "path": "NEXT-RU.md",
+      "bytes": 1017,
+      "sha256": "d9e81912d9ebe66b27476579c726ae6e58d717209fb90a4b3eb02dcec262a3e8",
+      "execution": "see report"
+    },
+    {
+      "path": "REVIEW-B-RU.md",
+      "bytes": 21186,
+      "sha256": "8bdc63e4fe946ff16f70880d4161f0a21be8f0cb0d7e31126218b9612fae5eec",
+      "execution": "see report"
+    },
+    {
+      "path": "adapter-accounting-narrow-tests.tap",
+      "bytes": 10380,
+      "sha256": "33f00db5af84b24bd8ee54333a1600cb0411c2bde4338ec51a92e3a0c0da3111",
+      "execution": "see report"
+    },
+    {
+      "path": "adapter-accounting-probes.mjs",
+      "bytes": 6216,
+      "sha256": "e70daa3f2ead0ce5266c7b7abe87a2ad1a48b87d24556503295e6fa4054fa147",
+      "execution": "UNEXECUTED"
+    },
+    {
+      "path": "candidate-inventory.json",
+      "bytes": 14856,
+      "sha256": "4fe794dfe04ff7d823fad801ecc69795073860e7a2c753d85d0dc01a4377a214",
+      "execution": "see report"
+    },
+    {
+      "path": "input-adapter-review.tap",
+      "bytes": 2929,
+      "sha256": "3ad2bf519206fe35ca84fa690be8badd9a8e6320cde2c37d3ea116c598ea8a79",
+      "execution": "see report"
+    },
+    {
+      "path": "review-probes.json",
+      "bytes": 7551,
+      "sha256": "4d3b7bff99cec2b14c9bbfac6887fc2fc9682bd6b929087850e81ef623a8cf1a",
+      "execution": "see report"
+    },
+    {
+      "path": "review-probes.mjs",
+      "bytes": 2062,
+      "sha256": "289f60511c8265d28710a5be66b10f207e8a1c887b80c2986bba299610984e5d",
+      "execution": "see report"
+    },
+    {
+      "path": "review-regression.tap",
+      "bytes": 221628,
+      "sha256": "c2d618f6a66811168c4d29e8a73933fce0b235189b6aa5e6d962e7b8704a7fb5",
+      "execution": "see report"
+    }
+  ]
+}
