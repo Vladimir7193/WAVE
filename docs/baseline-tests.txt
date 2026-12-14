@@ -1,0 +1,40 @@
+
+> bybit-wave-scanner@1.0.0 test
+> node --test
+
+✔ config strict validation (1.445114ms)
+✔ bull and bear impulses symmetric (0.215541ms)
+✔ overlap, wave3 shortest, truncation and duration (0.132925ms)
+✔ ABC zigzag and depth, symmetric (0.213838ms)
+✔ candidate targets and lines reflect Pine (0.827118ms)
+✔ alternation, threshold and last same-type replacement (0.220796ms)
+✔ pivot not known before rightBars closes; timestamp records confirmation (1.000545ms)
+✔ equal highs use rightmost; simultaneous high/low skipped (0.259173ms)
+✔ Wilder ATR SMA seed and RMA recurrence (0.501865ms)
+✔ duplicate/out-of-order bars are no-ops (0.346272ms)
+✔ invalid OHLC rejected (1.146148ms)
+✔ state serialization/restart produces identical replay (1.172735ms)
+✔ closed-only early15 defaults: no wick-only trigger; true crossing emits once (0.280881ms)
+✔ early15 wick mode still only evaluated on closed supplied bar; invalidation wins (0.137486ms)
+✔ SL-first conservative handling for ambiguous candle (0.180912ms)
+✔ break even applies only next candle, not TP1 candle low (0.183704ms)
+✔ S1 signal requires crossing, risk/reward and no invalidation (0.259165ms)
+✔ Bybit normalization reverse/dedup/open candle and close safety delay (1.938769ms)
+✔ proxy accepts HTTP and SOCKS, arbitrary protocols rejected; API base allowlist (1.093488ms)
+✔ state atomic round-trip and corruption fail-closed (2.168973ms)
+✔ one worker lock per data directory (0.714791ms)
+✔ universe filter Trading USDT linear perpetual and turnover ordering/pagination (0.74661ms)
+✔ warmup has no events/Telegram, restart dedupes closed bars (4.083432ms)
+✔ fresh event queue persisted; old/catchup suppressed and IDs deduped (1.306706ms)
+✔ missing candle fails closed and forces cold warmup (0.861793ms)
+✔ rule changes reset state and cancel pending Telegram (0.710776ms)
+✔ Telegram env validation and event filters, no live call (0.486129ms)
+✔ outbox delivery/retry/expiry use stub, never Telegram network (0.486712ms)
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 196.173555

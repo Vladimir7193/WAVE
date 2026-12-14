@@ -1,0 +1,237 @@
+{
+  "now": 1797224452438,
+  "busy": false,
+  "error": null,
+  "lastCycle": 1797224452435,
+  "universeAt": 1797224446906,
+  "revision": 1,
+  "config": {
+    "left": 4,
+    "right": 3,
+    "atrLen": 14,
+    "swingATR": 0.6,
+    "strictOverlap": true,
+    "allowTruncation": false,
+    "maxPatternBars": 600,
+    "useS1": true,
+    "useS2": true,
+    "s1Trigger": "line",
+    "minRetrace": 0.236,
+    "maxRetrace": 0.886,
+    "breakoutATR": 0.05,
+    "stopATR": 0.1,
+    "minRR": 1,
+    "expireBars": 80,
+    "tradeTimeout": 250,
+    "breakEven": true,
+    "early15": true,
+    "earlyTrigger": "close",
+    "side": "both",
+    "dailyLimit": true,
+    "maxDayEntries": 3,
+    "riskPct": 0.5,
+    "dayRiskBudget": 1.5
+  },
+  "telegram": {
+    "enabled": false,
+    "configured": false,
+    "error": null,
+    "pending": 0,
+    "failed": 0
+  },
+  "rows": [
+    {
+      "symbol": "BTCUSDT",
+      "rank": 1,
+      "turnover": 2780170411.5584,
+      "tickSize": 0.1,
+      "tf": 5,
+      "status": "Идея завершена по SL",
+      "last": 1797224100000,
+      "stale": false,
+      "error": null,
+      "pivots": 20,
+      "phase": "idle",
+      "dir": null,
+      "setup": null,
+      "lastEvent": {
+        "type": "STOP",
+        "setup": "S1",
+        "dir": 1,
+        "time": 1797180000000,
+        "candleTime": 1797179700000,
+        "pivotTime": 1797163500000,
+        "price": 47517.8,
+        "sl": 47680.4
+      },
+      "levels": null
+    },
+    {
+      "symbol": "BTCUSDT",
+      "rank": 1,
+      "turnover": 2780170411.5584,
+      "tickSize": 0.1,
+      "tf": 15,
+      "status": "15m: 0–1–2, ожидание пробоя 1",
+      "last": 1797223500000,
+      "stale": false,
+      "error": null,
+      "pivots": 20,
+      "phase": "early",
+      "dir": 1,
+      "setup": "EARLY15",
+      "lastEvent": {
+        "type": "BREAKOUT_15",
+        "setup": "EARLY15",
+        "dir": -1,
+        "time": 1797210900000,
+        "candleTime": 1797210000000,
+        "pivotTime": 1797207300000,
+        "price": 47514.4,
+        "level": 47542.5,
+        "rule": "close"
+      },
+      "levels": {
+        "setup": "EARLY15",
+        "dir": 1,
+        "points": [
+          {
+            "price": 47101.7,
+            "kind": -1,
+            "idx": 987,
+            "t": 1797213600000,
+            "confirmedAt": 1797217200000
+          },
+          {
+            "price": 47880.5,
+            "kind": 1,
+            "idx": 989,
+            "t": 1797215400000,
+            "confirmedAt": 1797219000000
+          },
+          {
+            "price": 47254.8,
+            "kind": -1,
+            "idx": 992,
+            "t": 1797218100000,
+            "confirmedAt": 1797221700000
+          }
+        ],
+        "armedIdx": 995,
+        "level": 47880.5,
+        "invalid": 47101.7
+      }
+    },
+    {
+      "symbol": "ETHUSDT",
+      "rank": 2,
+      "turnover": 1001270304.658,
+      "tickSize": 0.01,
+      "tf": 5,
+      "status": "Кандидат отменён",
+      "last": 1797224100000,
+      "stale": false,
+      "error": null,
+      "pivots": 20,
+      "phase": "idle",
+      "dir": null,
+      "setup": null,
+      "lastEvent": {
+        "type": "INVALIDATED",
+        "setup": "S1",
+        "dir": -1,
+        "time": 1797137700000,
+        "candleTime": 1797137400000,
+        "pivotTime": 1797132600000,
+        "price": 1473.83
+      },
+      "levels": null
+    },
+    {
+      "symbol": "ETHUSDT",
+      "rank": 2,
+      "turnover": 1001270304.658,
+      "tickSize": 0.01,
+      "tf": 15,
+      "status": "15m: 0–1–2, ожидание пробоя 1",
+      "last": 1797223500000,
+      "stale": false,
+      "error": null,
+      "pivots": 20,
+      "phase": "idle",
+      "dir": null,
+      "setup": null,
+      "lastEvent": {
+        "type": "BREAKOUT_15",
+        "setup": "EARLY15",
+        "dir": -1,
+        "time": 1797200100000,
+        "candleTime": 1797199200000,
+        "pivotTime": 1797195600000,
+        "price": 1469.21,
+        "level": 1472.88,
+        "rule": "close"
+      },
+      "levels": null
+    },
+    {
+      "symbol": "SOLUSDT",
+      "rank": 3,
+      "turnover": 264307405.212,
+      "tickSize": 0.01,
+      "tf": 5,
+      "status": "Кандидат отменён",
+      "last": 1797224100000,
+      "stale": false,
+      "error": null,
+      "pivots": 20,
+      "phase": "idle",
+      "dir": null,
+      "setup": null,
+      "lastEvent": {
+        "type": "INVALIDATED",
+        "setup": "S1",
+        "dir": -1,
+        "time": 1797137400000,
+        "candleTime": 1797137100000,
+        "pivotTime": 1797132600000,
+        "price": 57.86
+      },
+      "levels": null
+    },
+    {
+      "symbol": "SOLUSDT",
+      "rank": 3,
+      "turnover": 264307405.212,
+      "tickSize": 0.01,
+      "tf": 15,
+      "status": "15m: 0–1–2, ожидание пробоя 1",
+      "last": 1797223500000,
+      "stale": false,
+      "error": null,
+      "pivots": 20,
+      "phase": "idle",
+      "dir": null,
+      "setup": null,
+      "lastEvent": {
+        "type": "BREAKOUT_15",
+        "setup": "EARLY15",
+        "dir": 1,
+        "time": 1797176700000,
+        "candleTime": 1797175800000,
+        "pivotTime": 1797170400000,
+        "price": 57.66,
+        "level": 57.64,
+        "rule": "close"
+      },
+      "levels": null
+    }
+  ],
+  "events": [],
+  "logs": [
+    {
+      "time": 1797224446906,
+      "message": "Обновлён список: 3 USDT perpetual по turnover24h"
+    }
+  ]
+}
