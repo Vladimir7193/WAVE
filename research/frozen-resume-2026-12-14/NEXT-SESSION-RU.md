@@ -7,7 +7,7 @@ TRAIN-only acquisition and separate offline verification are now COMPLETE: struc
 
 Dataset is NEW `bybit-linear-BTCUSDT-warmup-TRAIN-20251101-20260708-retrieved-20261214`, not original recovered archive. Trade5m71712, mark5m71712, derived15m23904, funding747. Bounds [2025-11-01T00:00Z,2026-07-08T00:00Z). SignalClose<07-07 03:00Z; no Engine/evaluator barOpen>=07-08. All PR8 frozen execution/state/metrics guards remain mandatory.
 
-B/C/adapter synthetic tests/market replay/TRAIN metrics NOT RUN. Next: coordinator review of data gate+remaining budget BEFORE B; then minimal reviewed adapter+fixtures, six frozen variants, bounded TRAIN report and STOP. No promise whole stage fits remaining budget or produces improvement. If resuming another session, obtain a new explicit budget rather than carrying this400 forward.
+PARTIAL B now saved under `train-data/b/`: pinned PR7 input adapter and10/10 narrow synthetic checks PASS. FULL B NOT COMPLETE. Read `train-data/b/PARTIAL-B-RU.md` for mandatory missing gates; do not treat these10 tests as full B approval. C/market replay/TRAIN metrics NOT RUN. Next: coordinator budget review before any further B; complete full B fixtures then separately confirm C budget. Never start market replay with partial B. No promise whole stage fits remaining budget or produces improvement. If resuming another session, obtain a new explicit budget rather than carrying this400 forward.
 
 Funding8h grid remains diagnostic, historical schedule uncertified; sampled5m mark-open approximate, ordering/intrabar uncertainty remains. Missing coverage never zero. No exact-net/OOS improvement claim.
 

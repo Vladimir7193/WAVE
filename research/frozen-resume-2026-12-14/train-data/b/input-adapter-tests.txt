@@ -1,0 +1,18 @@
+✔ actual pinned source integrity and import (201.287437ms)
+✔ pin rejects modified bytes before import (1.032293ms)
+✔ bar hard cutoff and invalid OHLC are fail closed (0.389081ms)
+✔ 15m availability requires full constituents; no partial 15m (0.427282ms)
+✔ duplicates/gaps/reversal rejected (0.287698ms)
+✔ signal eligibility cutoff exclusive, no warmup or EARLY15 trades invented (0.29396ms)
+✔ strict delayed open skips signal-close open and rejects equality (0.145773ms)
+✔ actual PR7 synthetic trajectory continuous across warmup/TRAIN; restore state works (62.026739ms)
+✔ hard engine guard independent of scheduler (0.241794ms)
+✔ saved real dataset cryptographic gate only; NO market Engine push (635.319642ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1229.465687
