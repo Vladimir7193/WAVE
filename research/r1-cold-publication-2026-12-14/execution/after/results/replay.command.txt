@@ -1,0 +1,1 @@
+unshare --user --map-root-user --net -- /usr/bin/env -i PATH=/usr/bin:/bin timeout --signal=TERM --kill-after=5s 90s /usr/bin/node --permission --allow-fs-read=/tmp/wave-r1/after /tmp/wave-r1/after/replay/replay.mjs
