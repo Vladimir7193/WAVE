@@ -1,0 +1,24 @@
+{
+  "events": 500,
+  "types": {
+    "Вход-ориентир": 33,
+    "Пробой 1 после 2 · гипотеза 3": 170,
+    "Структура подтверждена": 154,
+    "Отмена по SL": 77,
+    "Касание SL": 29,
+    "Истекло ожидание": 21,
+    "Касание TP1": 13,
+    "Касание TP2": 2,
+    "Касание TP3": 1
+  },
+  "symbols": 104,
+  "entries": 33,
+  "entryStopPct": {
+    "min": 0.02083077552691192,
+    "median": 0.47662565905095833,
+    "max": 9.743333563012472
+  },
+  "entryStopsBelow0.2pct": 6,
+  "entriesBelowNetRR1AtExampleCosts": 19,
+  "costAssumptions": "Illustration only: 5.5bps commission + 2bps adverse slippage per side; not account tariffs or fills."
+}
