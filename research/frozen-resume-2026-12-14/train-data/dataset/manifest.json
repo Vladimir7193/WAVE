@@ -1,0 +1,111 @@
+{
+  "acquisition_finished_utc": "2026-12-14T05:54:11.356000Z",
+  "acquisition_started_utc": "2026-12-14T05:52:37.219000Z",
+  "category": "linear",
+  "dataset_id": "bybit-linear-BTCUSDT-warmup-TRAIN-20251101-20260708-retrieved-20261214",
+  "files": {
+    "clock-raw.jsonl.gz": {
+      "bytes": 228,
+      "sha256": "95e1bdd6806789b00a15f22fe70a7b75c93c5080d55a3061ee3808b505809555"
+    },
+    "funding-raw.jsonl.gz": {
+      "bytes": 6460,
+      "sha256": "72c35a7697bb5e9f37d93a9912e803c26054e20d84d7f0505f2b3f375dec1d02"
+    },
+    "funding.csv.gz": {
+      "bytes": 4850,
+      "sha256": "2d4bc17a263e26feb78808f36a0bac78d8bef0dd6826f6abefc5b59dc254db82"
+    },
+    "mark-5m.csv.gz": {
+      "bytes": 1107173,
+      "sha256": "5a0fd3e1a5d9a44e2a41eaea00d5a7635cb4479ce8c184c1aed1dbce7f6cba11"
+    },
+    "mark-raw.jsonl.gz": {
+      "bytes": 1137039,
+      "sha256": "90200862673a3df0987341af74851b6ac886f88e4417ea63ad576704c68767e5"
+    },
+    "trade-15m.csv.gz": {
+      "bytes": 736420,
+      "sha256": "0ba197f19990f079b5f5baf633063cd5887fdbc8686f6d7e0613da3c654f7a55"
+    },
+    "trade-5m.csv.gz": {
+      "bytes": 1859207,
+      "sha256": "a9f3ed3dcdc21638bcec41b0e7519f1737f94e7485ac1e6f1d0d567156767627"
+    },
+    "trade-raw.jsonl.gz": {
+      "bytes": 1955571,
+      "sha256": "9fc33156fcf6bf1dee970100bba78f548ea46f3365b83c96dd43478a45f4d19c"
+    }
+  },
+  "limitations": [
+    "8h funding grid diagnostic only; historical schedule not independently certified",
+    "Sampled mark 5m open is approximate funding valuation; ordering remains sensitivity",
+    "No historical instrument constraints; no current snapshot/universe/ticker requested",
+    "No signals, replay, B tests, TRAIN metrics or OOS results computed"
+  ],
+  "provenance": "NEW TRAIN-only dataset, not recovered original; old full-archive hashes remain historical only",
+  "request_counts": {
+    "clock": 1,
+    "funding": 5,
+    "mark": 72,
+    "trade": 72
+  },
+  "schema_version": 2,
+  "scripts": {
+    "acquire_sha256": "844a290c9daf62bdd41369419c21e54f78368edb541679262076cd7e5de324c4",
+    "reused_downloader_sha256": "21f4f7b8a73d29956ea2d05515bbcd13f4af83310a702b7348eb029b0cf34ab0"
+  },
+  "signal_close_exclusive_ms": 1783393200000,
+  "source": "https://api.bybit.com",
+  "symbol": "BTCUSDT",
+  "validation": {
+    "derived15m": {
+      "complete": true,
+      "count": 23904,
+      "known_at_lag_ms": 2000,
+      "processing_lag_ms": 100
+    },
+    "funding": {
+      "complete_against_8h_diagnostic": true,
+      "count": 747,
+      "duplicates": 0,
+      "errors": [],
+      "expected_8h_grid_count": 747,
+      "first_utc": "2025-11-01T00:00:00Z",
+      "historical_schedule_independently_verified": false,
+      "last_utc": "2026-07-07T16:00:00Z",
+      "missing_8h_grid_ms": [],
+      "observed_interval_ms_counts": {
+        "28800000": 746
+      },
+      "off_8h_grid_ms": []
+    },
+    "mark": {
+      "complete": true,
+      "count": 71712,
+      "duplicates": 0,
+      "expected_count": 71712,
+      "first_open_utc": "2025-11-01T00:00:00Z",
+      "invalid_row_timestamps": [],
+      "last_open_utc": "2026-07-07T23:55:00Z",
+      "missing_count": 0,
+      "missing_timestamps_ms": []
+    },
+    "trade": {
+      "complete": true,
+      "count": 71712,
+      "duplicates": 0,
+      "expected_count": 71712,
+      "first_open_utc": "2025-11-01T00:00:00Z",
+      "invalid_row_timestamps": [],
+      "last_open_utc": "2026-07-07T23:55:00Z",
+      "missing_count": 0,
+      "missing_timestamps_ms": []
+    }
+  },
+  "window": {
+    "end_exclusive_ms": 1783468800000,
+    "evaluation_start_ms": 1764547200000,
+    "start_ms": 1761955200000
+  }
+}

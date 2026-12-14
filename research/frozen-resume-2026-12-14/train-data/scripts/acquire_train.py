@@ -93,8 +93,16 @@ def main(phase):
     if any(out.iterdir()): raise Stop('nonempty dataset output')
     grouped={'clock':[clock],'trade':[],'mark':[],'funding':[]}
     # Sequential requests: fail immediately on refusal, no in-flight follow-on acquisition.
+    staging=ROOT/'raw-staging';staging.mkdir(exist_ok=True)
     for i,(kind,path,params) in enumerate(jobs(),1):
-        grouped[kind].append(api.get(kind,path,params))
+        page=staging/(str(i).zfill(3)+'-'+kind+'.json')
+        if page.exists():
+            rec=json.loads(page.read_text())
+            if rec['path']!=path or rec['params']!=params:raise Stop('staged page provenance mismatch')
+        else:
+            rec=api.get(kind,path,params)
+            page.write_bytes(canonical(rec)+b'\n')
+        grouped[kind].append(rec)
         if i%30==0: print('completed bounded pages',i,flush=True)
     reports={}
     for kind,recs in grouped.items():

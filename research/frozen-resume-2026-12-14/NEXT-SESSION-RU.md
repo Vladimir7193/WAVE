@@ -1,28 +1,16 @@
-# WAVE — продолжение после BUDGET STOP, 14.12.2026
+# WAVE — latest continuation 2026-12-14
 
-## Состояние
-- Цель пользователя: продолжить frozen-сравнение, а не fresh smoke; честно проверить качество сигналов, не обещать улучшение.
-- Исходный checkpoint: PR8, ede87b4b5ef0bab81981f867c4beded1e0bfd8f0. Baseline: c85efc59a2de44f519701caa2c841d24282dc3ef.
-- Исходного BTCUSDT-архива нет. Старые SHA не проверены; exact recovery не заявлять.
-- Поправка AMENDMENT-PROPOSAL-RU.md ПРИНЯТА пользователем «запускай» 2026-12-14 05:33:01Z. Повторно согласовывать её или A–C не надо.
-- Принятие уже сохранено в PR9, commit4155f79aab7a508803e973be3ceb29fe14323659. Этот файл — последующее финальное сохранение.
-- Исторические запросы, загрузка свечей, адаптер, тесты этапа B и TRAIN НЕ ЗАПУСКАЛИСЬ. Результатов сравнения и доказательства улучшения НЕТ.
-- Прямой Bybit time:403. Один time probe через явно предоставленный пользователем proxy:200/retCode0. Это НЕ проверка доступности исторических данных. Секреты не сохранять в GitHub, код, команды или журналы.
+## Current checkpoint
+Original resume checkpoint2965b982; accepted amendment unchanged. New400-credit session approved05:46:43Z (evt_4wr8s5273tsbf6938fbf), reserve50, working stop350, coordinator monitors. Historical budget STOP in prior NEXT is superseded by this new budget, not silently reset.
 
-## Причина остановки
-Последнее измерение за05:26:02–05:34:00Z:359 credits из общего потолка400 (не дополнительные400), отображённые группы округлены. Резерв80 и целевой stop300–320 уже превышены. Затем исполнение остановлено из-за исчерпания credits.359 — последнее измерение, НЕ окончательная сумма. До нового решения пользователя о бюджете расчёты/загрузки не возобновлять.
+TRAIN-only acquisition and separate offline verification are now COMPLETE: structural data gate PASS. See `train-data/DATA-GATE-RU.md`, `train-data/evidence/independent-gate.json`, `train-data/dataset/manifest.json` and SHA256SUMS. Arrays/archive are preserved outside Git on restricted project storage; ask coordinator for the existing archive, do not repeat recovery/redownload.
 
-## С чего начать следующую сессию
-1. Получить новый явно заданный бюджет работы; не считать прошлые400 новым лимитом. Сразу задать раннее сохранение и резерв.
-2. Открыть PR9 и читать этот NEXT-SESSION-RU.md, AMENDMENT-PROPOSAL-RU.md, исходный FROZEN-PROTOCOL.md из PR8 и остальные зафиксированные manifests/protocol. Не повторять широкий recovery/обзор репозитория.
-3. Проверить первыми ограниченными запросами начало/конец TRAIN для trade/mark/funding. При недоступности или несоответствии остановиться с evidence; не подменять данные.
-4. По принятой поправке получить ТОЛЬКО BTCUSDT USDT-linear warmup+TRAIN [2025-11-01,2026-07-08) UTC: trade5m, derived15m, mark5m, funding. Применять все точные границы/проверки из amendment и frozen protocol; signal cutoff07-07 03:00 UTC, engine cutoff07-08. Не загружать validation/final.
-5. Зафиксировать новый dataset ID, raw/normalized SHA256, provenance, полноту, уникальность, UTC/закрытие свечей и независимую проверку. Старые SHA оставить audit trail, не заявлять совпадение с утраченной выгрузкой. Рыночные массивы вне Git history; scripts/manifests/docs сохранять в рабочую ветку.
-6. Только после data gate выполнить B: адаптер/синтетические проверки по протоколу; затем C: ограниченный TRAIN шести frozen-вариантов, без изменения параметров/издержек/метрик. Проверить отсутствие lookahead и соблюдение временных границ по protocol.
-7. Сохранить фактические команды, версии, тесты, результаты/ошибки, hashes и следующий checkpoint в GitHub. После TRAIN — STOP.
+Dataset is NEW `bybit-linear-BTCUSDT-warmup-TRAIN-20251101-20260708-retrieved-20261214`, not original recovered archive. Trade5m71712, mark5m71712, derived15m23904, funding747. Bounds [2025-11-01T00:00Z,2026-07-08T00:00Z). SignalClose<07-07 03:00Z; no Engine/evaluator barOpen>=07-08. All PR8 frozen execution/state/metrics guards remain mandatory.
 
-## Неизменные запреты
-Без validation/final/D/OOS, tuning, изменения main, merge, Telegram и торговли. OOS требует отдельного разрешения. TRAIN даёт лишь предварительные результаты и НЕ доказывает независимое улучшение. Fresh smoke не заменяет порученное frozen-сравнение. Не исследовать YouTube вместо текущего этапа.
+B/C/adapter synthetic tests/market replay/TRAIN metrics NOT RUN. Next: coordinator review of data gate+remaining budget BEFORE B; then minimal reviewed adapter+fixtures, six frozen variants, bounded TRAIN report and STOP. No promise whole stage fits remaining budget or produces improvement. If resuming another session, obtain a new explicit budget rather than carrying this400 forward.
 
-## Готовый запрос для продолжения
-«Продолжаем WAVE с последнего checkpoint PR №9. Сначала прочитай research/frozen-resume-2026-12-14/NEXT-SESSION-RU.md, AMENDMENT-PROPOSAL-RU.md и frozen protocol из PR №8. Поправка принята14.12 в05:33:01Z; повторно не согласовывай. Новый общий бюджет этой сессии: [УКАЗАТЬ] credits, с ранним checkpoint и резервом. Проверь историческую доступность, получи и зафиксируй только warmup+TRAIN, затем B и шесть вариантов TRAIN по протоколу. После TRAIN остановись с отчётом и сохранением в GitHub. Validation/final/D, tuning, main/merge, Telegram и торговля запрещены. Не обещай улучшение до результатов».
+Funding8h grid remains diagnostic, historical schedule uncertified; sampled5m mark-open approximate, ordering/intrabar uncertainty remains. Missing coverage never zero. No exact-net/OOS improvement claim.
+
+Read accepted AMENDMENT-PROPOSAL-RU.md and full FROZEN-PROTOCOL.md at PR8 ede87b4b5ef0bab81981f867c4beded1e0bfd8f0, then latest data gate. Old no-redownload recovery STOP is superseded only by accepted subset gate, not by general permission. Do not repeat broad audit/recovery.
+
+No validation/final/D/OOS access/outcomes, tuning/new filters, main/merge, Telegram/trading or author/YouTube research. Save scripts/manifests/docs/results only to authorized working branch; no raw market arrays in Git.
