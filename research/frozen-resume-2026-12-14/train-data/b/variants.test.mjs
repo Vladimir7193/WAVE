@@ -74,3 +74,49 @@ test('unknown legacy candidate roundtrip does not fabricate ENTRY linkage; known
  const restored=new Trajectory('B+L',modules['B+L'],{state:saved,config:source.config,syntheticOverrides:true});
  assert.equal(restored.id(restored.engine.active),known);assert.equal(restored.legacyUnknown.length,0);
 });
+
+for(const name of VARIANTS) test(`${name}: same-bar native candidate/replacement/ENTRY stays linked and no entry-bar native exit`,()=>{
+ const t=make(name,{left:1,right:1,swingATR:0,atrLen:2});
+ t.push(bar(0,120,{h:121,l:119}));t.push(bar(1,130,{h:131,l:129}));
+ const p=points([100,110,105,122,114]);p.forEach((x,i)=>x.idx=i-5);t.engine.pivots=p;
+ const old={...candidate(),points:points([90,100,95,112,104,120]),armedIdx:t.engine.idx};t.engine.candidate=old;
+ const oldId=t.record('CANDIDATE',old,{at:bar(1).t+300000}).setupId;
+ const events=t.push(bar(2,126,{h:127,l:125}));assert.deepEqual(events.map(e=>e.type),['CANDIDATE','ENTRY']);
+ const recent=t.meta.journal.slice(1);assert.deepEqual(recent.map(x=>x.type),['CANDIDATE','SUPERSEDED','ENTRY']);
+ const id=recent[0].setupId;assert.notEqual(id,oldId);assert.equal(recent[1].setupId,oldId);assert.equal(recent[1].replacementId,id);assert.equal(recent[2].setupId,id);
+ assert.equal(t.engine.active.entryIdx,t.engine.idx);assert.equal(t.engine.candidate,null);
+ assert.equal(t.meta.setups[id].initialEntry,126);assert.equal(t.engine.dayEntries,1);
+});
+
+test('combined crossing reasons retain rejected candidate and do not consume daily limits',()=>{
+ const t=seed(make('B+NET+L',{atrLen:2}));t.engine.candidate.targets=[115,140,150];t.engine.dayEntries=3;
+ t.push(bar(1,111,{tickSize:20}));const x=t.meta.journal.at(-1);
+ assert.equal(x.type,'CROSS_REJECTED');assert.deepEqual(x.reasons,['RISK_TOO_SMALL','MIN_RR','MIN_NET_RR','DAILY_BUDGET']);
+ assert.equal(t.engine.active,null);assert(t.engine.candidate);assert.equal(t.engine.dayEntries,3);
+ const noReward=seed(make('B+NET+L',{atrLen:2}));noReward.engine.candidate.targets=[110,140,150];noReward.push(bar(1,111));
+ assert.deepEqual(noReward.meta.journal.at(-1).reasons,['NO_REWARD','MIN_RR','MIN_NET_RR']);
+});
+
+test('N0 compatibility readiness rejection is reported rather than an empty reason list',()=>{
+ const t=seed(make('N0'));t.push(bar(1,111));assert.equal(t.engine.active,null);
+ assert.deepEqual(t.meta.journal.at(-1).reasons,['ATR_NOT_READY']);
+});
+
+test('candidate from revision0 entering revision1 retains identity and origin, current event revision explicit',()=>{
+ const t=seed(make());const s=t.engine.candidate;
+ const first=t.record('CANDIDATE',s,{at:bar(0).t+300000}),id=first.setupId;
+ t.revise({...t.engine.c,breakEven:false});const before=t.serialize();
+ const restored=new Trajectory('B+L',modules['B+L'],{config:t.config,state:before,syntheticOverrides:true});
+ assert.deepEqual(t.push(bar(1,111)),restored.push(bar(1,111)));assert.deepEqual(t.serialize(),restored.serialize());
+ const entry=t.meta.journal.at(-1);assert.equal(entry.setupId,id);assert.equal(entry.revision,1);
+ assert.equal(t.meta.setups[id].revision,0);assert.equal(t.meta.setups[id].initialSL,100);
+ assert.equal(t.meta.configHistory.length,2);
+});
+
+test('native all-target lifecycle in one bar links every event, closes once and preserves originals',()=>{
+ const t=seed(make());t.push(bar(1,111));const id=t.meta.journal[0].setupId;
+ const events=t.push(bar(2,140,{h:151,l:112}));assert.deepEqual(events.map(e=>e.type),['TP1','TP2','TP3']);
+ assert.equal(t.engine.active,null);assert(t.meta.journal.every(x=>x.setupId===id));
+ assert.equal(t.meta.setups[id].initialSL,100);assert.equal(t.meta.setups[id].initialRisk,11);
+ assert.deepEqual(t.push(bar(3,140,{h:151,l:112})),[]);
+});

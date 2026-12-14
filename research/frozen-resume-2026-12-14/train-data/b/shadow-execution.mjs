@@ -137,8 +137,8 @@ function executeOne(s,bars,scenarioName,sizing,schedule) {
     const bar=bars[i], stop=s.dir===1 ? bar.l<=s.originalSL : bar.h>=s.originalSL;
     const target=s.dir===1 ? bar.h>=s.originalTP1 : bar.l<=s.originalTP1;
     // Known open precedes all unknown intrabar extremes. Equality is a touch.
-    // These tests are meaningful only AFTER a valid delayed fill; entry geometry
-    // above excludes a raw open outside the original boundaries.
+    // Entry geometry above is checked against adverse entryFill, not raw open;
+    // near SL, adverse entry slip can make a raw boundary touch a valid fill.
     const openStop=s.dir*(bar.o-s.originalSL)<=0;
     const openTarget=s.dir*(bar.o-s.originalTP1)>=0;
     const ambiguous=!openStop&&!openTarget&&stop&&target;

@@ -1,3 +1,3 @@
-# Frozen comparison resume — decision required
+# Current status
 
-Fresh smoke paused before candle download/execution. Original archive missing; explicit replacement provenance/hash gate acceptance required, download permission already given. Direct time403; one authorized user-proxy time probe200 retCode0. Historical availability not newly checked. No candles/tests/adapter/TRAIN/VAL/FINAL. See AMENDMENT-PROPOSAL-RU.md and NEXT-SESSION-RU.md.
+PARTIAL B / FULL B NOT ACCEPTED. Shadow114/114; variants23/23, synthetic only. Narrow gap review PASS on112-test snapshot; not full-B review. No market retrieval/replay/TRAIN/validation/final. Follow NEXT-SESSION-RU.md and current checkpoint-manifest.json.

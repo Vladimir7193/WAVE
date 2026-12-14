@@ -62,7 +62,7 @@ export class Trajectory {
    if(d*(bar.c-t)>(e.atr??0)*e.c.breakoutATR&&d*(prev.c-pt)<=oldATR*e.c.breakoutATR){
     const risk=d*(bar.c-s.sl),reward=d*(s.targets[0]-bar.c),rr=risk>0?reward/risk:-1,rate=((e.c.feeBps??0)+(e.c.slippageBps??0))/10000,netRR=(reward-rate*(bar.c+s.targets[0]))/(risk+rate*(bar.c+s.sl));
     const budgetOK=!e.c.dailyLimit||(e.dayEntries<e.c.maxDayEntries&&e.dayRiskUsed+e.c.riskPct<=e.c.dayRiskBudget+.000001);
-    this.record('CROSS_REJECTED',s,{at:bar.t+bar.tf*60000,reasons:[...(!(risk>(bar.tickSize??0))?['RISK_TOO_SMALL']:[]),...(reward<=0?['NO_REWARD']:[]),...(rr<e.c.minRR?['MIN_RR']:[]),...(netRR<(e.c.minNetRR??-Infinity)?['MIN_NET_RR']:[]),...(!budgetOK?['DAILY_BUDGET']:[]),...(e.atr===null&&this.name.includes('ATR')?['ATR_NOT_READY']:[])],risk,reward,rr,netRR});
+    this.record('CROSS_REJECTED',s,{at:bar.t+bar.tf*60000,reasons:[...(!(risk>(bar.tickSize??0))?['RISK_TOO_SMALL']:[]),...(reward<=0?['NO_REWARD']:[]),...(rr<e.c.minRR?['MIN_RR']:[]),...(netRR<(e.c.minNetRR??-Infinity)?['MIN_NET_RR']:[]),...(!budgetOK?['DAILY_BUDGET']:[]),...(e.atr===null&&['B+ATR+L','B+ATR+NET+L','N0'].includes(this.name)?['ATR_NOT_READY']:[])],risk,reward,rr,netRR});
    }
   }
   return native; // Added metadata never changes native events/state.

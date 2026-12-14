@@ -16,6 +16,8 @@ Costs/slippage применяются прежним способом, ровн�
 
 ## Выполненные проверки
 `node --test train-data/b/shadow-execution.test.mjs > train-data/b/shadow-execution-tests.txt 2>&1`
-112/112 PASS, fail/skipped/todo=0. Было 86; добавлено 26: long/short × Low/Base/Stress × stop/target × gap/equality =24, плюс два запрета последующего TP после stop. Сохранены существующие entry-bar, strictly-inside ambiguity, costs, funding, timeout, NO_FILL/censor и tie-DD fixtures. Никаких market данных/загрузок/расчетов качества.
+114/114 PASS, fail/skipped/todo=0. Было86; добавлено28: long/short × Low/Base/Stress × stop/target × gap/equality =24, плюс два запрета последующего TP после stop и два raw-SL-open adverse-entry fixtures. Сохранены существующие entry-bar, strictly-inside ambiguity, costs, funding, timeout, NO_FILL/censor и tie-DD fixtures. Никаких market данных/загрузок/расчетов качества.
 
-Независимый narrow review запрошен отдельно; его результат не заменяет обязательный full-B review, lifecycle matrix или шесть trajectories→shadow→report integration. Последующие TRAIN frequency/overstatement diagnostics остаются заблокированы до full B PASS, нового DATA-GATE и отдельной бюджетной clearance.
+Независимый narrow review PASS на112-test snapshot сохранён в GAP-OPEN-INDEPENDENT-REVIEW.md; его результат не заменяет обязательный full-B review, lifecycle matrix или шесть trajectories→shadow→report integration. Последующие TRAIN frequency/overstatement diagnostics остаются заблокированы до full B PASS, нового DATA-GATE и отдельной бюджетной clearance.
+
+Уточнение entry geometry: проверяется adverse entryFill, не raw open. Поэтому near-SL/equality raw open может стать валидным после adverse entry slippage и сразу закрыться по SL. Исходное правило не менялось; это отдельно проверено long/short.

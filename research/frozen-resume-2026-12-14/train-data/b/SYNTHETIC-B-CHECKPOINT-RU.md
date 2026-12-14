@@ -1,3 +1,5 @@
+> LATEST: shadow114/114, variants23/23; narrow independent gap review PASS on112-test snapshot, lifecycle integration remains PARTIAL. See LIFECYCLE-INCREMENT-RU.md and ../../NEXT-SESSION-RU.md. Earlier pending/112/13 statements below are historical.
+
 > CURRENT UPDATE: gap-open known-open precedence corrected explicitly; shadow112/112 PASS. See GAP-OPEN-POLICY-RU.md and ../../NEXT-SESSION-RU.md. Independent narrow review pending; full B STILL NOT ACCEPTED. Earlier gap/sizing-pending statements below are historical.
 
 # Current continuation status — PARTIAL, not B PASS

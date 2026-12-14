@@ -331,3 +331,13 @@ for(const dir of [1,-1]) test(`${dir}: stop-open cannot collect later TP on a fo
   const t=trade(r);assert.equal(t.primary.reason,'SL');assert.deepEqual(t.primary,t.optimistic);
   assert.equal(t.exitBarIndex,1);assert.equal(r.summary.ALL.closed,1);assert.equal(r.summary.ALL.signals,1);
 });
+
+for(const dir of [1,-1]) test(`${dir}: raw entry at SL may be adverse-fill-valid then immediately stopped, never TP`,()=>{
+  const level=dir===1?90:110;
+  const entry=bar(T+STEP,level,111,89);
+  const t=trade(run([bar(),entry],{},stream(dir)));
+  assert.equal(t.status,'CLOSED');assert.equal(t.exitBarIndex,0);assert.equal(t.openBoundary,'SL');
+  assert(dir*(t.entryFill-level)>0);assert(t.r0>0);assert.equal(t.primary.rawExit,level);
+  assert.equal(t.primary.reason,'SL');assert.deepEqual(t.primary,t.optimistic);assert.equal(t.ambiguous,false);
+  closeTo(t.quantity,1000/t.entryFill);assert.equal(t.netR,null);
+});

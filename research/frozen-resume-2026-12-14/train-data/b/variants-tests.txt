@@ -1,21 +1,31 @@
-✔ source pin generation and exact six matrix; N0 actual PR7 unchanged (121.923739ms)
-✔ B+L native events/state parity B0 at EVERY bar through entry, TP1 BE, stop and restore (4.103441ms)
-✔ selective readiness gate, six separate states, no postfilter entries (4.672937ms)
-✔ NET rejection changes actual candidate/active/daily limits; ATR-only does not gate NET (1.798873ms)
-✔ pre-entry invalidation and expiry are not trades (0.683648ms)
-✔ rejected crossing reason daily budget; invalidation priority; mirrored short lifecycle (0.896386ms)
-✔ configuration revision/restore retains known history, existing IDs and immutable original risk (1.515866ms)
-✔ hard cutoff/default config guard (0.46854ms)
-✔ non-flat continuous trajectory crossing TRAIN boundary and restore parity, native state B0=B+L (9.266611ms)
-✔ actual candidate replacement emits linked SUPERSEDED (0.675725ms)
-✔ EARLY15 is alert only, readiness selective and time is completed 15m close (0.539534ms)
-✔ unknown legacy active provenance survives repeated save/restore and old metadata migration (0.666093ms)
-✔ unknown legacy candidate roundtrip does not fabricate ENTRY linkage; known revision0 ID survives migration (0.564197ms)
-ℹ tests 13
+✔ source pin generation and exact six matrix; N0 actual PR7 unchanged (1.558249ms)
+✔ B+L native events/state parity B0 at EVERY bar through entry, TP1 BE, stop and restore (3.546567ms)
+✔ selective readiness gate, six separate states, no postfilter entries (3.873454ms)
+✔ NET rejection changes actual candidate/active/daily limits; ATR-only does not gate NET (1.390787ms)
+✔ pre-entry invalidation and expiry are not trades (0.500824ms)
+✔ rejected crossing reason daily budget; invalidation priority; mirrored short lifecycle (1.148657ms)
+✔ configuration revision/restore retains known history, existing IDs and immutable original risk (0.692735ms)
+✔ hard cutoff/default config guard (0.365464ms)
+✔ non-flat continuous trajectory crossing TRAIN boundary and restore parity, native state B0=B+L (7.643389ms)
+✔ actual candidate replacement emits linked SUPERSEDED (0.639167ms)
+✔ EARLY15 is alert only, readiness selective and time is completed 15m close (0.544565ms)
+✔ unknown legacy active provenance survives repeated save/restore and old metadata migration (0.626639ms)
+✔ unknown legacy candidate roundtrip does not fabricate ENTRY linkage; known revision0 ID survives migration (0.482409ms)
+✔ B0: same-bar native candidate/replacement/ENTRY stays linked and no entry-bar native exit (0.586842ms)
+✔ B+L: same-bar native candidate/replacement/ENTRY stays linked and no entry-bar native exit (0.433764ms)
+✔ B+ATR+L: same-bar native candidate/replacement/ENTRY stays linked and no entry-bar native exit (0.615282ms)
+✔ B+NET+L: same-bar native candidate/replacement/ENTRY stays linked and no entry-bar native exit (0.644518ms)
+✔ B+ATR+NET+L: same-bar native candidate/replacement/ENTRY stays linked and no entry-bar native exit (0.652028ms)
+✔ N0: same-bar native candidate/replacement/ENTRY stays linked and no entry-bar native exit (0.967593ms)
+✔ combined crossing reasons retain rejected candidate and do not consume daily limits (0.514792ms)
+✔ N0 compatibility readiness rejection is reported rather than an empty reason list (0.25552ms)
+✔ candidate from revision0 entering revision1 retains identity and origin, current event revision explicit (0.547823ms)
+✔ native all-target lifecycle in one bar links every event, closes once and preserves originals (0.325392ms)
+ℹ tests 23
 ℹ suites 0
-ℹ pass 13
+ℹ pass 23
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1719.463913
+ℹ duration_ms 101.747319

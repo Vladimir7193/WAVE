@@ -1,7 +1,7 @@
 {
   "schema": "WAVE_PARTIAL_B_CHECKPOINT_V2",
   "status": "PARTIAL_B_NOT_COMPLETE_C_NOT_RUN",
-  "sourceHead": "2bd75dbb0dc01df3d578f60a3ff22a1b757efac4",
+  "sourceHead": "c0ba178fb6bc5c8b26e65b31d4696940d3a438ae",
   "pathBase": "research/frozen-resume-2026-12-14",
   "runtime": "v26.12.1",
   "commands": [
@@ -10,12 +10,12 @@
   ],
   "tests": {
     "variants": {
-      "pass": 13,
+      "pass": 23,
       "fail": 0,
       "skip": 0
     },
     "shadow": {
-      "pass": 112,
+      "pass": 114,
       "fail": 0,
       "skip": 0
     }
@@ -25,8 +25,8 @@
   "fullBAcceptance": "NOT_ACCEPTED",
   "files": {
     "NEXT-SESSION-RU.md": {
-      "sha256": "a9cfc465da86a9706c4b312d5af593cdfacbc03e122e3aeec69d3006d1f922ae",
-      "bytes": 7462
+      "sha256": "0b85da5aa0b6cd14b90dfed6011908fd5157e909033bf9f3fc959a75e84b7280",
+      "bytes": 6985
     },
     "train-data/DATA-GATE-RU.md": {
       "sha256": "5a89fa51fa9642dae6db531e29297463bda55adca70901e241dab58e1971b422",
@@ -37,36 +37,36 @@
       "bytes": 4073
     },
     "train-data/b/SYNTHETIC-B-CHECKPOINT-RU.md": {
-      "sha256": "b052edd4aee5233117cb4c79f7c1844fd26ad24ebcd4bb942a262e041e480523",
-      "bytes": 7603
+      "sha256": "40de7859d3b9c0cc857836fa99a9c3a1cc5f1747a6aefea3521aadbda6ce6086",
+      "bytes": 7855
     },
     "train-data/b/manifest.json": {
       "sha256": "1411a9ef78fe4589fd898690d2a282c7f2b2b46f348181023ae246d1ade83393",
       "bytes": 1265
     },
     "train-data/b/variants.mjs": {
-      "sha256": "9a3893e0fdb499aa48d430c1337339615092d35d4ea9261538685ad0a5bf430c",
-      "bytes": 6724
+      "sha256": "fbbbd43836dea9cc8614322c3792c9a66347267c7e0f2ac4ac7531d5d742ce0d",
+      "bytes": 6749
     },
     "train-data/b/variants.test.mjs": {
-      "sha256": "8c948cbe755703b66eb91d3d8ed09c6539ad5f16c904e60ec8b0c1be6b49ad3c",
-      "bytes": 9382
+      "sha256": "418518d0eaa0aa34a9bb2c218bc7898329f9f86e5f6f61fa0761ed43932d4c09",
+      "bytes": 12767
     },
     "train-data/b/variants-tests.txt": {
-      "sha256": "78d118bf1ea4646f1620a42c2e225b0e38a0fe0d5bdb280be6f87ee80186ffdc",
-      "bytes": 1336
+      "sha256": "38f011e875f4528ea2657309a806ebaa48b2feaebbc0ca1927ca199d4c4d0755",
+      "bytes": 2428
     },
     "train-data/b/shadow-execution.mjs": {
-      "sha256": "feb65bcf929b570ae6895916bf92666913e50bb7ef59bd3b6d7e7c3b95d3c792",
-      "bytes": 15594
+      "sha256": "e27791e241509fc58aed99695bf299f75a2c03154d862eef7a4da5ec52fdf994",
+      "bytes": 15605
     },
     "train-data/b/shadow-execution.test.mjs": {
-      "sha256": "0e1b7300e16fb090a684e5d98ec3dd4ed3977180e50fe14d7844f07f2ded026c",
-      "bytes": 23931
+      "sha256": "a685c78775d6cf6de5226e00b3030ce45b25816bd6588b7004a309f7fd4ec349",
+      "bytes": 24549
     },
     "train-data/b/shadow-execution-tests.txt": {
-      "sha256": "7db4c964d033187d7baebbc01f6d91bdce5e7075482343abacc8340136606cdf",
-      "bytes": 8198
+      "sha256": "0e6c88530f16945375c21895bccb5551dc0f1c926449eeac43738a2eceec4217",
+      "bytes": 8407
     },
     "train-data/b/SHADOW-REVIEW-RU.md": {
       "sha256": "bd89035a4622a941bf026de5792061be6136fbb8cd5417880e9d9ce2ccd907fd",
@@ -101,9 +101,26 @@
       "bytes": 7451
     },
     "train-data/b/GAP-OPEN-POLICY-RU.md": {
-      "sha256": "4406a973b9bcb620705cd80728c7b910248ff6df87d6119c2214dfc19830aa22",
-      "bytes": 3342
+      "sha256": "dcdf4a966fff0832df9d5b09219fc1797275f6438ff11ad68edb7258491d1f0d",
+      "bytes": 3788
+    },
+    "STATUS.md": {
+      "sha256": "8c412818f20deda6062d257692bc499d42c37dc81cd3e165f9cd835afcd817fc",
+      "bytes": 275
+    },
+    "train-data/b/LIFECYCLE-INCREMENT-RU.md": {
+      "sha256": "091edf8d0ab2724db3c84ecc9bbd8a329cd5bbbc841af70a48a7f2354e4720d9",
+      "bytes": 2552
+    },
+    "train-data/b/GAP-OPEN-INDEPENDENT-REVIEW.md": {
+      "sha256": "ebe9f5844924deb5036f36ebcaa00e3de0eedb6b673ebe59657ad72f93a60c6a",
+      "bytes": 3493
+    },
+    "train-data/b/gap-open-test-output.txt": {
+      "sha256": "8b49796495dbb83e814a1b76e0fb33814dd6d7166ca8679d830c8bc17a04fcf2",
+      "bytes": 8209
     }
   },
-  "manifestSelfHash": "Excluded to avoid recursive hash; Git commit pins manifest."
+  "manifestSelfHash": "Excluded to avoid recursive hash; Git commit pins manifest.",
+  "independentReview": "NARROW_GAP_PASS_112_TEST_SNAPSHOT_ONLY"
 }
