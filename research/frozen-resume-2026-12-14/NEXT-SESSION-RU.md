@@ -1,5 +1,28 @@
-# Следующая сессия
+# WAVE — продолжение после BUDGET STOP, 14.12.2026
 
-Цель: frozen comparison, не fresh smoke. Прочитать AMENDMENT-PROPOSAL-RU.md: предложен новый TRAIN-only dataset [2025-11-01,2026-07-08), gate принятия ещё не пройден. В исходный frozen protocol не вносились изменения. Никаких свечей/adapter/tests/TRAIN/VAL/FINAL не исполнено. Новый потолок400 общий, сохранять80 резерв. PR9 отдельный docs checkpoint от PR7; main/merge запрещены. Единственный direct time probe403; user-provided proxy now allowed for ONE bounded time probe per coordinator, no credentials in docs/logs. Результат probe записать отдельно. Никаких broad downloads до принятия amendment.
+## Состояние
+- Цель пользователя: продолжить frozen-сравнение, а не fresh smoke; честно проверить качество сигналов, не обещать улучшение.
+- Исходный checkpoint: PR8, ede87b4b5ef0bab81981f867c4beded1e0bfd8f0. Baseline: c85efc59a2de44f519701caa2c841d24282dc3ef.
+- Исходного BTCUSDT-архива нет. Старые SHA не проверены; exact recovery не заявлять.
+- Поправка AMENDMENT-PROPOSAL-RU.md ПРИНЯТА пользователем «запускай» 2026-12-14 05:33:01Z. Повторно согласовывать её или A–C не надо.
+- Принятие уже сохранено в PR9, commit4155f79aab7a508803e973be3ceb29fe14323659. Этот файл — последующее финальное сохранение.
+- Исторические запросы, загрузка свечей, адаптер, тесты этапа B и TRAIN НЕ ЗАПУСКАЛИСЬ. Результатов сравнения и доказательства улучшения НЕТ.
+- Прямой Bybit time:403. Один time probe через явно предоставленный пользователем proxy:200/retCode0. Это НЕ проверка доступности исторических данных. Секреты не сохранять в GitHub, код, команды или журналы.
 
-Proxy time probe completed: HTTP200 retCode0 (public serverTime1797226276242). No historical data probe/download. After explicit amendment acceptance, bounded first/last window availability checks are the next data step; no large jobs now.
+## Причина остановки
+Последнее измерение за05:26:02–05:34:00Z:359 credits из общего потолка400 (не дополнительные400), отображённые группы округлены. Резерв80 и целевой stop300–320 уже превышены. Затем исполнение остановлено из-за исчерпания credits.359 — последнее измерение, НЕ окончательная сумма. До нового решения пользователя о бюджете расчёты/загрузки не возобновлять.
+
+## С чего начать следующую сессию
+1. Получить новый явно заданный бюджет работы; не считать прошлые400 новым лимитом. Сразу задать раннее сохранение и резерв.
+2. Открыть PR9 и читать этот NEXT-SESSION-RU.md, AMENDMENT-PROPOSAL-RU.md, исходный FROZEN-PROTOCOL.md из PR8 и остальные зафиксированные manifests/protocol. Не повторять широкий recovery/обзор репозитория.
+3. Проверить первыми ограниченными запросами начало/конец TRAIN для trade/mark/funding. При недоступности или несоответствии остановиться с evidence; не подменять данные.
+4. По принятой поправке получить ТОЛЬКО BTCUSDT USDT-linear warmup+TRAIN [2025-11-01,2026-07-08) UTC: trade5m, derived15m, mark5m, funding. Применять все точные границы/проверки из amendment и frozen protocol; signal cutoff07-07 03:00 UTC, engine cutoff07-08. Не загружать validation/final.
+5. Зафиксировать новый dataset ID, raw/normalized SHA256, provenance, полноту, уникальность, UTC/закрытие свечей и независимую проверку. Старые SHA оставить audit trail, не заявлять совпадение с утраченной выгрузкой. Рыночные массивы вне Git history; scripts/manifests/docs сохранять в рабочую ветку.
+6. Только после data gate выполнить B: адаптер/синтетические проверки по протоколу; затем C: ограниченный TRAIN шести frozen-вариантов, без изменения параметров/издержек/метрик. Проверить отсутствие lookahead и соблюдение временных границ по protocol.
+7. Сохранить фактические команды, версии, тесты, результаты/ошибки, hashes и следующий checkpoint в GitHub. После TRAIN — STOP.
+
+## Неизменные запреты
+Без validation/final/D/OOS, tuning, изменения main, merge, Telegram и торговли. OOS требует отдельного разрешения. TRAIN даёт лишь предварительные результаты и НЕ доказывает независимое улучшение. Fresh smoke не заменяет порученное frozen-сравнение. Не исследовать YouTube вместо текущего этапа.
+
+## Готовый запрос для продолжения
+«Продолжаем WAVE с последнего checkpoint PR №9. Сначала прочитай research/frozen-resume-2026-12-14/NEXT-SESSION-RU.md, AMENDMENT-PROPOSAL-RU.md и frozen protocol из PR №8. Поправка принята14.12 в05:33:01Z; повторно не согласовывай. Новый общий бюджет этой сессии: [УКАЗАТЬ] credits, с ранним checkpoint и резервом. Проверь историческую доступность, получи и зафиксируй только warmup+TRAIN, затем B и шесть вариантов TRAIN по протоколу. После TRAIN остановись с отчётом и сохранением в GitHub. Validation/final/D, tuning, main/merge, Telegram и торговля запрещены. Не обещай улучшение до результатов».
