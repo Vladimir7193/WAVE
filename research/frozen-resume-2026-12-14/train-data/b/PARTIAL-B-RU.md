@@ -1,3 +1,5 @@
+> HISTORICAL FIRST ADAPTER INCREMENT. Current status/remaining gates: ../../NEXT-SESSION-RU.md and SYNTHETIC-B-CHECKPOINT-RU.md. The earlier “six variants missing” and sizing-pending statements below are historical, not current aggregate status.
+
 # WAVE — PARTIAL B / NOT COMPLETE
 
 Coordinator accepted structural data gate with stated funding/source limitations. Only a minimum B increment was authorized under remaining budget; C remains blocked.

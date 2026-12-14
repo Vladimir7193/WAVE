@@ -30,7 +30,13 @@ export class Trajectory {
   if(Object.keys(config).length&&!syntheticOverrides)throw Error('Frozen defaults; test overrides need explicit synthetic flag');
   this.name=name;this.module=module;this.symbol=symbol;this.tf=tf;
   this.config={...configFor(name),...config};this.engine=new module.Engine(this.config,state?.engine);
-  this.legacyUnknown=state?.metadata?[]:[this.engine.active,this.engine.candidate,this.engine.early].filter(Boolean).map(s=>hash({setup:s.setup,dir:s.dir,points:s.points}));
+  // Persist unknown provenance through every roundtrip. Older checkpoints did
+  // not save this list; infer only unknown structures absent from known origins.
+  const restored=[this.engine.active,this.engine.candidate,this.engine.early].filter(Boolean);
+  this.legacyUnknown=state?.legacyUnknown?copy(state.legacyUnknown):restored.filter(s=>
+   !state?.metadata?.origins || !Object.hasOwn(state.metadata.origins,
+    hash({symbol:this.symbol,tf:this.tf,setup:s.setup,dir:s.dir,points:s.points})))
+   .map(s=>hash({setup:s.setup,dir:s.dir,points:s.points}));
   this.meta=state?.metadata?copy(state.metadata):{revision:0,configHistory:[{revision:0,config:copy(this.engine.c),origin:'KNOWN_CURRENT_CONFIGURATION'}],origins:{},setups:{},journal:[]};
  }
  id(s){if(!s||this.legacyUnknown.includes(hash({setup:s.setup,dir:s.dir,points:s.points})))return null;const key=hash({symbol:this.symbol,tf:this.tf,setup:s.setup,dir:s.dir,points:s.points});if(!(key in this.meta.origins))this.meta.origins[key]=this.meta.revision;return hash({key,revision:this.meta.origins[key]}).slice(0,32);}
@@ -65,6 +71,6 @@ export class Trajectory {
   // Synthetic restore/revision fixture only; market experiment has no revisions.
   this.engine.c=this.module.validateConfig(config);this.config=copy(config);this.meta.revision++;this.meta.configHistory.push({revision:this.meta.revision,config:copy(this.engine.c),origin:'EXPLICIT_REVISION'});
  }
- serialize(){return copy({engine:this.engine.serialize(),metadata:this.meta});}
+ serialize(){return copy({engine:this.engine.serialize(),metadata:this.meta,legacyUnknown:this.legacyUnknown});}
 }
 export async function sixTrajectories({tf=5,...options}={}){const {modules}=await loadVariants();return Object.fromEntries(VARIANTS.map(n=>[n,new Trajectory(n,modules[n],{tf,...options})]));}

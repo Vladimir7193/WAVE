@@ -96,7 +96,7 @@ for(const dir of [1,-1]) {
     assert.deepEqual(t.primary.exitWindow,{earliest:T+STEP,latest:T+2*STEP});
     assert.equal(t.primary.accounting.netPnL,null); assert.equal(t.primary.netR,null); assert.equal(t.netR,null);
     assert.equal(t.primary.funding.actualFunding,null); assert.equal(r.summary.ALL.portfolioDD,null);
-    assert.equal(r.sizingAcceptance,'PROPOSED_PENDING_REVIEW_NOT_APPROVED'); assert.equal(r.exactNetClaimAllowed,false);
+    assert.equal(r.sizingAcceptance,'APPROVED_HYPOTHETICAL_RESEARCH_FRACTIONAL'); assert.equal(r.exactNetClaimAllowed,false);
     assert.equal(r.historicalInstrumentConstraintsVerified,false);
     assert.throws(()=>{t.r0=1;},TypeError); assert.throws(()=>{t.originalSL=100;},TypeError);
   });

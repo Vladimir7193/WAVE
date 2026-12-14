@@ -1,14 +1,105 @@
 {
+  "schema": "WAVE_PARTIAL_B_CHECKPOINT_V2",
   "status": "PARTIAL_B_NOT_COMPLETE_C_NOT_RUN",
+  "sourceHead": "8b5626e7dcfdf94d2796efbea7d72bacaa25223f",
+  "pathBase": "research/frozen-resume-2026-12-14",
+  "runtime": "v26.12.1",
+  "commands": [
+    "node --test train-data/b/variants.test.mjs > train-data/b/variants-tests.txt 2>&1",
+    "node --test train-data/b/shadow-execution.test.mjs > train-data/b/shadow-execution-tests.txt 2>&1"
+  ],
+  "tests": {
+    "variants": {
+      "pass": 13,
+      "fail": 0,
+      "skip": 0
+    },
+    "shadow": {
+      "pass": 86,
+      "fail": 0,
+      "skip": 0
+    }
+  },
+  "sizing": "APPROVED_HYPOTHETICAL_RESEARCH_FRACTIONAL_NO_FILTERS",
+  "marketReplay": "NOT_RUN",
+  "fullBAcceptance": "NOT_ACCEPTED",
   "files": {
-    "b/b0-engine.mjs": "6db2b12c6a9d1a3ff7bb91f5685449ae0ff13857f8c7d2025cd373046f56ecd5",
-    "b/variants.mjs": "a76be72e444690076383676c41d846ced31362325e1db80a322568680ca820c5",
-    "b/variants.test.mjs": "52d551d7cd1b34ec87cc98b31eaceb5ba7d0f5ef310c1a446e1075cdc8e28d79",
-    "b/variants-tests.txt": "cda42f9da3225d778c8331f4e1e68a9ff3f77f758c0d8398f369e8ca42b99ca7",
-    "b/shadow-execution.mjs": "407b15626d8f65f3cabd46e13b627dab54b189c0a4c08091496cbe65a5ff5324",
-    "docs/SYNTHETIC-B-CHECKPOINT-RU.md": "d9c2c2d1f2245887107bd9e4cd21a88a437146b168267594de22e00c140ef837",
-    "docs/NEXT-SESSION-CURRENT-RU.md": "ec1ed38525b7985b803f224293d926cb5c5b71e53151013fbeca81511152e574",
-    "docs/FROZEN-PROTOCOL.md": "0c32b47d60e23af186ecca4d6e8b7fd1f2c7295a07e116c5cd696a7c30a0bc67",
-    "reference/accounting/settlement-accounting.mjs": "89455a300c805b1ade55fe31ad55ff796837ec573e8dd32a2fb40bb5e0d08918"
-  }
+    "NEXT-SESSION-RU.md": {
+      "sha256": "552b3aed24b1189924554a25ef221793905d19b4a8b50a6ece076872306992e0",
+      "bytes": 4403
+    },
+    "train-data/DATA-GATE-RU.md": {
+      "sha256": "5a89fa51fa9642dae6db531e29297463bda55adca70901e241dab58e1971b422",
+      "bytes": 4548
+    },
+    "train-data/b/PARTIAL-B-RU.md": {
+      "sha256": "f621242744fd9894e08dbf94ade8009112cdfa3fce3dddeba59216e2071acef6",
+      "bytes": 4073
+    },
+    "train-data/b/SYNTHETIC-B-CHECKPOINT-RU.md": {
+      "sha256": "24ee27c2e26ae8a39c3cb8efd4d45001e4241417d4f83a1a6d70f5ff4ad29269",
+      "bytes": 7333
+    },
+    "train-data/b/manifest.json": {
+      "sha256": "1411a9ef78fe4589fd898690d2a282c7f2b2b46f348181023ae246d1ade83393",
+      "bytes": 1265
+    },
+    "train-data/b/variants.mjs": {
+      "sha256": "9a3893e0fdb499aa48d430c1337339615092d35d4ea9261538685ad0a5bf430c",
+      "bytes": 6724
+    },
+    "train-data/b/variants.test.mjs": {
+      "sha256": "8c948cbe755703b66eb91d3d8ed09c6539ad5f16c904e60ec8b0c1be6b49ad3c",
+      "bytes": 9382
+    },
+    "train-data/b/variants-tests.txt": {
+      "sha256": "78d118bf1ea4646f1620a42c2e225b0e38a0fe0d5bdb280be6f87ee80186ffdc",
+      "bytes": 1336
+    },
+    "train-data/b/shadow-execution.mjs": {
+      "sha256": "4a24456925383ee4486f46a7b6c25baae617de2e468e79d01aada0f37a1d7114",
+      "bytes": 15007
+    },
+    "train-data/b/shadow-execution.test.mjs": {
+      "sha256": "00f004db27fbd1d672c2ed4ea6a039fcbdedc8fcd9a851051be9a5d934746446",
+      "bytes": 21951
+    },
+    "train-data/b/shadow-execution-tests.txt": {
+      "sha256": "1d43a8ff79fed83a0734a52165e05353eb59c956c2ffe3373334cc4600764484",
+      "bytes": 6597
+    },
+    "train-data/b/SHADOW-REVIEW-RU.md": {
+      "sha256": "bd89035a4622a941bf026de5792061be6136fbb8cd5417880e9d9ce2ccd907fd",
+      "bytes": 3573
+    },
+    "FROZEN-PROTOCOL-PR8.md": {
+      "sha256": "0c32b47d60e23af186ecca4d6e8b7fd1f2c7295a07e116c5cd696a7c30a0bc67",
+      "bytes": 12115
+    },
+    "AMENDMENT-PROPOSAL-RU.md": {
+      "sha256": "8cc9961d8160711dd76d50e4734187c9a593a38935411aecc039c85b9371be40",
+      "bytes": 9984
+    },
+    "ACCEPTANCE.md": {
+      "sha256": "0a482298cb9d8b39e8e4bcd76d32033fb5aec6fdcb4063b4cf3c91640221ca35",
+      "bytes": 557
+    },
+    "train-data/b/b0-engine.mjs": {
+      "sha256": "6db2b12c6a9d1a3ff7bb91f5685449ae0ff13857f8c7d2025cd373046f56ecd5",
+      "bytes": 9539
+    },
+    "train-data/b/pr7-engine.mjs": {
+      "sha256": "581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2",
+      "bytes": 10426
+    },
+    "train-data/b/input-adapter.mjs": {
+      "sha256": "1a37db6139852bc8c63d27c3d649fa63162baf79eec97434e8355852e3451f0f",
+      "bytes": 4376
+    },
+    "train-data/reference/accounting/settlement-accounting.mjs": {
+      "sha256": "89455a300c805b1ade55fe31ad55ff796837ec573e8dd32a2fb40bb5e0d08918",
+      "bytes": 7451
+    }
+  },
+  "manifestSelfHash": "Excluded to avoid recursive hash; Git commit pins manifest."
 }

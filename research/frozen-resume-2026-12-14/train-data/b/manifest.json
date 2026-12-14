@@ -32,5 +32,6 @@
     "pass": 10,
     "scope": "Input adapter/pinned PR7 synthetic only; NOT full B acceptance",
     "skip": 0
-  }
+  },
+  "historical_scope": "First input-adapter increment only; current aggregate status in checkpoint-manifest.json and ../../NEXT-SESSION-RU.md"
 }

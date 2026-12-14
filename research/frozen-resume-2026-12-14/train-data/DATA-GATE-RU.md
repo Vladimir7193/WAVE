@@ -1,3 +1,5 @@
+> HISTORICAL DATA GATE ONLY. Current archive bytes are unavailable. This PASS must NOT be reused for new retrieval or treated as current saved-byte verification. New retrieval needs a new identity/path/hashes and independent fresh gate; no market retrieval/comparison in current synthetic increment.
+
 # WAVE TRAIN-only data gate — 2026-12-14
 
 Status: independent STRUCTURAL DATA GATE PASS. B/C/market replay NOT RUN. Validation/final NOT RUN.

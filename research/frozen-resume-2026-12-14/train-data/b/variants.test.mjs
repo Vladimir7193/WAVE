@@ -52,3 +52,25 @@ test('EARLY15 is alert only, readiness selective and time is completed 15m close
  const build=n=>{const t=new Trajectory(n,modules[n],{tf:15,config:{left:40,right:40,breakoutATR:0},syntheticOverrides:true});t.push({...bar(0),tf:15});t.engine.early={setup:'EARLY15',dir:1,points:points([100,110,105]),armedIdx:0,level:110,invalid:100};return t;};
  const a=build('B+L'),b=build('B+ATR+L');const x={...bar(3,111,{l:108,h:112}),tf:15};assert.equal(a.push(x)[0].type,'BREAKOUT_15');assert.equal(a.meta.journal[0].at,x.t+900000);assert.equal(a.engine.active,null);assert.deepEqual(b.push(x),[]);
 });
+
+// Legacy unknown setup IDs must not become invented IDs after saving metadata.
+test('unknown legacy active provenance survives repeated save/restore and old metadata migration',()=>{
+ const source=seed(make());source.push(bar(1,111));
+ let legacy=new Trajectory('B+L',modules['B+L'],{state:{engine:source.engine.serialize()},config:source.config,syntheticOverrides:true});
+ for(let i=0;i<3;i++){
+  const saved=legacy.serialize();assert.equal(saved.legacyUnknown.length,1);
+  if(i===1)delete saved.legacyUnknown; // Migration from previous buggy checkpoint.
+  legacy=new Trajectory('B+L',modules['B+L'],{state:saved,config:source.config,syntheticOverrides:true});
+  assert.equal(legacy.id(legacy.engine.active),null);
+ }
+ legacy.push(bar(2,130,{h:131,l:112}));legacy.push(bar(3,110,{h:112,l:109}));
+ assert(legacy.meta.journal.length>0);assert(legacy.meta.journal.every(x=>x.setupId===null));assert.deepEqual(legacy.meta.setups,{});
+});
+test('unknown legacy candidate roundtrip does not fabricate ENTRY linkage; known revision0 ID survives migration',()=>{
+ const source=seed(make());let legacy=new Trajectory('B+L',modules['B+L'],{state:{engine:source.engine.serialize()},config:source.config,syntheticOverrides:true});
+ legacy=new Trajectory('B+L',modules['B+L'],{state:legacy.serialize(),config:source.config,syntheticOverrides:true});
+ legacy.push(bar(1,111));assert.equal(legacy.meta.journal.at(-1).setupId,null);
+ source.push(bar(1,111));const known=source.meta.journal[0].setupId,saved=source.serialize();delete saved.legacyUnknown;
+ const restored=new Trajectory('B+L',modules['B+L'],{state:saved,config:source.config,syntheticOverrides:true});
+ assert.equal(restored.id(restored.engine.active),known);assert.equal(restored.legacyUnknown.length,0);
+});

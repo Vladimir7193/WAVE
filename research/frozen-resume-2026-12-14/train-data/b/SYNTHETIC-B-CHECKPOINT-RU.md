@@ -1,3 +1,13 @@
+# Current continuation status — PARTIAL, not B PASS
+
+2026-12-14: prior checkpoint at 8b5626e WAS committed. Current increment fixes legacy unknown-ID roundtrips/migration; 13 variants fixtures PASS in current saved log. Shadow existing suite is synthetic only; see current log and NEXT-SESSION-RU.md for unresolved gap-open/both-levels ambiguity and missing end-to-end integration. No market retrieval/run. Independent full-B acceptance remains pending.
+
+Vladimir approved fractional q=1000/adverseEntry, no tick/lot/minimum filters, original SL/TP1 immutable, hypothetical research NOT historical execution. Tick/qty policy remains unapproved. Shared session budget400 with40 save reserve; no carryover.
+
+Current aggregate inventory is checkpoint-manifest.json with actual repository-relative paths. Historical text below documents earlier increments and is superseded where current handoff says otherwise.
+
+---
+
 # WAVE — synthetic B continuation / STILL INCOMPLETE
 
 2026-12-14. This is a reviewable synthetic-only increment after PR9 checkpoint `bf1207c6abc0686e62280d62792abc4670fcb044`. It is NOT full B PASS, not a runnable authorized TRAIN comparison, and not an improvement result.
@@ -33,4 +43,4 @@ Do not shrink acceptance fixtures to fit budget. C remains blocked until full B 
 
 
 ## Immediate credit-stop update
-Retrieval worker stopped with credits_exhausted BEFORE retrieval. New market dataset NOT downloaded; prior archive remains unavailable. Shadow module work was interrupted; it is DRAFT/NOT ACCEPTED and must be reviewed/tested next session. Variants tests last actual result:11/11 PASS, zero skips; full B NOT COMPLETE and C NOT RUN. No GitHub write has succeeded for this increment yet. A new explicit budget is required next session.
+Retrieval worker stopped with credits_exhausted BEFORE retrieval. New market dataset NOT downloaded; prior archive remains unavailable. Shadow module work was interrupted; it is DRAFT/NOT ACCEPTED and must be reviewed/tested next session. Variants tests last actual result:11/11 PASS, zero skips; full B NOT COMPLETE and C NOT RUN. Historical pre-publication note: this increment was subsequently committed as 8b5626e7dcfdf94d2796efbea7d72bacaa25223f. A new explicit budget is required next session.

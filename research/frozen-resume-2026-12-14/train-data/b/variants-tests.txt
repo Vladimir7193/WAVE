@@ -1,19 +1,21 @@
-✔ source pin generation and exact six matrix; N0 actual PR7 unchanged (113.275904ms)
-✔ B+L native events/state parity B0 at EVERY bar through entry, TP1 BE, stop and restore (3.611422ms)
-✔ selective readiness gate, six separate states, no postfilter entries (4.016266ms)
-✔ NET rejection changes actual candidate/active/daily limits; ATR-only does not gate NET (1.362199ms)
-✔ pre-entry invalidation and expiry are not trades (0.484158ms)
-✔ rejected crossing reason daily budget; invalidation priority; mirrored short lifecycle (0.687892ms)
-✔ configuration revision/restore retains known history, existing IDs and immutable original risk (1.166915ms)
-✔ hard cutoff/default config guard (0.398647ms)
-✔ non-flat continuous trajectory crossing TRAIN boundary and restore parity, native state B0=B+L (7.687048ms)
-✔ actual candidate replacement emits linked SUPERSEDED (0.634408ms)
-✔ EARLY15 is alert only, readiness selective and time is completed 15m close (0.502542ms)
-ℹ tests 11
+✔ source pin generation and exact six matrix; N0 actual PR7 unchanged (121.923739ms)
+✔ B+L native events/state parity B0 at EVERY bar through entry, TP1 BE, stop and restore (4.103441ms)
+✔ selective readiness gate, six separate states, no postfilter entries (4.672937ms)
+✔ NET rejection changes actual candidate/active/daily limits; ATR-only does not gate NET (1.798873ms)
+✔ pre-entry invalidation and expiry are not trades (0.683648ms)
+✔ rejected crossing reason daily budget; invalidation priority; mirrored short lifecycle (0.896386ms)
+✔ configuration revision/restore retains known history, existing IDs and immutable original risk (1.515866ms)
+✔ hard cutoff/default config guard (0.46854ms)
+✔ non-flat continuous trajectory crossing TRAIN boundary and restore parity, native state B0=B+L (9.266611ms)
+✔ actual candidate replacement emits linked SUPERSEDED (0.675725ms)
+✔ EARLY15 is alert only, readiness selective and time is completed 15m close (0.539534ms)
+✔ unknown legacy active provenance survives repeated save/restore and old metadata migration (0.666093ms)
+✔ unknown legacy candidate roundtrip does not fabricate ENTRY linkage; known revision0 ID survives migration (0.564197ms)
+ℹ tests 13
 ℹ suites 0
-ℹ pass 11
+ℹ pass 13
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 1799.016365
+ℹ duration_ms 1719.463913

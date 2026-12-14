@@ -202,10 +202,10 @@ export function executeShadow(stream,bars,{scenarioName='base',sizing,schedule=n
   const families=Object.fromEntries(['S1','S2','ALL'].map(f=>[f,summary(rows.filter(r=>f==='ALL'||r.signal.family===f))]));
   return freeze({model:'FROZEN_B_SYNTHETIC_SHADOW_TP1_SL_TIME250',signalStreamSha256:stream.sha256,
     accountingSha256:ACCOUNTING_SHA256,scenarioName,hypotheticalCosts:true,notionalUSDT:1000,
-    sizingPolicy:policy,sizingAcceptance:'PROPOSED_PENDING_REVIEW_NOT_APPROVED',historicalInstrumentConstraintsVerified:false,
+    sizingPolicy:policy,sizingAcceptance:policy.kind === 'FRACTIONAL_NOTIONAL' ? 'APPROVED_HYPOTHETICAL_RESEARCH_FRACTIONAL' : 'PROPOSED_PENDING_REVIEW_NOT_APPROVED',historicalInstrumentConstraintsVerified:false,
     exactNetClaimAllowed:false,opportunities:rows,summary:families,
     limitations:['Synthetic building block only; no six-variant stateful replay or B/C acceptance.',
-      'Both sizing policies are proposals pending explicit review; no historical tick/quantity/min-notional certainty.',
+      'Fractional sizing is approved for hypothetical research only; rounded policy remains proposed. No historical tick/quantity/min-notional certainty.',
       'Funding/calendar/mark/exposure ordering remains conditional; exact net is always null.',
       'SL-first primary; TP-first ambiguity sensitivity is not observed intrabar ordering. Gap OHLC windows remain conservative.',
       'Independent overlapping 1000USDT ideas, unlimited overlaps; no liquidity, capital, margin or portfolio guarantee.']});
