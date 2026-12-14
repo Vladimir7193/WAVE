@@ -1,7 +1,7 @@
 {
   "schema": "WAVE_PARTIAL_B_CHECKPOINT_V2",
   "status": "PARTIAL_B_NOT_COMPLETE_C_NOT_RUN",
-  "sourceHead": "8b5626e7dcfdf94d2796efbea7d72bacaa25223f",
+  "sourceHead": "2bd75dbb0dc01df3d578f60a3ff22a1b757efac4",
   "pathBase": "research/frozen-resume-2026-12-14",
   "runtime": "v26.12.1",
   "commands": [
@@ -15,7 +15,7 @@
       "skip": 0
     },
     "shadow": {
-      "pass": 86,
+      "pass": 112,
       "fail": 0,
       "skip": 0
     }
@@ -25,8 +25,8 @@
   "fullBAcceptance": "NOT_ACCEPTED",
   "files": {
     "NEXT-SESSION-RU.md": {
-      "sha256": "b99a23cec394ca86d298d3f178dfeee691da6c6162bc9ed25ecd54fa46a6ebc2",
-      "bytes": 7042
+      "sha256": "a9cfc465da86a9706c4b312d5af593cdfacbc03e122e3aeec69d3006d1f922ae",
+      "bytes": 7462
     },
     "train-data/DATA-GATE-RU.md": {
       "sha256": "5a89fa51fa9642dae6db531e29297463bda55adca70901e241dab58e1971b422",
@@ -37,8 +37,8 @@
       "bytes": 4073
     },
     "train-data/b/SYNTHETIC-B-CHECKPOINT-RU.md": {
-      "sha256": "24ee27c2e26ae8a39c3cb8efd4d45001e4241417d4f83a1a6d70f5ff4ad29269",
-      "bytes": 7333
+      "sha256": "b052edd4aee5233117cb4c79f7c1844fd26ad24ebcd4bb942a262e041e480523",
+      "bytes": 7603
     },
     "train-data/b/manifest.json": {
       "sha256": "1411a9ef78fe4589fd898690d2a282c7f2b2b46f348181023ae246d1ade83393",
@@ -57,16 +57,16 @@
       "bytes": 1336
     },
     "train-data/b/shadow-execution.mjs": {
-      "sha256": "4a24456925383ee4486f46a7b6c25baae617de2e468e79d01aada0f37a1d7114",
-      "bytes": 15007
+      "sha256": "feb65bcf929b570ae6895916bf92666913e50bb7ef59bd3b6d7e7c3b95d3c792",
+      "bytes": 15594
     },
     "train-data/b/shadow-execution.test.mjs": {
-      "sha256": "00f004db27fbd1d672c2ed4ea6a039fcbdedc8fcd9a851051be9a5d934746446",
-      "bytes": 21951
+      "sha256": "0e1b7300e16fb090a684e5d98ec3dd4ed3977180e50fe14d7844f07f2ded026c",
+      "bytes": 23931
     },
     "train-data/b/shadow-execution-tests.txt": {
-      "sha256": "1d43a8ff79fed83a0734a52165e05353eb59c956c2ffe3373334cc4600764484",
-      "bytes": 6597
+      "sha256": "7db4c964d033187d7baebbc01f6d91bdce5e7075482343abacc8340136606cdf",
+      "bytes": 8198
     },
     "train-data/b/SHADOW-REVIEW-RU.md": {
       "sha256": "bd89035a4622a941bf026de5792061be6136fbb8cd5417880e9d9ce2ccd907fd",
@@ -99,6 +99,10 @@
     "train-data/reference/accounting/settlement-accounting.mjs": {
       "sha256": "89455a300c805b1ade55fe31ad55ff796837ec573e8dd32a2fb40bb5e0d08918",
       "bytes": 7451
+    },
+    "train-data/b/GAP-OPEN-POLICY-RU.md": {
+      "sha256": "4406a973b9bcb620705cd80728c7b910248ff6df87d6119c2214dfc19830aa22",
+      "bytes": 3342
     }
   },
   "manifestSelfHash": "Excluded to avoid recursive hash; Git commit pins manifest."

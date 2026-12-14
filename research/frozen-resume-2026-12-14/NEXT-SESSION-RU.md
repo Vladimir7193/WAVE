@@ -9,14 +9,17 @@ Vladimir confirmed plan and **400 total / 40 save reserve** for this session (co
 
 Approved sizing: independent hypothetical notional1000USDT per signal, `q=1000/adverseEntry`, fractional quantity, **no tick/lot/minimum filters**. Preserve originalSL/TP1, executedR0=q*abs(actualEntry-originalSL), fees on actual modeled fills. This is hypothetical research, NOT a historically executable instrument model or portfolio. Rounded tick/qty alternative is NOT accepted. No signal regating by scenario.
 
-## Actual current increment
+## Current gap-open increment (this session)
+Base verified HEAD `2bd75dbb0dc01df3d578f60a3ff22a1b757efac4`. Known-open policy explicitly confirmed by coordinator (`evt_b11dt4axkvm2a88786kq`); see `train-data/b/GAP-OPEN-POLICY-RU.md`. Synthetic shadow now112/112 PASS, no skips: already-filled stop/target gap and equality precede opposite wick in both branches; only strictly-inside open can be ambiguous. Costs, conservative funding/timestamps and NO_FILL entry guards retained. No market retrieval/run. Narrow independent review pending; FULL B NOT ACCEPTED.
+
+## Actual prior increment
 - Fixed unknown legacy provenance across repeated serialize/restore, including migration from older metadata lacking the unknown list; known revision0 IDs remain known.
 - Variants synthetic fixture coverage is partial, not full B acceptance; actual current output in `train-data/b/variants-tests.txt`.
 - Shadow tests and accounting reference reviewed narrowly; current output in `train-data/b/shadow-execution-tests.txt`. Passing existing tests does not close missing edge cases.
 - Current portable aggregate inventory: `train-data/b/checkpoint-manifest.json`, paths relative to this directory. `train-data/b/manifest.json` and PARTIAL-B-RU describe the historical first adapter increment, not current six-variant status.
 
 ## Remaining hard gates / next work
-1. Shadow gap+both-boundaries intersection: when open is already beyond stop, current TP-first optimistic path may be infeasible. Review known open ordering versus primary SL-first rule and target-gap+stop converse; add explicit negative fixtures, document before acceptance. Do not quietly reinterpret protocol.
+1. Known-open gap correction implemented with explicit policy and112 passing shadow fixtures; independent narrow review pending. Do not confuse this with full B acceptance.
 2. Complete lifecycle/parity fixture matrix: simultaneous native S1/S2 priority, crossing reason combinations, same-bar candidate/entry/replacement/lifecycle, cross-revision candidate attribution and unknown provenance. Current limited fixtures are not exhaustive.
 3. Actual six trajectories→ENTRY stream→shadow→report synthetic integration is NOT implemented/accepted. Complete metadata linkage, retained/common-resolved opportunities, family/EARLY15 separation, uncertainty/censoring/tie DD and report/inference contract. Independent full-B review is mandatory.
 4. Market archive currently unavailable. Prior `DATA-GATE-RU.md` is historical evidence, not proof of currently accessible bytes. Separately authorized new warmup+TRAIN retrieval requires NEW dataset identity, explicit persistent archive path, SHA256 and fresh independent DATA-GATE. Caller must scope funding calendar/marks to authorized TRAIN input; primitive accounting does not certify calendar completeness or authorized range. Never reuse missing archive identity/gate.

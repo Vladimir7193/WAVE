@@ -1,3 +1,5 @@
+> CURRENT UPDATE: gap-open known-open precedence corrected explicitly; shadow112/112 PASS. See GAP-OPEN-POLICY-RU.md and ../../NEXT-SESSION-RU.md. Independent narrow review pending; full B STILL NOT ACCEPTED. Earlier gap/sizing-pending statements below are historical.
+
 # Current continuation status — PARTIAL, not B PASS
 
 2026-12-14: prior checkpoint at 8b5626e WAS committed. Current increment fixes legacy unknown-ID roundtrips/migration; 13 variants fixtures PASS in current saved log. Shadow existing suite is synthetic only; see current log and NEXT-SESSION-RU.md for unresolved gap-open/both-levels ambiguity and missing end-to-end integration. No market retrieval/run. Independent full-B acceptance remains pending.

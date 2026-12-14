@@ -300,3 +300,34 @@ test('execution is deterministic and never mutates input bars/calendar/stream',(
   const before=JSON.stringify({bars,schedule,s}); const a=run(bars,{schedule},s),b=run(bars,{schedule},s);
   assert.deepEqual(a,b); assert.equal(JSON.stringify({bars,schedule,s}),before);
 });
+
+
+// Regression: a later wick cannot reverse a boundary already touched at open.
+for(const dir of [1,-1]) for(const scenarioName of ['low','base','stress']) {
+  const side=dir===1?'long':'short';
+  for(const boundary of ['SL','TP1']) for(const equality of [false,true]) {
+    test(`${side}/${scenarioName}: known ${boundary} ${equality?'equality':'gap'} beats opposite wick`,()=>{
+      const level=boundary==='SL'?(dir===1?90:110):(dir===1?110:90);
+      const open=equality?level:level+dir*(boundary==='SL'?-10:10);
+      const both=bar(T+2*STEP,open,Math.max(111,open+1),Math.min(89,open-1));
+      const r=run([bar(),bar(T+STEP),both],{scenarioName},stream(dir)),t=trade(r);
+      assert.equal(t.status,'CLOSED'); assert.equal(t.exitBarIndex,1);
+      assert.equal(t.openBoundary,boundary); assert.equal(t.ambiguous,false);
+      assert.equal(t.primary.reason,boundary); assert.deepEqual(t.primary,t.optimistic);
+      assert.equal(t.primary.rawExit,boundary==='SL'?open:level);
+      assert.equal(r.summary.ALL.ambiguous,0);
+      assert.deepEqual(t.conditionalIntrabarEnvelopeNetRRange,t.primary.conditionalModelNetRRange);
+      const slip={low:.0001,base:.0003,stress:.0005}[scenarioName];
+      closeTo(t.primary.exitFill,t.primary.rawExit*(1-dir*slip));
+      // Preserve conservative information/funding exposure window, not exact timing.
+      assert.deepEqual(t.primary.exitWindow,{earliest:both.t,latest:both.t+STEP});
+      assert.equal(t.primary.exitAt,both.t+STEP); assert.equal(t.netR,null);
+    });
+  }
+}
+for(const dir of [1,-1]) test(`${dir}: stop-open cannot collect later TP on a following bar`,()=>{
+  const stop=dir===1?bar(T+2*STEP,80,85,75):bar(T+2*STEP,120,125,115);
+  const r=run([bar(),bar(T+STEP),stop,tpBar(T+3*STEP,dir)],{},stream(dir));
+  const t=trade(r);assert.equal(t.primary.reason,'SL');assert.deepEqual(t.primary,t.optimistic);
+  assert.equal(t.exitBarIndex,1);assert.equal(r.summary.ALL.closed,1);assert.equal(r.summary.ALL.signals,1);
+});

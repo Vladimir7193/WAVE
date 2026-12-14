@@ -136,16 +136,24 @@ function executeOne(s,bars,scenarioName,sizing,schedule) {
   for (let i=index;i<bars.length;i++) {
     const bar=bars[i], stop=s.dir===1 ? bar.l<=s.originalSL : bar.h>=s.originalSL;
     const target=s.dir===1 ? bar.h>=s.originalTP1 : bar.l<=s.originalTP1;
+    // Known open precedes all unknown intrabar extremes. Equality is a touch.
+    // These tests are meaningful only AFTER a valid delayed fill; entry geometry
+    // above excludes a raw open outside the original boundaries.
+    const openStop=s.dir*(bar.o-s.originalSL)<=0;
+    const openTarget=s.dir*(bar.o-s.originalTP1)>=0;
+    const ambiguous=!openStop&&!openTarget&&stop&&target;
     let reason,raw;
-    if (stop) { reason=target?'AMBIGUOUS_SL_FIRST':'SL'; raw=s.dir===1?Math.min(bar.o,s.originalSL):Math.max(bar.o,s.originalSL); }
+    if (openStop) { reason='SL'; raw=bar.o; }
+    else if (openTarget) { reason='TP1'; raw=s.originalTP1; }
+    else if (stop) { reason=ambiguous?'AMBIGUOUS_SL_FIRST':'SL'; raw=s.dir===1?Math.min(bar.o,s.originalSL):Math.max(bar.o,s.originalSL); }
     else if (target) { reason='TP1'; raw=s.originalTP1; }
     else if (i-index>=250) { reason='TIMEOUT'; raw=bar.c; }
     else continue;
     const args={s,entry,quantity,r0,bar,scenarioName,sizing,schedule};
     const primary=closeBranch({...args,raw,reason});
-    const optimistic=stop&&target ? closeBranch({...args,raw:s.originalTP1,reason:'AMBIGUOUS_TP_FIRST'}) : clone(primary);
+    const optimistic=ambiguous ? closeBranch({...args,raw:s.originalTP1,reason:'AMBIGUOUS_TP_FIRST'}) : clone(primary);
     const ranges=[primary.conditionalModelNetRRange,optimistic.conditionalModelNetRRange];
-    return {status:'CLOSED',...entry,exitBarIndex:i-index,ambiguous:stop&&target,primary,optimistic,
+    return {status:'CLOSED',...entry,exitBarIndex:i-index,ambiguous,openBoundary:openStop?'SL':openTarget?'TP1':null,primary,optimistic,
       conditionalIntrabarEnvelopeNetRRange:ranges.every(Boolean)?[Math.min(...ranges.map(r=>r[0])),Math.max(...ranges.map(r=>r[1]))]:null,
       netR:null};
   }
@@ -207,7 +215,7 @@ export function executeShadow(stream,bars,{scenarioName='base',sizing,schedule=n
     limitations:['Synthetic building block only; no six-variant stateful replay or B/C acceptance.',
       'Fractional sizing is approved for hypothetical research only; rounded policy remains proposed. No historical tick/quantity/min-notional certainty.',
       'Funding/calendar/mark/exposure ordering remains conditional; exact net is always null.',
-      'SL-first primary; TP-first ambiguity sensitivity is not observed intrabar ordering. Gap OHLC windows remain conservative.',
+      'Known open boundary precedes intrabar extremes; only opens strictly inside SL/TP can have SL-first/TP-first ambiguity. Exit timestamps/funding windows remain conservative.',
       'Independent overlapping 1000USDT ideas, unlimited overlaps; no liquidity, capital, margin or portfolio guarantee.']});
 }
 
