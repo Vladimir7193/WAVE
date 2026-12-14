@@ -1,0 +1,4 @@
+Node permission model: fs-read only; no fs-write/child/worker/addon grants.
+Rootless OS network namespace required; no fallback.
+Only standalone fixture runs directly via node:test; no --test discovery/child process.
+before=known-gap characterization; after=strict repaired contract.

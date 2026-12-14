@@ -1,0 +1,16 @@
+5146629a138c3d30bd02e009676357c2c98f3af54eb606a5c5d8a2083efc6291  P1-FIXTURES-PROPOSED.patch
+4156239937cccfe360c06c18be87bf84fba0ff69cc81b35b868c2f27a59f838f  P1-IMPLEMENTATION-EXACT.patch
+7e1f1c7b976f02f9f81ba686d1002f00d02bddf283f02161893341ad87c068a4  PACKAGE-MANIFEST.json
+404652096c426d244eae6186195e4ae124438df78411eaca26bae0aca9eef719  PINNED-INPUTS.json
+66430053a8418b601c4170a032c8ed2bc823bbb4d1f6738f3400334ac5e75644  REVIEW-PACKAGE-RU.md
+884074144cbdaf82e9f47cb9f1a87ef592bfb59e87aed7051b79c83d39a49805  RUN-PROPOSED.sh
+6db2b12c6a9d1a3ff7bb91f5685449ae0ff13857f8c7d2025cd373046f56ecd5  pinned-inputs/research/frozen-resume-2026-12-14/train-data/b/b0-engine.mjs
+1a37db6139852bc8c63d27c3d649fa63162baf79eec97434e8355852e3451f0f  pinned-inputs/research/frozen-resume-2026-12-14/train-data/b/input-adapter.mjs
+8661a6b02da71df58adb150ad1e69fec42a1dc0478fcf10259e5cf1fa1a07aa6  pinned-inputs/research/frozen-resume-2026-12-14/train-data/b/input-adapter.test.mjs
+581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2  pinned-inputs/research/frozen-resume-2026-12-14/train-data/b/pr7-engine.mjs
+e27791e241509fc58aed99695bf299f75a2c03154d862eef7a4da5ec52fdf994  pinned-inputs/research/frozen-resume-2026-12-14/train-data/b/shadow-execution.mjs
+5906de36bcb40c1f2a5bc232e1b420919179392ce465830acce501641efd927b  pinned-inputs/research/frozen-resume-2026-12-14/train-data/b/synthetic-report.mjs
+489b25bb33d38d532b6ef0e3acdb5f14a358a7a7cfbd0809f4d1d3b649b7e05b  pinned-inputs/research/frozen-resume-2026-12-14/train-data/b/variants.mjs
+89455a300c805b1ade55fe31ad55ff796837ec573e8dd32a2fb40bb5e0d08918  pinned-inputs/research/frozen-resume-2026-12-14/train-data/reference/accounting/settlement-accounting.mjs
+002035d4458346b25a8cda3cc7ee32ef51caf5c394039ab1fadec9a4d18243c9  proposed/research/frozen-resume-2026-12-14/train-data/b/input-adapter.test.mjs
+44bcfc6ef1f7399706bbde647a9c392be940946deff00641d6cf2f8c9f7f7a61  proposed/research/frozen-resume-2026-12-14/train-data/b/p1-boundary-regression.test.mjs

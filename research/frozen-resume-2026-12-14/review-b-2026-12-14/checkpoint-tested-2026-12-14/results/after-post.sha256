@@ -1,0 +1,9 @@
+6db2b12c6a9d1a3ff7bb91f5685449ae0ff13857f8c7d2025cd373046f56ecd5  research/frozen-resume-2026-12-14/train-data/b/b0-engine.mjs
+69ed427c182785df3398ccdcea1c03f18e698db27b44ee56898898c655eda0a4  research/frozen-resume-2026-12-14/train-data/b/input-adapter.mjs
+002035d4458346b25a8cda3cc7ee32ef51caf5c394039ab1fadec9a4d18243c9  research/frozen-resume-2026-12-14/train-data/b/input-adapter.test.mjs
+44bcfc6ef1f7399706bbde647a9c392be940946deff00641d6cf2f8c9f7f7a61  research/frozen-resume-2026-12-14/train-data/b/p1-boundary-regression.test.mjs
+581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2  research/frozen-resume-2026-12-14/train-data/b/pr7-engine.mjs
+e27791e241509fc58aed99695bf299f75a2c03154d862eef7a4da5ec52fdf994  research/frozen-resume-2026-12-14/train-data/b/shadow-execution.mjs
+854816cbab5ae9d77b5c9b99cada6625aaeb48613f0f7a5807d85271b94c59db  research/frozen-resume-2026-12-14/train-data/b/synthetic-report.mjs
+cdc659186bdea17671b802310dae99987012cc4179c10da479bfc2b8b4e8ef7d  research/frozen-resume-2026-12-14/train-data/b/variants.mjs
+89455a300c805b1ade55fe31ad55ff796837ec573e8dd32a2fb40bb5e0d08918  research/frozen-resume-2026-12-14/train-data/reference/accounting/settlement-accounting.mjs

@@ -1,0 +1,204 @@
+--- /dev/null
++++ b/research/frozen-resume-2026-12-14/train-data/b/p1-boundary-regression.test.mjs
+@@ -0,0 +1,190 @@
++// PROPOSED / UNEXECUTED. Only this file may be selected; never import old tests.
++// Synthetic/adversarial boundary coverage, NOT a market runner or B acceptance.
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFileSync} from 'node:fs';
++import {createHash} from 'node:crypto';
++import {START,TRAIN,END,SIGNAL_END,engineBar,schedule,evaluableSignal,
++  strictFillIndex,runSynthetic} from './input-adapter.mjs';
++import {sources,VARIANTS,Trajectory} from './variants.mjs';
++import {selectEvaluation} from './synthetic-report.mjs';
++import {freezeSignalStream,executeShadow,TRAIN_START,TRAIN_END,
++  ACCOUNTING_SHA256} from './shadow-execution.mjs';
++
++const mode=process.env.WAVE_P1_EXPECT;
++assert.ok(['before','after'].includes(mode),'Explicit WAVE_P1_EXPECT=before|after required');
++const after=mode==='after',D5=300000,D15=900000;
++const copy=x=>structuredClone(x);
++const sha=b=>createHash('sha256').update(b).digest('hex');
++const row=(t,tf=5)=>[String(t),'100','102','99','101','1','100',
++  ...(tf===15?[String(t+D15+2000)]:[])];
++const bar=(t,tf=5)=>({t,tf,o:100,h:102,l:99,c:101});
++const item=b=>({bar:b,signalClose:b.t+b.tf*60000,
++  availableAt:b.t+b.tf*60000+2000,decisionAt:b.t+b.tf*60000+2100});
++const expectBoundary=(fn,check)=>{if(after)assert.throws(fn,/guard|scope/);else check(fn());};
++
++// sources() checks frozen engine pins. Import its EXACT six mapped strings in
++// memory, rather than loadVariants(), which writes generated-* modules to disk.
++// These imports are proposed future execution, not executed during preparation.
++const sourceMap=sources(),modules={};
++for(const name of VARIANTS){
++  const url='data:text/javascript;base64,'+Buffer.from(sourceMap[name]).toString('base64');
++  modules[name]=await import(url);
++}
++
++test('P1/common: frozen constants and accounting bytes',()=>{
++  assert.equal(TRAIN,TRAIN_START);assert.equal(END,TRAIN_END);
++  assert.equal(END-SIGNAL_END,21*3600000);
++  assert.equal(sha(readFileSync(new URL('../reference/accounting/settlement-accounting.mjs',import.meta.url))),ACCOUNTING_SHA256);
++  assert.deepEqual(VARIANTS,['B0','B+L','B+ATR+L','B+NET+L','B+ATR+NET+L','N0']);
++});
++
++for(const tf of [5,15])test(`P1/adapter: raw vs engine boundary tf${tf}`,()=>{
++  const duration=tf*60000,r=row(END-2*duration,tf);
++  assert.equal(engineBar(r,tf).t,END-2*duration);
++  assert.ok(Object.isFrozen(engineBar(r,tf)));
++  expectBoundary(()=>engineBar(row(END-duration,tf),tf),b=>assert.equal(b.t+duration,END));
++  for(const t of [START-duration,END,END+duration,START+1])assert.throws(()=>engineBar(row(t,tf),tf));
++  const bad=row(START,tf);bad[3]='103';assert.throws(()=>engineBar(bad,tf),/OHLC/);
++  if(tf===15){const wrong=row(START,15);wrong[7]=String(START+D15);assert.throws(()=>engineBar(wrong,15),/knownAt/);}
++});
++
++test('P1/schedule: validate all raw evidence before boundary filtering',()=>{
++  const f=Array.from({length:6},(_,k)=>row(END-6*D5+k*D5));
++  const q=[row(END-2*D15,15),row(END-D15,15)],snapshot=copy([f,q]);
++  const out=schedule(f,q);
++  assert.equal(out.length,after?6:8);
++  assert.deepEqual([f,q],snapshot);
++  assert.equal(out.filter(x=>x.bar.tf===5).length,after?5:6);
++  assert.equal(out.filter(x=>x.bar.tf===15).length,after?1:2);
++  assert.equal(out.filter(x=>x.signalClose===END).length,after?0:2);
++  for(let k=0;k<out.length;k++){
++    const x=out[k];assert.deepEqual(x,item(x.bar));
++    if(after)assert.ok(x.signalClose<END&&x.availableAt<END);
++    if(k)assert.ok(out[k-1].availableAt<x.availableAt||
++      out[k-1].availableAt===x.availableAt&&out[k-1].bar.tf<x.bar.tf);
++  }
++  const bad=copy(f);bad.at(-1)[3]='103';assert.throws(()=>schedule(bad,q),/OHLC/);
++  assert.throws(()=>schedule(f.slice(0,-1),q),/constituent/);
++  assert.throws(()=>schedule([...f,f.at(-1)],q),/gap/);
++  assert.throws(()=>schedule([f[0],f[2]],[]),/gap/);
++  assert.throws(()=>schedule([f[1],f[0]],[]),/gap/);
++});
++
++for(const tf of [5,15])test(`P1/runner: independent timing guard and partial batch tf${tf}`,()=>{
++  const duration=tf*60000,valid=item(bar(END-2*duration,tf));
++  const calls=[],engines={[tf]:{push:b=>{calls.push(copy(b));return [];}}};
++  runSynthetic([valid],engines);assert.equal(calls.length,1);
++  const boundary=item(bar(END-duration,tf));
++  expectBoundary(()=>runSynthetic([boundary],engines),r=>assert.deepEqual(r,[]));
++  assert.equal(calls.length,after?1:2);
++  if(after){
++    const badItems=[{...boundary,signalClose:valid.signalClose},
++      {...valid,signalClose:valid.signalClose-1},
++      {...valid,availableAt:END},{...valid,decisionAt:valid.decisionAt+1},
++      item(bar(END,tf)),item(bar(START+.5,tf)),item(bar(Number.MAX_SAFE_INTEGER,tf)),item(bar(START,7))];
++    for(const bad of badItems){const n=calls.length;
++      assert.throws(()=>runSynthetic([bad],engines),/guard/);assert.equal(calls.length,n);}
++    const n=calls.length;assert.throws(()=>runSynthetic([valid,badItems[0]],engines),/guard/);
++    assert.equal(calls.length,n+1); // earlier valid item is NOT rolled back
++  }
++});
++
++for(const name of VARIANTS)for(const tf of [5,15])test(`P1/wrapper: ${name} tf${tf} reject-before-mutation`,()=>{
++  const duration=tf*60000,t=new Trajectory(name,modules[name],{tf});
++  t.push(bar(END-2*duration,tf));assert.equal(t.engine.idx,0);
++  const ownFields=()=>Object.fromEntries(Object.entries(t).filter(([k])=>!['module','engine'].includes(k)).map(([k,v])=>[k,copy(v)]));
++  const snap=copy(t.serialize()),fields=ownFields(),moduleRef=t.module;
++  const equal=bar(END-duration,tf);
++  if(after){
++    for(const bad of [equal,bar(END,tf),bar(START+.5,tf),bar(Number.MAX_SAFE_INTEGER,tf),bar(START,tf===5?15:5)]){
++      assert.throws(()=>t.push(bad),/guard/);
++      assert.deepEqual(t.serialize(),snap);assert.deepEqual(ownFields(),fields);assert.equal(t.module,moduleRef);
++    }
++    let nativeCalls=0;const native=t.engine.push;
++    t.engine.push=()=>{nativeCalls++;assert.fail('Rejected input reached native Engine');};
++    assert.throws(()=>t.push(equal),/guard/);assert.equal(nativeCalls,0);t.engine.push=native;
++  }else{
++    t.push(equal);assert.equal(t.engine.idx,1); // characterize the known gap, not PASS of P1
++    assert.notDeepEqual(t.serialize(),snap);
++  }
++});
++
++test('P1/common: continuous warmup, split restore and B0/B+L interior parity',()=>{
++  const bs=Array.from({length:24},(_,k)=>bar(TRAIN-12*D5+k*D5));
++  const m=modules.N0,whole=new m.Engine(),split=new m.Engine();
++  const wholeEvents=bs.flatMap(b=>whole.push(b));
++  const splitEvents=bs.slice(0,12).flatMap(b=>split.push(b));
++  const restored=new m.Engine({},copy(split.serialize()));
++  splitEvents.push(...bs.slice(12).flatMap(b=>restored.push(b)));
++  assert.deepEqual(restored.serialize(),whole.serialize());assert.deepEqual(splitEvents,wholeEvents);
++  assert.equal(whole.idx,23);assert.equal(whole.trCount,14);
++  const a=new Trajectory('B0',modules.B0),b=new Trajectory('B+L',modules['B+L']);
++  for(const x of bs){assert.deepEqual(a.push(x),b.push(x));assert.deepEqual(a.engine.serialize(),b.engine.serialize());}
++  assert.equal(evaluableSignal(TRAIN-D5),false);assert.equal(evaluableSignal(TRAIN),true);
++  assert.equal(evaluableSignal(SIGNAL_END-D5),true);assert.equal(evaluableSignal(SIGNAL_END),false);
++});
++
++// Deliberately seeded journal fixtures test selection guards, NOT natural entry
++// reachability, real trading or a complete schema/provenance verifier.
++function fixture(at,{alert=false,tf=5}={}){
++  const id='synthetic-only',e={setup:'S1',dir:1,time:at,sl:90,targets:[110]};
++  const state={metadata:{journal:alert?[{type:'BREAKOUT_15',at}]:[{type:'ENTRY',at,setupId:id,event:e}],
++    setups:{[id]:{initialRisk:10,initialEntry:100,initialSL:90,structure:{setup:'S1',dir:1,targets:[110]}}}}};
++  return {tf,serialize:()=>copy(state)};
++}
++
++for(const tf of [5,15])test(`P1/selection: equality forbidden before exclusion tf${tf}`,()=>{
++  const d=tf*60000;
++  const before=fixture(END-d,{tf});assert.equal(selectEvaluation(before).excluded[0].reason,'PURGE');
++  const boundary=fixture(END,{tf}),snap=boundary.serialize();
++  expectBoundary(()=>selectEvaluation(boundary),r=>assert.equal(r.excluded[0].reason,'PURGE'));
++  assert.deepEqual(boundary.serialize(),snap);
++  assert.throws(()=>selectEvaluation(fixture(END+d,{tf})),/scope/);
++  for(const [at,reason] of [[TRAIN-d,'WARMUP'],[SIGNAL_END,'PURGE']]){
++    assert.equal(selectEvaluation(fixture(at,{tf})).excluded[0].reason,reason);}
++  for(const at of [TRAIN,SIGNAL_END-d])assert.equal(selectEvaluation(fixture(at,{tf})).stream.signals.length,1);
++  assert.throws(()=>selectEvaluation(fixture(TRAIN+1,{tf})),/scope/);
++});
++
++test('P1/selection: EARLY15 alert-only and causal validation',()=>{
++  for(const [at,eligible] of [[TRAIN-D15,false],[TRAIN,true],[SIGNAL_END-D15,true],[SIGNAL_END,false]]){
++    const r=selectEvaluation(fixture(at,{alert:true,tf:15}));assert.equal(r.stream.signals.length,0);
++    assert.equal(r.alerts[0].evaluationEligible,eligible);assert.equal(r.early15.winrate,null);
++    assert.equal(r.early15.expectancy,null);assert.equal(r.early15.drawdown,null);
++  }
++  for(const at of [END,END+D15,START-D15,TRAIN+1,NaN]){
++    const f=()=>selectEvaluation(fixture(at,{alert:true,tf:15}));
++    if(after)assert.throws(f,/scope/);else assert.equal(f().alerts.length,1);
++  }
++});
++
++test('P1/fill helper: strict decision equality and execution closed-information cutoff',()=>{
++  const c=TRAIN+D5;
++  assert.equal(strictFillIndex(c,[{t:c},{t:c+2100},{t:c+D5}]),2);
++  assert.equal(strictFillIndex(c,[{t:c},{t:c+2100}]),-1);
++  assert.equal(strictFillIndex(c,[{t:END-2*D5},{t:END-D5}]),0);
++  assert.equal(strictFillIndex(c,[{t:END-D5}]),after?-1:0);
++  assert.equal(strictFillIndex(c,[{t:END}]),-1);
++  assert.throws(()=>strictFillIndex(NaN,[]),/invalid/);
++});
++
++test('P1/common shadow: pending/open censoring, no-fill, boundary and timeout controls',()=>{
++  const s={setupId:'synthetic-shadow',family:'S1',dir:1,tf:5,signalClose:TRAIN+D5,originalSL:90,originalTP1:110};
++  const stream=freezeSignalStream([s]),snap=copy(stream),sizing={kind:'FRACTIONAL_NOTIONAL',notionalUSDT:1000};
++  const exec=bs=>executeShadow(stream,bs,{sizing});
++  const pending=exec([bar(s.signalClose)]);
++  assert.equal(pending.opportunities[0].trade.previousStatus,'PENDING');assert.equal(pending.summary.ALL.actualFills,0);
++  const opened=exec([bar(s.signalClose),bar(s.signalClose+D5)]),t=opened.opportunities[0].trade;
++  assert.equal(t.status,'CENSORED');assert.equal(t.previousStatus,'OPEN');assert.equal(t.entryAt,s.signalClose+D5);
++  assert.equal(opened.summary.ALL.actualFills,1);assert.equal(opened.summary.ALL.closed,0);assert.equal(t.netR,null);
++  const noFill=exec([bar(s.signalClose),{...bar(s.signalClose+D5),o:111,h:112,l:110,c:111}]);
++  assert.equal(noFill.opportunities[0].trade.status,'NO_FILL');assert.equal(noFill.summary.ALL.closed,0);
++  assert.throws(()=>executeShadow(freezeSignalStream([]),[bar(END-D5)],{sizing}),/guard/);
++  const last={...s,setupId:'last-permitted',signalClose:SIGNAL_END-D5};
++  const bs=Array.from({length:252},(_,k)=>bar(last.signalClose+k*D5));
++  const timed=executeShadow(freezeSignalStream([last]),bs,{sizing}).opportunities[0].trade;
++  assert.equal(timed.status,'CLOSED');assert.equal(timed.primary.reason,'TIMEOUT');
++  assert.equal(timed.exitBarIndex,250);assert.equal(timed.primary.exitAt,END-D5);assert.equal(timed.netR,null);
++  assert.deepEqual(stream,snap);
++});
+--- a/research/frozen-resume-2026-12-14/train-data/b/input-adapter.test.mjs
++++ b/research/frozen-resume-2026-12-14/train-data/b/input-adapter.test.mjs
+@@ -6,7 +6,7 @@
+ const row15=t=>[String(t),'100','102','99','101','3','300',String(t+902000)];
+ test('actual pinned source integrity and import',async()=>{assert.equal(verifyEngine(enginePath).blob,ENGINE_BLOB);assert.equal(typeof(await pinnedEngine(enginePath)).Engine,'function');});
+ test('pin rejects modified bytes before import',()=>{const d=mkdtempSync(tmpdir()+'/wave-pin-');try{const p=d+'/wrong.mjs';writeFileSync(p,'export class Engine{}');assert.throws(()=>verifyEngine(p),/mismatch/);}finally{rmSync(d,{recursive:true});}});
+-test('bar hard cutoff and invalid OHLC are fail closed',()=>{assert.equal(engineBar(row(END-300000),5).t,END-300000);for(const t of[START-300000,END,END+300000])assert.throws(()=>engineBar(row(t),5));const r=row(START);r[3]='103';assert.throws(()=>engineBar(r,5));});
++test('bar hard cutoff and invalid OHLC are fail closed',()=>{assert.equal(engineBar(row(END-600000),5).t,END-600000);assert.throws(()=>engineBar(row(END-300000),5),/guard/);for(const t of[START-300000,END,END+300000])assert.throws(()=>engineBar(row(t),5));const r=row(START);r[3]='103';assert.throws(()=>engineBar(r,5));});
+ test('15m availability requires full constituents; no partial 15m',()=>{const f=[0,1,2].map(k=>row(START+k*300000));const items=schedule(f,[row15(START)]);assert.equal(items.length,4);assert.equal(items.at(-1).decisionAt,START+902100);assert.throws(()=>schedule(f.slice(0,2),[row15(START)]),/constituent/);const bad=row15(START);bad[7]=String(START+900000);assert.throws(()=>engineBar(bad,15),/knownAt/);});
+ test('duplicates/gaps/reversal rejected',()=>{for(const tt of[[START,START],[START,START+600000],[START+300000,START]])assert.throws(()=>schedule(tt.map(row),[]),/gap/);});
+ test('signal eligibility cutoff exclusive, no warmup or EARLY15 trades invented',()=>{assert.equal(evaluableSignal(TRAIN-1),false);assert.equal(evaluableSignal(TRAIN),true);assert.equal(evaluableSignal(SIGNAL_END-1),true);assert.equal(evaluableSignal(SIGNAL_END),false);const fake={push:b=>[{time:b.t+b.tf*60000,type:'EARLY15'}]};const events=runSynthetic(schedule([0,1,2].map(k=>row(TRAIN+k*300000)),[row15(TRAIN)]),{5:fake,15:fake});assert.equal(events.at(-1).evaluationEligible,false);});

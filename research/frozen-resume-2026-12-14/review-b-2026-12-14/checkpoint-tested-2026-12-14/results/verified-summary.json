@@ -1,0 +1,26 @@
+{
+  "before": {
+    "exit": 0,
+    "tests": 24,
+    "suites": 0,
+    "pass": 24,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "file_hashes_unchanged": true,
+    "reporter": "spec (not TAP; original filename .tap)"
+  },
+  "after": {
+    "exit": 0,
+    "tests": 24,
+    "suites": 0,
+    "pass": 24,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "file_hashes_unchanged": true,
+    "reporter": "spec (not TAP; original filename .tap)"
+  }
+}

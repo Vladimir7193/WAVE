@@ -1,0 +1,54 @@
+{
+  "commit": "0b9decee66e9c8893fd4d031df5e2bc80bc47a1c",
+  "repository": "Vladimir7193/WAVE",
+  "files": [
+    {
+      "repo_path": "research/frozen-resume-2026-12-14/train-data/b/input-adapter.mjs",
+      "bytes": 4376,
+      "sha256": "1a37db6139852bc8c63d27c3d649fa63162baf79eec97434e8355852e3451f0f",
+      "git_blob": "7725c6f339fc40ab9dd1f27b59dd2220c3710f2c"
+    },
+    {
+      "repo_path": "research/frozen-resume-2026-12-14/train-data/b/variants.mjs",
+      "bytes": 6853,
+      "sha256": "489b25bb33d38d532b6ef0e3acdb5f14a358a7a7cfbd0809f4d1d3b649b7e05b",
+      "git_blob": "5f804527372552e6c2bc8d7cff5306d507d965a9"
+    },
+    {
+      "repo_path": "research/frozen-resume-2026-12-14/train-data/b/synthetic-report.mjs",
+      "bytes": 10549,
+      "sha256": "5906de36bcb40c1f2a5bc232e1b420919179392ce465830acce501641efd927b",
+      "git_blob": "0fd7e7e49dc6d5ae07e1abf8a898375423d0c0cc"
+    },
+    {
+      "repo_path": "research/frozen-resume-2026-12-14/train-data/b/shadow-execution.mjs",
+      "bytes": 15605,
+      "sha256": "e27791e241509fc58aed99695bf299f75a2c03154d862eef7a4da5ec52fdf994",
+      "git_blob": "dd7948d65e66a58b1f87d19aa608f25054be5496"
+    },
+    {
+      "repo_path": "research/frozen-resume-2026-12-14/train-data/b/b0-engine.mjs",
+      "bytes": 9539,
+      "sha256": "6db2b12c6a9d1a3ff7bb91f5685449ae0ff13857f8c7d2025cd373046f56ecd5",
+      "git_blob": "702332d86324f1f0967192b56f1c61f2f3f47ecd"
+    },
+    {
+      "repo_path": "research/frozen-resume-2026-12-14/train-data/b/pr7-engine.mjs",
+      "bytes": 10426,
+      "sha256": "581c2996f375c58dc4b82f84baa7e96155aa6d4b05d536b31047e45a72040ec2",
+      "git_blob": "4e1c5c8a7a598b11f8aab1918c0fc82fb26c574b"
+    },
+    {
+      "repo_path": "research/frozen-resume-2026-12-14/train-data/b/input-adapter.test.mjs",
+      "bytes": 3690,
+      "sha256": "8661a6b02da71df58adb150ad1e69fec42a1dc0478fcf10259e5cf1fa1a07aa6",
+      "git_blob": "ffe4bd65d0e2dc7e8a2da7667eea74b954e368d9"
+    },
+    {
+      "repo_path": "research/frozen-resume-2026-12-14/train-data/reference/accounting/settlement-accounting.mjs",
+      "bytes": 7451,
+      "sha256": "89455a300c805b1ade55fe31ad55ff796837ec573e8dd32a2fb40bb5e0d08918",
+      "git_blob": "f3e32320ca159f43c6863e096a8c8e5537eddc13"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+P1-FIXTURES-PROPOSED.patch: OK
+P1-IMPLEMENTATION-EXACT.patch: OK
+PACKAGE-MANIFEST.json: OK
+PINNED-INPUTS.json: OK
+REVIEW-PACKAGE-RU.md: OK
+RUN-PROPOSED.sh: OK
+pinned-inputs/research/frozen-resume-2026-12-14/train-data/b/b0-engine.mjs: OK
+pinned-inputs/research/frozen-resume-2026-12-14/train-data/b/input-adapter.mjs: OK
+pinned-inputs/research/frozen-resume-2026-12-14/train-data/b/input-adapter.test.mjs: OK
+pinned-inputs/research/frozen-resume-2026-12-14/train-data/b/pr7-engine.mjs: OK
+pinned-inputs/research/frozen-resume-2026-12-14/train-data/b/shadow-execution.mjs: OK
+pinned-inputs/research/frozen-resume-2026-12-14/train-data/b/synthetic-report.mjs: OK
+pinned-inputs/research/frozen-resume-2026-12-14/train-data/b/variants.mjs: OK
+pinned-inputs/research/frozen-resume-2026-12-14/train-data/reference/accounting/settlement-accounting.mjs: OK
+proposed/research/frozen-resume-2026-12-14/train-data/b/input-adapter.test.mjs: OK
+proposed/research/frozen-resume-2026-12-14/train-data/b/p1-boundary-regression.test.mjs: OK
+Run directory: /tmp/wave-p1-approved-osEft4DB
+Execution ended; NOT automatic acceptance. Review TAP/counts/limitations. Preserve /tmp/wave-p1-approved-osEft4DB
