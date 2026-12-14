@@ -49,6 +49,7 @@ export class Trajectory {
    let s;
    if(event.type==='CANDIDATE'){candidate=this.module.makeCandidate(e.pivots.slice(event.setup==='S2'?-9:-6),event.setup,e.atr??0,e.idx,e.c);s=candidate;}
    else if(event.type==='ENTRY')s=e.active;
+   else if(event.type==='INVALIDATED'||event.type==='EXPIRED')s=candidate??before.candidate;
    else if(event.type==='BREAKOUT_15')s=before.early??{setup:'EARLY15',dir:event.dir,points:copy(e.pivots.slice(-3)),armedIdx:e.idx};
    else s=before.active??candidate??before.candidate??before.early;
    const row=this.record(event.type,s,{at:event.time,event});
@@ -57,7 +58,7 @@ export class Trajectory {
    }
    if(event.type==='CANDIDATE'&&before.candidate&&this.id(before.candidate)!==row.setupId)this.record('SUPERSEDED',before.candidate,{replacementId:row.setupId,at:event.time});
   }
-  if(e.candidate&&prev&&!native.some(x=>x.type==='ENTRY')){
+  if(e.candidate&&!e.active&&prev&&!native.some(x=>x.type==='ENTRY')){
    const s=e.candidate,d=s.dir,t=this.module.triggerAt(s,e.idx,e.c),pt=this.module.triggerAt(s,e.idx-1,e.c);
    if(d*(bar.c-t)>(e.atr??0)*e.c.breakoutATR&&d*(prev.c-pt)<=oldATR*e.c.breakoutATR){
     const risk=d*(bar.c-s.sl),reward=d*(s.targets[0]-bar.c),rr=risk>0?reward/risk:-1,rate=((e.c.feeBps??0)+(e.c.slippageBps??0))/10000,netRR=(reward-rate*(bar.c+s.targets[0]))/(risk+rate*(bar.c+s.sl));

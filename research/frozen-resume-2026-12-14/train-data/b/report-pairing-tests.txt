@@ -1,0 +1,21 @@
+✔ six native trajectories -> selection -> three fixed-stream costs -> final report with retained/common IDs (84.208154ms)
+✔ warmup native ENTRY is validated and excluded without changing state (0.724866ms)
+✔ purge native ENTRY is validated and excluded without changing state (0.544991ms)
+✔ continuous warmup trajectory retains native state and selects only evaluation ENTRY (0.919351ms)
+✔ corrupt excluded ENTRY is rejected, never hidden by warmup filter (0.794232ms)
+✔ EARLY15 is alert-only and excluded from trade denominators (73.248626ms)
+✔ missing calendar blocks net distributions and common-resolved inference, not closed count (7.9489ms)
+✔ pending/open censoring not zeros; NO_FILL not loss/closed denominator (12.021425ms)
+✔ retention missing variant ENTRY has explicit baseline denominator, not invented loss (54.007941ms)
+✔ weekly paired bootstrap fixed seed/resamples, uncertainty and sample limits (4.536496ms)
+✔ six variants, duplicate TF and identity collision fail closed (42.783745ms)
+✔ save synthetic final report example, never a market result (3.555181ms)
+✔ same structural opportunity may enter at later native crossing without identity collision (50.704229ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 413.883992
