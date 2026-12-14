@@ -1,0 +1,85 @@
+--- a/research/frozen-resume-2026-12-14/train-data/b/input-adapter.mjs
++++ b/research/frozen-resume-2026-12-14/train-data/b/input-adapter.mjs
+@@ -32,7 +32,7 @@
+  for(const row of rows)if(row.length!==header.length||row.some(x=>!/^[-+]?\d+(?:\.\d+)?$/.test(x)||!Number.isFinite(Number(x))))throw Error('noncanonical numeric CSV');
+  return {header,rows}; // Keep original decimal strings; conversion occurs only at Engine boundary.
+ }
+-export function engineBar(row,tf){
++function rawBar(row,tf){
+  if(![5,15].includes(tf)||row.length!==(tf===5?7:8))throw Error('row width or timeframe');
+  const [t,o,h,l,c]=row.slice(0,5).map(Number),duration=tf*60000;
+  if(![t,o,h,l,c].every(Number.isFinite)||!Number.isSafeInteger(t)||t<START||t>=END||t%duration||t+duration>END)throw Error('bar outside frozen closed grid');
+@@ -40,30 +40,39 @@
+  if(tf===15&&Number(row[7])!==t+duration+2000)throw Error('15m knownAt mismatch');
+  return Object.freeze({t,o,h,l,c,tf}); // No invented historical instrument/tick constraints.
+ }
++export function engineBar(row,tf){
++ const bar=rawBar(row,tf);
++ if(bar.t+tf*60000>=END)throw Error('hard TRAIN engine guard');
++ return bar;
++}
+ export function schedule(rows5,rows15){
+  const result=[];
+  for(const [rows,tf]of [[rows5,5],[rows15,15]]){
+   let previous=null;
+-  for(const row of rows){const bar=engineBar(row,tf);
++  for(const row of rows){const bar=rawBar(row,tf);
+    if(previous!==null&&bar.t!==previous+tf*60000)throw Error('gap/duplicate/reversal');
+    previous=bar.t;result.push(Object.freeze({bar,signalClose:bar.t+tf*60000,availableAt:bar.t+tf*60000+2000,decisionAt:bar.t+tf*60000+2100}));
+   }
+  }
+  const five=new Map(result.filter(x=>x.bar.tf===5).map(x=>[x.bar.t,x.bar]));
+  for(const item of result.filter(x=>x.bar.tf===15))for(let k=0;k<3;k++)if(!five.has(item.bar.t+k*300000))throw Error('missing 15m constituent');
+- return result.sort((a,b)=>a.signalClose-b.signalClose||a.bar.tf-b.bar.tf);
++ // Retain/validate raw boundary evidence above; never schedule its closed OHLC.
++ return result.filter(x=>x.signalClose<END&&x.availableAt<END)
++  .sort((a,b)=>a.availableAt-b.availableAt||a.bar.tf-b.bar.tf);
+ }
+ export function evaluableSignal(close){return Number.isSafeInteger(close)&&TRAIN<=close&&close<SIGNAL_END;}
+ export function strictFillIndex(close,bars){
+  if(!Number.isSafeInteger(close))throw Error('invalid signal close');
+  const decision=close+2100;
+- return bars.findIndex(bar=>bar.t>decision&&bar.t<END);
++ return bars.findIndex(bar=>bar.t>decision&&bar.t+300000<END);
+ }
+ export function runSynthetic(scheduleItems,engines){
+  // No state resets on TRAIN boundary. Caller must never use this as a completed C/report runner.
+  const out=[];
+  for(const item of scheduleItems){
+-  if(item.bar.t>=END||item.signalClose>END)throw Error('hard TRAIN engine guard');
++  const bar=item.bar,close=bar.t+bar.tf*60000;
++  if(![5,15].includes(bar.tf)||!Number.isSafeInteger(bar.t)||!Number.isSafeInteger(close)||bar.t>=END||close>=END||
++   item.signalClose!==close||item.availableAt!==close+2000||item.decisionAt!==close+2100||item.availableAt>=END)throw Error('hard TRAIN engine guard');
+   const events=engines[item.bar.tf].push(item.bar);
+   for(const event of events)out.push({event,evaluationEligible:item.bar.tf===5&&evaluableSignal(event.time)});
+  }
+--- a/research/frozen-resume-2026-12-14/train-data/b/variants.mjs
++++ b/research/frozen-resume-2026-12-14/train-data/b/variants.mjs
+@@ -42,7 +42,7 @@
+  id(s){if(!s||this.legacyUnknown.includes(hash({setup:s.setup,dir:s.dir,points:s.points})))return null;const key=hash({symbol:this.symbol,tf:this.tf,setup:s.setup,dir:s.dir,points:s.points});if(!(key in this.meta.origins))this.meta.origins[key]=this.meta.revision;return hash({key,revision:this.meta.origins[key]}).slice(0,32);}
+  record(type,s,extra={}){const setupId=this.id(s);if(setupId&&!this.meta.setups[setupId])this.meta.setups[setupId]={setupId,revision:this.meta.revision,structure:copy(s),initialEntry:null,initialSL:null,initialRisk:null};const item={type,setupId,revision:this.meta.revision,...copy(extra)};this.meta.journal.push(item);return item;}
+  push(bar){
+-  if(bar.tf!==this.tf||bar.t>=END||bar.t+bar.tf*60000>END)throw Error('hard TRAIN engine guard');
++  if(bar.tf!==this.tf||!Number.isSafeInteger(bar.t)||!Number.isSafeInteger(bar.t+bar.tf*60000)||bar.t>=END||bar.t+bar.tf*60000>=END)throw Error('hard TRAIN engine guard');
+   const e=this.engine,before=copy({candidate:e.candidate,active:e.active,early:e.early,pivots:e.pivots}),prev=e.bars.at(-1),oldATR=e.atr??0;
+   const native=copy(e.push(bar));let candidate=null;
+   for(const event of native){
+--- a/research/frozen-resume-2026-12-14/train-data/b/synthetic-report.mjs
++++ b/research/frozen-resume-2026-12-14/train-data/b/synthetic-report.mjs
+@@ -13,12 +13,14 @@
+  const {metadata:m}=trajectory.serialize();if(!m||!Array.isArray(m.journal))throw Error('Known metadata required');
+  const selected=[],excluded=[],alerts=[];const seen=new Set();
+  for(const row of m.journal){
+-  if(row.type==='BREAKOUT_15'){alerts.push({at:row.at,evaluationEligible:row.at>=TRAIN_START&&row.at<SIGNAL_END});continue;}
++  if(row.type==='BREAKOUT_15'){
++   if(!Number.isSafeInteger(row.at)||row.at<START||row.at>=TRAIN_END||row.at%(trajectory.tf*60000))throw Error('Alert outside causal input scope');
++   alerts.push({at:row.at,evaluationEligible:row.at>=TRAIN_START&&row.at<SIGNAL_END});continue;}
+   if(row.type!=='ENTRY')continue;
+   const e=row.event,s=row.setupId&&m.setups[row.setupId];
+   if(!e||!s||!['S1','S2'].includes(e.setup)||seen.has(row.setupId))throw Error('Unknown/duplicate ENTRY linkage');
+   seen.add(row.setupId);
+-  if(!Number.isSafeInteger(e.time)||e.time<START||e.time>TRAIN_END||row.at!==e.time||e.time%(trajectory.tf*60000))throw Error('ENTRY outside causal input scope');
++  if(!Number.isSafeInteger(e.time)||e.time<START||e.time>=TRAIN_END||row.at!==e.time||e.time%(trajectory.tf*60000))throw Error('ENTRY outside causal input scope');
+   if(!(s.initialRisk>0)||!Number.isFinite(s.initialEntry)||s.initialSL!==e.sl||s.structure?.targets?.[0]!==e.targets?.[0]||s.structure.setup!==e.setup||s.structure.dir!==e.dir)throw Error('Original ENTRY risk/levels mismatch');
+   const signal={setupId:row.setupId,family:e.setup,dir:e.dir,tf:trajectory.tf,signalClose:e.time,originalSL:s.initialSL,originalTP1:s.structure.targets[0]};
+   if(e.time<TRAIN_START)excluded.push({setupId:row.setupId,reason:'WARMUP'});
