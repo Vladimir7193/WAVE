@@ -1,3 +1,5 @@
+> SUPERSEDED: пользователь уточнил цель frozen comparison, не fresh smoke. Свечи не загружены; scanner не запускался. См. ../frozen-resume-2026-12-14/AMENDMENT-PROPOSAL-RU.md.
+
 # Fresh scanner bounded smoke (not frozen TRAIN)
 
 User authorization via coordinator 2026-12-14: download public fresh candles if absent and run scanner. New total ceiling 400 credits with early saving/reserve; target stop no later than 300–320. This does not unlock frozen historical comparison, validation/final or parameter tuning.
