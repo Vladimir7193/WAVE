@@ -1,0 +1,14 @@
+{
+  "status": "PARTIAL_B_NOT_COMPLETE_C_NOT_RUN",
+  "files": {
+    "b/b0-engine.mjs": "6db2b12c6a9d1a3ff7bb91f5685449ae0ff13857f8c7d2025cd373046f56ecd5",
+    "b/variants.mjs": "a76be72e444690076383676c41d846ced31362325e1db80a322568680ca820c5",
+    "b/variants.test.mjs": "52d551d7cd1b34ec87cc98b31eaceb5ba7d0f5ef310c1a446e1075cdc8e28d79",
+    "b/variants-tests.txt": "cda42f9da3225d778c8331f4e1e68a9ff3f77f758c0d8398f369e8ca42b99ca7",
+    "b/shadow-execution.mjs": "407b15626d8f65f3cabd46e13b627dab54b189c0a4c08091496cbe65a5ff5324",
+    "docs/SYNTHETIC-B-CHECKPOINT-RU.md": "d9c2c2d1f2245887107bd9e4cd21a88a437146b168267594de22e00c140ef837",
+    "docs/NEXT-SESSION-CURRENT-RU.md": "ec1ed38525b7985b803f224293d926cb5c5b71e53151013fbeca81511152e574",
+    "docs/FROZEN-PROTOCOL.md": "0c32b47d60e23af186ecca4d6e8b7fd1f2c7295a07e116c5cd696a7c30a0bc67",
+    "reference/accounting/settlement-accounting.mjs": "89455a300c805b1ade55fe31ad55ff796837ec573e8dd32a2fb40bb5e0d08918"
+  }
+}
