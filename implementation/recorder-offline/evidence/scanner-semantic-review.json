@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "review_type": "BOUNDED_STATIC_SEMANTIC_REVIEW",
+  "base_commit": "639cb0a4705ad0f5d5acede7776213a3a4d9d6f1",
+  "code_commit": "0ab4ba0e415319ba47fca466d49a32009908dfb4",
+  "project_code_executed": false,
+  "tests_executed": false,
+  "network_market_access": false,
+  "signal_changes": false,
+  "findings": [
+    {
+      "id": "D1",
+      "classification": "static_diagnostic_defect",
+      "path": "src/offline-pipeline.mjs",
+      "lines": [
+        33,
+        35
+      ],
+      "summary": "JSON null throws before OFFLINE_PARSE_FAILURE append; raw and outer fail-stop retained",
+      "runtime_reproduced": false
+    },
+    {
+      "id": "D2",
+      "classification": "static_freeze_contract_gap",
+      "path": "src/offline-pipeline.mjs",
+      "lines": [
+        79,
+        88
+      ],
+      "summary": "watermark filters candle eligibility, not evidence prefix/availability; caller must freeze records separately",
+      "runtime_reproduced": false
+    }
+  ],
+  "historical_tests": {
+    "passed": 46,
+    "fresh_run": false,
+    "engine_differential_comparisons": 24000,
+    "scanner_cold_per_push_comparisons_from_test_source": 3200,
+    "scanner_harness_pushes_from_test_source": 3400
+  },
+  "native_signal_defect_proven": false,
+  "next_phase_requires_separate_agreement": true
+}
