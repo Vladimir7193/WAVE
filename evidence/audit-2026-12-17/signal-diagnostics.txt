@@ -1,0 +1,4 @@
+OVERWRITE {"at":46,"old":"S1","oldPivot":30,"new":"S2","newPivot":45,"events":["CANDIDATE"]}
+LIFECYCLE {"overwritten":1,"counts":{"CANDIDATE":2},"pivots":[99.9,110.1,104.9,122.1,113.9,130.1,119.9,125.1,114.9]}
+OLD_PREFIX_FIXTURE_COUNTS {}
+OLD_TIE_TEST_ATR null PIVOTS 0
