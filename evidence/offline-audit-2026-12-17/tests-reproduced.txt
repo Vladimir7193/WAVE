@@ -1,0 +1,51 @@
+
+> bybit-wave-scanner@1.0.0 test
+> node --test
+
+✔ config strict validation (1.97288ms)
+✔ bull and bear impulses symmetric (0.173082ms)
+✔ overlap, wave3 shortest, truncation and duration (0.115241ms)
+✔ ABC zigzag and depth, symmetric (0.162127ms)
+✔ candidate targets and lines match explicit geometry fixtures (not Pine certification) (1.082384ms)
+✔ alternation, threshold and last same-type replacement (0.200543ms)
+✔ pivot not known before rightBars closes; timestamp records confirmation (0.873888ms)
+✔ equal highs use rightmost; simultaneous high/low skipped (0.208388ms)
+✔ Wilder ATR SMA seed and RMA recurrence (0.285762ms)
+✔ duplicate/out-of-order bars are no-ops (0.458867ms)
+✔ invalid OHLC rejected (0.168848ms)
+✔ state serialization/restart produces identical replay (1.552769ms)
+✔ closed-only early15 defaults: no wick-only trigger; true crossing emits once (0.471061ms)
+✔ early15 wick mode still only evaluated on closed supplied bar; invalidation wins (0.203208ms)
+✔ SL-first conservative handling for ambiguous candle (0.273729ms)
+✔ break even applies only next candle, not TP1 candle low (0.322974ms)
+✔ S1 signal requires crossing, risk/reward and no invalidation (0.294051ms)
+✔ HTTP export revisions/configure, rejected Host, offline startup/shutdown (148.1294ms)
+✔ daily counters use ENTRY close date at UTC midnight (1.55604ms)
+✔ invalid timeframe rejected before mutating engine (0.444783ms)
+✔ no zero-ATR fallback pivots during ATR seed (0.211167ms)
+✔ EARLY15 cannot break out before ATR ready (0.488955ms)
+✔ normalization rejects malformed OHLC/negative volume/conflicting duplicates (0.2834ms)
+✔ configuration revisions survive edits/restart and exports identify missing legacy revisions (3.649956ms)
+✔ legacy ruleset resets series and pending queue but preserves events (0.580296ms)
+✔ Telegram expiry is based on signal age, not queue creation (0.411895ms)
+✔ Telegram missing/future signal time fails closed; exactly 120s is allowed (0.449124ms)
+✔ Telegram signal age uses exchange-adjusted clock without shifting retry scheduling (0.227577ms)
+✔ Bybit normalization reverse/dedup/open candle and close safety delay (1.319175ms)
+✔ proxy accepts HTTP and SOCKS, arbitrary protocols rejected; API base allowlist (0.825395ms)
+✔ state atomic round-trip and corruption fail-closed (1.773471ms)
+✔ one worker lock per data directory (0.576495ms)
+✔ universe filter Trading USDT linear perpetual and turnover ordering/pagination (0.553523ms)
+✔ warmup has no events/Telegram, restart dedupes closed bars (5.621212ms)
+✔ fresh event queue persisted; old/catchup suppressed and IDs deduped (1.503002ms)
+✔ missing candle fails closed and forces cold warmup (1.218902ms)
+✔ rule changes reset state and cancel pending Telegram (1.301681ms)
+✔ Telegram env validation and event filters, no live call (0.468151ms)
+✔ outbox delivery/retry/expiry use stub, never Telegram network (0.506495ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 443.860012

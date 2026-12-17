@@ -1,0 +1,6 @@
+
+> bybit-wave-scanner@1.0.0 check
+> node --check server.mjs && node --check src/engine.mjs && node --check public/app.js
+
+
+All source/test syntax:

@@ -1,0 +1,6 @@
+Source head: e79baa57c2438912bcc0e13b2738441ac31a84a8
+Node: v26.12.1
+Platform: Linux
+Dependencies: built-in Node only; no npm install
+Commands: see SIGNAL-CAUSALITY-S1-CHECKPOINT-2026-12-17-RU.md
+Syntax: node --check on both added .mjs; exit 0

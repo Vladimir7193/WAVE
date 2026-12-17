@@ -1,0 +1,13 @@
+import assert from 'node:assert/strict';
+import {Scanner} from '../../waves/src/scanner.mjs';
+const now=Date.UTC(2026,11,17,8,0,3),step=300000;
+const p={symbol:'XUSDT',tickSize:.01},telegram={enabled:false,eligible:()=>false};
+const bar=t=>({t,o:100,h:101,l:99,c:100,v:1,tf:5});
+const short=new Scanner({dir:'/tmp/unused',telegram,now:()=>now,bybit:{candles:async()=>({serverTime:now,bars:[bar(now-3000-step)]})}});
+short.state.universe=[p];await short.sync(p,5);const row=short.overview().rows[0];
+assert.equal(short.engines.get('XUSDT:5').snapshot().atrReady,false);assert.equal(row.stale,false);assert.equal(row.error,null);
+console.log('CONFIRMED short-history: 1 closed bar; ATR not ready; overview stale=false, error=null; no required/received coverage exposed');
+const calls=[];const empty=new Scanner({dir:'/tmp/unused',telegram,now:()=>now,bybit:{candles:async(...args)=>{calls.push(args);return {serverTime:now,bars:[]};}}});
+for(let i=0;i<3;i++){await assert.rejects(empty.sync(p,5),/Нет закрытых свечей/);}
+assert.equal(empty.engines.get('XUSDT:5').idx,-1);assert.equal(calls[0][2],undefined);assert.deepEqual(calls[1][2],{start:step,end:1000*step});assert.deepEqual(calls[2][2],calls[1][2]);
+console.log('CONFIRMED empty-cold recovery: failed empty warmup retains idx=-1 engine; retries no longer latest; repeated range',JSON.stringify(calls[1][2]),'=',new Date(step).toISOString());

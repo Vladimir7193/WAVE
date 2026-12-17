@@ -1,0 +1,102 @@
+✔ config strict validation (1.706088ms)
+✔ bull and bear impulses symmetric (0.352815ms)
+✔ overlap, wave3 shortest, truncation and duration (0.167792ms)
+✔ ABC zigzag and depth, symmetric (0.233038ms)
+✔ candidate targets and lines match explicit geometry fixtures (not Pine certification) (0.838237ms)
+✔ alternation, threshold and last same-type replacement (0.277671ms)
+✔ pivot not known before rightBars closes; timestamp records confirmation (1.237973ms)
+✔ equal highs use rightmost; simultaneous high/low skipped (0.67174ms)
+✔ Wilder ATR SMA seed and RMA recurrence (0.334818ms)
+✔ duplicate/out-of-order bars are no-ops (0.566675ms)
+✔ invalid OHLC rejected (0.253829ms)
+✔ state serialization/restart produces identical replay (3.261611ms)
+✔ closed-only early15 defaults: no wick-only trigger; true crossing emits once (0.511219ms)
+✔ early15 wick mode still only evaluated on closed supplied bar; invalidation wins (0.259139ms)
+✔ SL-first conservative handling for ambiguous candle (0.365263ms)
+✔ break even applies only next candle, not TP1 candle low (0.386521ms)
+✔ S1 signal requires crossing, risk/reward and no invalidation (0.351965ms)
+COUNTS {"id":"s1-long-defaults","setup":"S1","dir":1,"mode":"defaults","counts":{"CANDIDATE":1,"ENTRY":1,"TP1":1,"TP2":1,"TP3":1},"fixtureSHA256":"35742b041fbaa49d1af4e16c7898ff3dad818136e9810ad52e3c241262e01702"}
+COUNTS {"id":"s1-long-diagnostic","setup":"S1","dir":1,"mode":"diagnostic","counts":{"CANDIDATE":1,"ENTRY":1,"TP1":1,"TP2":1,"TP3":1},"fixtureSHA256":"4330e114b43274410d9095892e3722b0ee02ded069859f4fe8182d6412285bca"}
+COUNTS {"id":"s1-short-defaults","setup":"S1","dir":-1,"mode":"defaults","counts":{"CANDIDATE":1,"ENTRY":1,"TP1":1,"TP2":1,"TP3":1},"fixtureSHA256":"f6e0085c0232f11c8dc83c4eed12b575bda5607a579f6844d9c16ced88baa396"}
+COUNTS {"id":"s1-short-diagnostic","setup":"S1","dir":-1,"mode":"diagnostic","counts":{"CANDIDATE":1,"ENTRY":1,"TP1":1,"TP2":1,"TP3":1},"fixtureSHA256":"13f030a22ff7b6ddd70d3ff0c123ecf2def38d3a5fd7cf3a098737250635d1ae"}
+✔ offline preload is active and blocks transport calls (1.625478ms)
+✔ s1-long-defaults: nonempty manual manifest and confirmation availability (32.470692ms)
+✔ s1-long-defaults: all 146 prefix replays, exact events and checkpoint state (793.557519ms)
+✔ s1-long-defaults: four future suffixes after actual ENTRY/TP, not future outcome equality (200.757197ms)
+✔ s1-long-defaults: restart from real ENTRY and TP1/BE checkpoints (38.246856ms)
+✔ s1-long-defaults: paired side/useS1/structure controls, duplicates after ENTRY (60.721305ms)
+✔ s1-long-defaults: manifest rejects lost ENTRY and backdated event (runner mutation controls) (19.974031ms)
+✔ s1-long-diagnostic: nonempty manual manifest and confirmation availability (12.484651ms)
+✔ s1-long-diagnostic: all 146 prefix replays, exact events and checkpoint state (777.245214ms)
+✔ s1-long-diagnostic: four future suffixes after actual ENTRY/TP, not future outcome equality (204.682608ms)
+✔ s1-long-diagnostic: restart from real ENTRY and TP1/BE checkpoints (29.217248ms)
+✔ s1-long-diagnostic: paired side/useS1/structure controls, duplicates after ENTRY (72.943028ms)
+✔ s1-long-diagnostic: manifest rejects lost ENTRY and backdated event (runner mutation controls) (19.05175ms)
+✔ s1-short-defaults: nonempty manual manifest and confirmation availability (14.885195ms)
+✔ s1-short-defaults: all 146 prefix replays, exact events and checkpoint state (780.734222ms)
+✔ s1-short-defaults: four future suffixes after actual ENTRY/TP, not future outcome equality (226.193126ms)
+✔ s1-short-defaults: restart from real ENTRY and TP1/BE checkpoints (45.198165ms)
+✔ s1-short-defaults: paired side/useS1/structure controls, duplicates after ENTRY (73.098037ms)
+✔ s1-short-defaults: manifest rejects lost ENTRY and backdated event (runner mutation controls) (17.961456ms)
+✔ s1-short-diagnostic: nonempty manual manifest and confirmation availability (20.022575ms)
+✔ s1-short-diagnostic: all 146 prefix replays, exact events and checkpoint state (843.59144ms)
+✔ s1-short-diagnostic: four future suffixes after actual ENTRY/TP, not future outcome equality (219.907724ms)
+✔ s1-short-diagnostic: restart from real ENTRY and TP1/BE checkpoints (35.588106ms)
+✔ s1-short-diagnostic: paired side/useS1/structure controls, duplicates after ENTRY (64.944118ms)
+✔ s1-short-diagnostic: manifest rejects lost ENTRY and backdated event (runner mutation controls) (14.061934ms)
+COUNTS {"id":"early15-long-defaults","events":[["BREAKOUT_15","EARLY15",71]]}
+COUNTS {"id":"early15-long-diagnostic","events":[["BREAKOUT_15","EARLY15",71]]}
+COUNTS {"id":"early15-short-defaults","events":[["BREAKOUT_15","EARLY15",71]]}
+COUNTS {"id":"early15-short-diagnostic","events":[["BREAKOUT_15","EARLY15",71]]}
+COUNTS {"id":"s2-long-defaults","events":[["CANDIDATE","S1",108],["CANDIDATE","S2",153],["ENTRY","S2",157],["TP1","S2",165],["TP2","S2",180],["TP3","S2",199]]}
+COUNTS {"id":"s2-long-diagnostic","events":[["CANDIDATE","S2",153],["ENTRY","S2",157],["TP1","S2",165],["TP2","S2",180],["TP3","S2",199]]}
+COUNTS {"id":"s2-short-defaults","events":[["CANDIDATE","S1",108],["CANDIDATE","S2",153],["ENTRY","S2",157],["TP1","S2",165],["TP2","S2",180],["TP3","S2",199]]}
+COUNTS {"id":"s2-short-diagnostic","events":[["CANDIDATE","S2",153],["ENTRY","S2",157],["TP1","S2",165],["TP2","S2",180],["TP3","S2",199]]}
+✔ early15-long-defaults: nonempty static manifest, actual confirmations, default/diagnostic distinction (13.208946ms)
+✔ early15-long-defaults: every prefix and four future suffix variants with aggregate non-vacuity (281.949188ms)
+✔ early15-long-defaults: restart at genuine armed and signal checkpoints; duplicate no-op (15.341747ms)
+✔ early15-long-defaults: paired side/feature negatives and manifest mutation sensitivity (32.296327ms)
+✔ early15-long-defaults: wick vs close paired crossing and invalidation precedence (18.119458ms)
+✔ early15-long-diagnostic: nonempty static manifest, actual confirmations, default/diagnostic distinction (6.558479ms)
+✔ early15-long-diagnostic: every prefix and four future suffix variants with aggregate non-vacuity (277.561664ms)
+✔ early15-long-diagnostic: restart at genuine armed and signal checkpoints; duplicate no-op (14.922046ms)
+✔ early15-long-diagnostic: paired side/feature negatives and manifest mutation sensitivity (28.950272ms)
+✔ early15-long-diagnostic: wick vs close paired crossing and invalidation precedence (21.524732ms)
+✔ early15-short-defaults: nonempty static manifest, actual confirmations, default/diagnostic distinction (6.228977ms)
+✔ early15-short-defaults: every prefix and four future suffix variants with aggregate non-vacuity (296.3914ms)
+✔ early15-short-defaults: restart at genuine armed and signal checkpoints; duplicate no-op (14.412515ms)
+✔ early15-short-defaults: paired side/feature negatives and manifest mutation sensitivity (26.732795ms)
+✔ early15-short-defaults: wick vs close paired crossing and invalidation precedence (24.479495ms)
+✔ early15-short-diagnostic: nonempty static manifest, actual confirmations, default/diagnostic distinction (9.968785ms)
+✔ early15-short-diagnostic: every prefix and four future suffix variants with aggregate non-vacuity (292.697133ms)
+✔ early15-short-diagnostic: restart at genuine armed and signal checkpoints; duplicate no-op (14.614437ms)
+✔ early15-short-diagnostic: paired side/feature negatives and manifest mutation sensitivity (25.018969ms)
+✔ early15-short-diagnostic: wick vs close paired crossing and invalidation precedence (19.287005ms)
+✔ s2-long-defaults: nonempty static manifest, actual confirmations, default/diagnostic distinction (39.414834ms)
+✔ s2-long-defaults: every prefix and four future suffix variants with aggregate non-vacuity (3164.924355ms)
+✔ s2-long-defaults: restart at genuine armed and signal checkpoints; duplicate no-op (95.321964ms)
+✔ s2-long-defaults: paired side/feature negatives and manifest mutation sensitivity (120.311785ms)
+✔ s2-long-defaults: isolated S2 equals fixture projection, ABC retrace negative (105.176164ms)
+✔ s2-long-diagnostic: nonempty static manifest, actual confirmations, default/diagnostic distinction (38.157829ms)
+✔ s2-long-diagnostic: every prefix and four future suffix variants with aggregate non-vacuity (3054.941957ms)
+✔ s2-long-diagnostic: restart at genuine armed and signal checkpoints; duplicate no-op (88.939276ms)
+✔ s2-long-diagnostic: paired side/feature negatives and manifest mutation sensitivity (111.017965ms)
+✔ s2-long-diagnostic: isolated S2 equals fixture projection, ABC retrace negative (90.649413ms)
+✔ s2-short-defaults: nonempty static manifest, actual confirmations, default/diagnostic distinction (36.127879ms)
+✔ s2-short-defaults: every prefix and four future suffix variants with aggregate non-vacuity (2771.268705ms)
+✔ s2-short-defaults: restart at genuine armed and signal checkpoints; duplicate no-op (85.102499ms)
+✔ s2-short-defaults: paired side/feature negatives and manifest mutation sensitivity (101.260557ms)
+✔ s2-short-defaults: isolated S2 equals fixture projection, ABC retrace negative (76.086202ms)
+✔ s2-short-diagnostic: nonempty static manifest, actual confirmations, default/diagnostic distinction (29.19668ms)
+✔ s2-short-diagnostic: every prefix and four future suffix variants with aggregate non-vacuity (2616.995795ms)
+✔ s2-short-diagnostic: restart at genuine armed and signal checkpoints; duplicate no-op (108.372931ms)
+✔ s2-short-diagnostic: paired side/feature negatives and manifest mutation sensitivity (140.704648ms)
+✔ s2-short-diagnostic: isolated S2 equals fixture projection, ABC retrace negative (105.645626ms)
+ℹ tests 82
+ℹ suites 0
+ℹ pass 82
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 21005.683817

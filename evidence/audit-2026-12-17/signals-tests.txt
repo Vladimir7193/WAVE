@@ -1,0 +1,12 @@
+✔ непустой prefix: CANDIDATE/ENTRY/TP не зависят от будущего suffix (10.384093ms)
+✔ restart после ENTRY: идентичны будущие события и финальное состояние (0.936866ms)
+✔ equal-high tie проверяется при готовом ATR: выигрывает правый экстремум (0.292985ms)
+✔ диагностика: S1 замещается S2 без terminal event старого кандидата (0.641213ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 255.948749

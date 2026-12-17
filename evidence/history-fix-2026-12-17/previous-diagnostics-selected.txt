@@ -1,0 +1,13 @@
+✔ prefix causality: future suffixes cannot alter emitted historical events; confirmedAt is available by current close (26.723362ms)
+✔ S1 lifecycle: invalidation beats entry, expiry beats entry, daily budget blocks virtual entries (1.097512ms)
+✔ S2 entry is a virtual close marker, not a same-bar executed trade (0.452199ms)
+✔ EARLY15 remains separate: no daily risk charge, active SL/TP or ENTRY event (0.419641ms)
+✔ frozen candidate references are not rewritten by later same-kind pivot replacement (0.328521ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 114.249466

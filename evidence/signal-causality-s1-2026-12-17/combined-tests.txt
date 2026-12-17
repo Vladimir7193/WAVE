@@ -1,0 +1,54 @@
+✔ config strict validation (1.293813ms)
+✔ bull and bear impulses symmetric (0.204454ms)
+✔ overlap, wave3 shortest, truncation and duration (0.12788ms)
+✔ ABC zigzag and depth, symmetric (0.196983ms)
+✔ candidate targets and lines match explicit geometry fixtures (not Pine certification) (0.660689ms)
+✔ alternation, threshold and last same-type replacement (0.206765ms)
+✔ pivot not known before rightBars closes; timestamp records confirmation (0.949995ms)
+✔ equal highs use rightmost; simultaneous high/low skipped (0.293353ms)
+✔ Wilder ATR SMA seed and RMA recurrence (0.302989ms)
+✔ duplicate/out-of-order bars are no-ops (0.361324ms)
+✔ invalid OHLC rejected (0.153314ms)
+✔ state serialization/restart produces identical replay (2.461478ms)
+✔ closed-only early15 defaults: no wick-only trigger; true crossing emits once (0.30621ms)
+✔ early15 wick mode still only evaluated on closed supplied bar; invalidation wins (0.114709ms)
+✔ SL-first conservative handling for ambiguous candle (0.165325ms)
+✔ break even applies only next candle, not TP1 candle low (0.218574ms)
+✔ S1 signal requires crossing, risk/reward and no invalidation (0.218541ms)
+COUNTS {"id":"s1-long-defaults","setup":"S1","dir":1,"mode":"defaults","counts":{"CANDIDATE":1,"ENTRY":1,"TP1":1,"TP2":1,"TP3":1},"fixtureSHA256":"35742b041fbaa49d1af4e16c7898ff3dad818136e9810ad52e3c241262e01702"}
+COUNTS {"id":"s1-long-diagnostic","setup":"S1","dir":1,"mode":"diagnostic","counts":{"CANDIDATE":1,"ENTRY":1,"TP1":1,"TP2":1,"TP3":1},"fixtureSHA256":"4330e114b43274410d9095892e3722b0ee02ded069859f4fe8182d6412285bca"}
+COUNTS {"id":"s1-short-defaults","setup":"S1","dir":-1,"mode":"defaults","counts":{"CANDIDATE":1,"ENTRY":1,"TP1":1,"TP2":1,"TP3":1},"fixtureSHA256":"f6e0085c0232f11c8dc83c4eed12b575bda5607a579f6844d9c16ced88baa396"}
+COUNTS {"id":"s1-short-diagnostic","setup":"S1","dir":-1,"mode":"diagnostic","counts":{"CANDIDATE":1,"ENTRY":1,"TP1":1,"TP2":1,"TP3":1},"fixtureSHA256":"13f030a22ff7b6ddd70d3ff0c123ecf2def38d3a5fd7cf3a098737250635d1ae"}
+✔ offline preload is active and blocks transport calls (1.182048ms)
+✔ s1-long-defaults: nonempty manual manifest and confirmation availability (20.784195ms)
+✔ s1-long-defaults: all 146 prefix replays, exact events and checkpoint state (601.898731ms)
+✔ s1-long-defaults: four future suffixes after actual ENTRY/TP, not future outcome equality (129.877595ms)
+✔ s1-long-defaults: restart from real ENTRY and TP1/BE checkpoints (21.810547ms)
+✔ s1-long-defaults: paired side/useS1/structure controls, duplicates after ENTRY (41.962894ms)
+✔ s1-long-defaults: manifest rejects lost ENTRY and backdated event (runner mutation controls) (10.736046ms)
+✔ s1-long-diagnostic: nonempty manual manifest and confirmation availability (11.063956ms)
+✔ s1-long-diagnostic: all 146 prefix replays, exact events and checkpoint state (536.652287ms)
+✔ s1-long-diagnostic: four future suffixes after actual ENTRY/TP, not future outcome equality (147.3642ms)
+✔ s1-long-diagnostic: restart from real ENTRY and TP1/BE checkpoints (23.946027ms)
+✔ s1-long-diagnostic: paired side/useS1/structure controls, duplicates after ENTRY (47.083955ms)
+✔ s1-long-diagnostic: manifest rejects lost ENTRY and backdated event (runner mutation controls) (10.607201ms)
+✔ s1-short-defaults: nonempty manual manifest and confirmation availability (13.241266ms)
+✔ s1-short-defaults: all 146 prefix replays, exact events and checkpoint state (509.902532ms)
+✔ s1-short-defaults: four future suffixes after actual ENTRY/TP, not future outcome equality (136.117906ms)
+✔ s1-short-defaults: restart from real ENTRY and TP1/BE checkpoints (25.918275ms)
+✔ s1-short-defaults: paired side/useS1/structure controls, duplicates after ENTRY (43.610549ms)
+✔ s1-short-defaults: manifest rejects lost ENTRY and backdated event (runner mutation controls) (10.120254ms)
+✔ s1-short-diagnostic: nonempty manual manifest and confirmation availability (10.297001ms)
+✔ s1-short-diagnostic: all 146 prefix replays, exact events and checkpoint state (548.735863ms)
+✔ s1-short-diagnostic: four future suffixes after actual ENTRY/TP, not future outcome equality (144.436895ms)
+✔ s1-short-diagnostic: restart from real ENTRY and TP1/BE checkpoints (22.61233ms)
+✔ s1-short-diagnostic: paired side/useS1/structure controls, duplicates after ENTRY (44.530582ms)
+✔ s1-short-diagnostic: manifest rejects lost ENTRY and backdated event (runner mutation controls) (10.077717ms)
+ℹ tests 42
+ℹ suites 0
+ℹ pass 42
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3296.563996

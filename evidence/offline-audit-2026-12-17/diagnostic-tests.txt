@@ -1,0 +1,15 @@
+DIAG: full1500 candidate=S1; cold1000 candidate=null; candles calls=1; full pattern span=1250
+✔ prefix causality: future suffixes cannot alter emitted historical events; confirmedAt is available by current close (25.544381ms)
+✔ S1 lifecycle: invalidation beats entry, expiry beats entry, daily budget blocks virtual entries (1.224805ms)
+✔ S2 entry is a virtual close marker, not a same-bar executed trade (0.278623ms)
+✔ EARLY15 remains separate: no daily risk charge, active SL/TP or ENTRY event (0.298039ms)
+✔ cold-start history limitation reproduced: one 1000-bar page misses a permitted 1250-bar S1 pattern (13.128461ms)
+✔ frozen candidate references are not rewritten by later same-kind pivot replacement (0.255557ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.088015
