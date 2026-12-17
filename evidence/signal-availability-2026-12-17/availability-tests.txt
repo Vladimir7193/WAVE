@@ -1,0 +1,17 @@
+✔ 5m raw adapter: nonempty signal at close+2000, mutable excluded candle and fixed asOf (94.254863ms)
+✔ 15m raw adapter: nonempty signal at close+2000, mutable excluded candle and fixed asOf (66.26656ms)
+✔ 5m Scanner real quiet warmup then distinct live signal; host offset 0 (106.858635ms)
+✔ 5m Scanner real quiet warmup then distinct live signal; host offset 120000 (94.838831ms)
+✔ 5m Scanner real quiet warmup then distinct live signal; host offset -120000 (91.361122ms)
+✔ 15m Scanner real quiet warmup then distinct live signal; host offset 0 (75.999957ms)
+✔ 15m Scanner real quiet warmup then distinct live signal; host offset 120000 (70.968942ms)
+✔ 15m Scanner real quiet warmup then distinct live signal; host offset -120000 (69.899974ms)
+✔ Scanner TF isolation within one symbol under reversed sync order and future 15m suffix (172.924975ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3525.696969

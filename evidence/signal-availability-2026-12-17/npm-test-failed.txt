@@ -1,0 +1,190 @@
+
+> bybit-wave-scanner@1.0.0 test
+> node --test
+
+✔ config strict validation (1.294469ms)
+✔ bull and bear impulses symmetric (0.241726ms)
+✔ overlap, wave3 shortest, truncation and duration (0.114241ms)
+✔ ABC zigzag and depth, symmetric (0.18774ms)
+✔ candidate targets and lines match explicit geometry fixtures (not Pine certification) (0.662913ms)
+✔ alternation, threshold and last same-type replacement (0.17533ms)
+✔ pivot not known before rightBars closes; timestamp records confirmation (0.952814ms)
+✔ equal highs use rightmost; simultaneous high/low skipped (0.232178ms)
+✔ Wilder ATR SMA seed and RMA recurrence (0.207289ms)
+✔ duplicate/out-of-order bars are no-ops (0.293846ms)
+✔ invalid OHLC rejected (0.893198ms)
+✔ state serialization/restart produces identical replay (1.083252ms)
+✔ closed-only early15 defaults: no wick-only trigger; true crossing emits once (0.242731ms)
+✔ early15 wick mode still only evaluated on closed supplied bar; invalidation wins (0.115842ms)
+✔ SL-first conservative handling for ambiguous candle (0.180981ms)
+✔ break even applies only next candle, not TP1 candle low (0.174939ms)
+✔ S1 signal requires crossing, risk/reward and no invalidation (0.186958ms)
+✔ backward pages: finite exact seed, fixed asOf and quiet replay matches Engine/restart (19.921474ms)
+✔ empty cold fails atomically; backoff then retry latest recovers, never 1970 forward (8.615774ms)
+✔ fail closed: short (1.104456ms)
+✔ fail closed: page2 (1.298353ms)
+✔ fail closed: repeat (4.100935ms)
+✔ fail closed: gap (1.679808ms)
+✔ fail closed: conflict (2.903859ms)
+✔ fail closed: malformed (0.99032ms)
+✔ fail closed: stale (3.470893ms)
+✔ fail closed: open-only (0.718597ms)
+✔ fail closed: cap (1.699547ms)
+✔ fail closed: timeout (0.538092ms)
+✔ identical overlapping pages dedupe; changing serverTime cannot admit newer bars (2.306221ms)
+✔ Bybit page normalizes against fixed asOf, not later response clock (0.37422ms)
+✔ legacy snapshot backup and pending cancellation; configure invalidates readiness (14.423372ms)
+✔ long1250 pattern is recovered by paginated finite replay (old cold1000 regression) (12.539781ms)
+✔ maximum allowed config /15m satisfies finite count across five pages (4.797826ms)
+✔ candidate Engine is never published during second page; missing coverage forces backed-up reload (4.709187ms)
+✔ overall loader wait times out even if page promise never resolves (9.718973ms)
+✖ HTTP export revisions/configure, rejected Host, offline startup/shutdown (2203.535979ms)
+✔ daily counters use ENTRY close date at UTC midnight (1.538864ms)
+✔ invalid timeframe rejected before mutating engine (0.436888ms)
+✔ no zero-ATR fallback pivots during ATR seed (0.210511ms)
+✔ EARLY15 cannot break out before ATR ready (1.439062ms)
+✔ normalization rejects malformed OHLC/negative volume/conflicting duplicates (0.313586ms)
+✔ configuration revisions survive edits/restart and exports identify missing legacy revisions (2.136833ms)
+✔ legacy ruleset resets series and pending queue but preserves events (0.615556ms)
+✔ Telegram expiry is based on signal age, not queue creation (0.423198ms)
+✔ Telegram missing/future signal time fails closed; exactly 120s is allowed (0.349757ms)
+✔ Telegram signal age uses exchange-adjusted clock without shifting retry scheduling (0.228735ms)
+✔ 5m raw adapter: nonempty signal at close+2000, mutable excluded candle and fixed asOf (76.847414ms)
+✔ 15m raw adapter: nonempty signal at close+2000, mutable excluded candle and fixed asOf (63.662873ms)
+✔ 5m Scanner real quiet warmup then distinct live signal; host offset 0 (84.446926ms)
+✔ 5m Scanner real quiet warmup then distinct live signal; host offset 120000 (74.13947ms)
+✔ 5m Scanner real quiet warmup then distinct live signal; host offset -120000 (82.143173ms)
+✔ 15m Scanner real quiet warmup then distinct live signal; host offset 0 (70.959877ms)
+✔ 15m Scanner real quiet warmup then distinct live signal; host offset 120000 (70.755977ms)
+✔ 15m Scanner real quiet warmup then distinct live signal; host offset -120000 (74.334687ms)
+✔ Scanner symbol:tf isolation under reversed sync order and future 15m suffix (144.684202ms)
+COUNTS {"id":"s1-long-defaults","setup":"S1","dir":1,"mode":"defaults","counts":{"CANDIDATE":1,"ENTRY":1,"TP1":1,"TP2":1,"TP3":1},"fixtureSHA256":"35742b041fbaa49d1af4e16c7898ff3dad818136e9810ad52e3c241262e01702"}
+COUNTS {"id":"s1-long-diagnostic","setup":"S1","dir":1,"mode":"diagnostic","counts":{"CANDIDATE":1,"ENTRY":1,"TP1":1,"TP2":1,"TP3":1},"fixtureSHA256":"4330e114b43274410d9095892e3722b0ee02ded069859f4fe8182d6412285bca"}
+COUNTS {"id":"s1-short-defaults","setup":"S1","dir":-1,"mode":"defaults","counts":{"CANDIDATE":1,"ENTRY":1,"TP1":1,"TP2":1,"TP3":1},"fixtureSHA256":"f6e0085c0232f11c8dc83c4eed12b575bda5607a579f6844d9c16ced88baa396"}
+COUNTS {"id":"s1-short-diagnostic","setup":"S1","dir":-1,"mode":"diagnostic","counts":{"CANDIDATE":1,"ENTRY":1,"TP1":1,"TP2":1,"TP3":1},"fixtureSHA256":"13f030a22ff7b6ddd70d3ff0c123ecf2def38d3a5fd7cf3a098737250635d1ae"}
+✖ offline preload is active and blocks transport calls (1.98932ms)
+✔ s1-long-defaults: nonempty manual manifest and confirmation availability (19.110511ms)
+✔ s1-long-defaults: all 146 prefix replays, exact events and checkpoint state (567.897675ms)
+✔ s1-long-defaults: four future suffixes after actual ENTRY/TP, not future outcome equality (140.064155ms)
+✔ s1-long-defaults: restart from real ENTRY and TP1/BE checkpoints (28.891655ms)
+✔ s1-long-defaults: paired side/useS1/structure controls, duplicates after ENTRY (54.162141ms)
+✔ s1-long-defaults: manifest rejects lost ENTRY and backdated event (runner mutation controls) (13.73405ms)
+✔ s1-long-diagnostic: nonempty manual manifest and confirmation availability (11.905934ms)
+✔ s1-long-diagnostic: all 146 prefix replays, exact events and checkpoint state (592.673296ms)
+✔ s1-long-diagnostic: four future suffixes after actual ENTRY/TP, not future outcome equality (144.223636ms)
+✔ s1-long-diagnostic: restart from real ENTRY and TP1/BE checkpoints (26.248319ms)
+✔ s1-long-diagnostic: paired side/useS1/structure controls, duplicates after ENTRY (46.993376ms)
+✔ s1-long-diagnostic: manifest rejects lost ENTRY and backdated event (runner mutation controls) (10.637657ms)
+✔ s1-short-defaults: nonempty manual manifest and confirmation availability (10.695494ms)
+✔ s1-short-defaults: all 146 prefix replays, exact events and checkpoint state (542.928315ms)
+✔ s1-short-defaults: four future suffixes after actual ENTRY/TP, not future outcome equality (155.1104ms)
+✔ s1-short-defaults: restart from real ENTRY and TP1/BE checkpoints (24.600245ms)
+✔ s1-short-defaults: paired side/useS1/structure controls, duplicates after ENTRY (46.132199ms)
+✔ s1-short-defaults: manifest rejects lost ENTRY and backdated event (runner mutation controls) (10.265862ms)
+✔ s1-short-diagnostic: nonempty manual manifest and confirmation availability (10.444723ms)
+✔ s1-short-diagnostic: all 146 prefix replays, exact events and checkpoint state (557.582849ms)
+✔ s1-short-diagnostic: four future suffixes after actual ENTRY/TP, not future outcome equality (136.73808ms)
+✔ s1-short-diagnostic: restart from real ENTRY and TP1/BE checkpoints (26.943549ms)
+✔ s1-short-diagnostic: paired side/useS1/structure controls, duplicates after ENTRY (42.4874ms)
+✔ s1-short-diagnostic: manifest rejects lost ENTRY and backdated event (runner mutation controls) (11.200001ms)
+ℹ Error: Test "offline preload is active and blocks transport calls" at test/signal-causality-s1.test.mjs:12:1 generated asynchronous activity after the test ended. This activity created the error "Error: connect ECONNREFUSED 127.0.0.1:1" and would have caused the test to fail, but instead triggered an uncaughtException event.
+COUNTS {"id":"early15-long-defaults","events":[["BREAKOUT_15","EARLY15",71]]}
+COUNTS {"id":"early15-long-diagnostic","events":[["BREAKOUT_15","EARLY15",71]]}
+COUNTS {"id":"early15-short-defaults","events":[["BREAKOUT_15","EARLY15",71]]}
+COUNTS {"id":"early15-short-diagnostic","events":[["BREAKOUT_15","EARLY15",71]]}
+COUNTS {"id":"s2-long-defaults","events":[["CANDIDATE","S1",108],["CANDIDATE","S2",153],["ENTRY","S2",157],["TP1","S2",165],["TP2","S2",180],["TP3","S2",199]]}
+COUNTS {"id":"s2-long-diagnostic","events":[["CANDIDATE","S2",153],["ENTRY","S2",157],["TP1","S2",165],["TP2","S2",180],["TP3","S2",199]]}
+COUNTS {"id":"s2-short-defaults","events":[["CANDIDATE","S1",108],["CANDIDATE","S2",153],["ENTRY","S2",157],["TP1","S2",165],["TP2","S2",180],["TP3","S2",199]]}
+COUNTS {"id":"s2-short-diagnostic","events":[["CANDIDATE","S2",153],["ENTRY","S2",157],["TP1","S2",165],["TP2","S2",180],["TP3","S2",199]]}
+✔ early15-long-defaults: nonempty static manifest, actual confirmations, default/diagnostic distinction (13.850152ms)
+✔ early15-long-defaults: every prefix and four future suffix variants with aggregate non-vacuity (235.629208ms)
+✔ early15-long-defaults: restart at genuine armed and signal checkpoints; duplicate no-op (10.737194ms)
+✔ early15-long-defaults: paired side/feature negatives and manifest mutation sensitivity (25.000902ms)
+✔ early15-long-defaults: wick vs close paired crossing and invalidation precedence (15.061397ms)
+✔ early15-long-diagnostic: nonempty static manifest, actual confirmations, default/diagnostic distinction (4.048024ms)
+✔ early15-long-diagnostic: every prefix and four future suffix variants with aggregate non-vacuity (178.502751ms)
+✔ early15-long-diagnostic: restart at genuine armed and signal checkpoints; duplicate no-op (9.589702ms)
+✔ early15-long-diagnostic: paired side/feature negatives and manifest mutation sensitivity (17.663847ms)
+✔ early15-long-diagnostic: wick vs close paired crossing and invalidation precedence (11.987279ms)
+✔ early15-short-defaults: nonempty static manifest, actual confirmations, default/diagnostic distinction (4.39969ms)
+✔ early15-short-defaults: every prefix and four future suffix variants with aggregate non-vacuity (187.630466ms)
+✔ early15-short-defaults: restart at genuine armed and signal checkpoints; duplicate no-op (9.113106ms)
+✔ early15-short-defaults: paired side/feature negatives and manifest mutation sensitivity (16.349332ms)
+✔ early15-short-defaults: wick vs close paired crossing and invalidation precedence (13.052279ms)
+✔ early15-short-diagnostic: nonempty static manifest, actual confirmations, default/diagnostic distinction (4.269332ms)
+✔ early15-short-diagnostic: every prefix and four future suffix variants with aggregate non-vacuity (174.217427ms)
+✔ early15-short-diagnostic: restart at genuine armed and signal checkpoints; duplicate no-op (9.303768ms)
+✔ early15-short-diagnostic: paired side/feature negatives and manifest mutation sensitivity (16.139651ms)
+✔ early15-short-diagnostic: wick vs close paired crossing and invalidation precedence (12.064466ms)
+✔ s2-long-defaults: nonempty static manifest, actual confirmations, default/diagnostic distinction (24.122371ms)
+✔ s2-long-defaults: every prefix and four future suffix variants with aggregate non-vacuity (2024.552009ms)
+✔ s2-long-defaults: restart at genuine armed and signal checkpoints; duplicate no-op (67.594123ms)
+✔ s2-long-defaults: paired side/feature negatives and manifest mutation sensitivity (83.559527ms)
+✔ s2-long-defaults: isolated S2 equals fixture projection, ABC retrace negative (62.665969ms)
+✔ s2-long-diagnostic: nonempty static manifest, actual confirmations, default/diagnostic distinction (22.415402ms)
+✔ s2-long-diagnostic: every prefix and four future suffix variants with aggregate non-vacuity (1936.281766ms)
+✔ s2-long-diagnostic: restart at genuine armed and signal checkpoints; duplicate no-op (58.656704ms)
+✔ s2-long-diagnostic: paired side/feature negatives and manifest mutation sensitivity (76.248932ms)
+✔ s2-long-diagnostic: isolated S2 equals fixture projection, ABC retrace negative (57.643645ms)
+✔ s2-short-defaults: nonempty static manifest, actual confirmations, default/diagnostic distinction (22.412378ms)
+✔ s2-short-defaults: every prefix and four future suffix variants with aggregate non-vacuity (1916.061804ms)
+✔ s2-short-defaults: restart at genuine armed and signal checkpoints; duplicate no-op (69.070886ms)
+✔ s2-short-defaults: paired side/feature negatives and manifest mutation sensitivity (86.235303ms)
+✔ s2-short-defaults: isolated S2 equals fixture projection, ABC retrace negative (59.333434ms)
+✔ s2-short-diagnostic: nonempty static manifest, actual confirmations, default/diagnostic distinction (21.152819ms)
+✔ s2-short-diagnostic: every prefix and four future suffix variants with aggregate non-vacuity (1859.111257ms)
+✔ s2-short-diagnostic: restart at genuine armed and signal checkpoints; duplicate no-op (59.221074ms)
+✔ s2-short-diagnostic: paired side/feature negatives and manifest mutation sensitivity (75.428224ms)
+✔ s2-short-diagnostic: isolated S2 equals fixture projection, ABC retrace negative (57.919264ms)
+✔ test/support/causality-offline-guard.mjs (135.597458ms)
+✔ Bybit normalization reverse/dedup/open candle and close safety delay (1.923595ms)
+✔ proxy accepts HTTP and SOCKS, arbitrary protocols rejected; API base allowlist (1.193777ms)
+✔ state atomic round-trip and corruption fail-closed (2.024647ms)
+✔ one worker lock per data directory (0.6672ms)
+✔ universe filter Trading USDT linear perpetual and turnover ordering/pagination (0.6116ms)
+✔ warmup has no events/Telegram, restart dedupes closed bars (20.65845ms)
+✔ fresh event queue persisted; old/catchup suppressed and IDs deduped (1.575437ms)
+✔ missing candle fails closed and forces cold warmup (1.256019ms)
+✔ rule changes reset state and cancel pending Telegram (1.058015ms)
+✔ Telegram env validation and event filters, no live call (0.579366ms)
+✔ outbox delivery/retry/expiry use stub, never Telegram network (0.587232ms)
+ℹ tests 133
+ℹ suites 0
+ℹ pass 131
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 29633.401824
+
+✖ failing tests:
+
+test at test/http.test.mjs:6:1
+✖ HTTP export revisions/configure, rejected Host, offline startup/shutdown (2203.535979ms)
+  AssertionError [ERR_ASSERTION]
+      at TestContext.<anonymous> (file:///tasklet/threads/a_6t5wcwjp5gw2xgqfw4y9/work/repo/waves/test/http.test.mjs:11:192)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/signal-causality-s1.test.mjs:12:1
+✖ offline preload is active and blocks transport calls (1.98932ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (file:///tasklet/threads/a_6t5wcwjp5gw2xgqfw4y9/work/repo/waves/test/signal-causality-s1.test.mjs:12:73)
+      at Test.runInAsyncScope (node:async_hooks:226:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at Test.start (node:internal/test_runner/test:1262:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:387:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /OFFLINE_GUARD/,
+    operator: 'throws',
+    diff: 'simple'
+  }
