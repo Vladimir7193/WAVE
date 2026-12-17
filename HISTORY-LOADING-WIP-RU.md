@@ -48,3 +48,10 @@
 ## Приёмка и независимая проверка
 
 После реализации сравнить diff с `148cdd924d0b6002ec2045bf97f802c78f5db63f`, затем независимому проверяющему передать loader/migration/tests, точные команды и логи, а также source SHA/хеши. До этой проверки не заявлять, что история исправлена, что finite warmup даёт точное равенство полной истории, или что улучшена прибыльность. Следующий GitHub push кода требует отдельного точного approval; этот checkpoint содержит только план и HANDOFF.
+
+
+## Повторный аудит текущего checkpoint 909c3bd
+
+Продолжение 17.12.2026: проверен PR15 open/draft с head `909c3bdd4f56db75c3bbdce06a2b5af3ffc1d87a`; это docs-only коммит поверх148cdd9. См. [SESSION-AUDIT-2026-12-17-RU.md](SESSION-AUDIT-2026-12-17-RU.md): свежие39/39, syntax,6/6 diagnostics; production и штатные тесты не менялись, cold1000 всё ещё НЕ исправлен. Новые диагностики: пустой cold-ответ оставляет пустой engine, и последующие retry ошибочно идут в forward-диапазон1970; одна свежая свеча выглядит неустаревшей/без ошибки при неготовом ATR, coverage/readiness не выделены.
+
+Следующий ограниченный diff: explicit finite history contract + bounded backward loader с фиксированным as-of + transactional quiet replay/retry + versioned snapshot reload + fail-closed targeted tests. Подробные6 приоритетов, ссылки на код, команды и ограничения — в отчёте. Нужен OK владельца на план перед правками кода. Геометрию/Фибо/RR/ATR formula/риск не менять. Прибыльность и соответствие стратегии не доказаны. Этот checkpoint — документация и audit evidence, не исправление истории и не merge.

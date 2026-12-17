@@ -1,0 +1,2 @@
+CONFIRMED short-history: 1 closed bar; ATR not ready; overview stale=false, error=null; no required/received coverage exposed
+CONFIRMED empty-cold recovery: failed empty warmup retains idx=-1 engine; retries no longer latest; repeated range {"start":300000,"end":300000000} = 1970-01-01T00:05:00.000Z
