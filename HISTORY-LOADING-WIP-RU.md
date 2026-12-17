@@ -1,5 +1,13 @@
 # WAVE: загрузка истории — незавершённый этап, контрольная точка
 
+## CURRENT STATUS — 17.12.2026
+
+**Реализация уже опубликована:** [adb30fa235f848abf9d4771f87924310594ca2ce](https://github.com/Vladimir7193/WAVE/commit/adb30fa235f848abf9d4771f87924310594ca2ce), PR15 open/draft. finite-seed-v1 loader/readiness/migration и targeted tests реализованы;58/58 tests, syntax и5/5 selected diagnostics прошли. **Независимый offline review завершён: блокирующих замечаний и подтверждённых P1/P2 не найдено.** Самостоятельно58/58, syntax/check и дополнительные adapter edge cases прошли; [отчёт](evidence/independent-history-review/REVIEW-RU.md). Production/live готовность этим не доказана. См. [HISTORY-LOADER-CONTRACT-RU.md](HISTORY-LOADER-CONTRACT-RU.md). Торговый engine не изменён; merge запрещён. Standing push permission предоставлен владельцем.
+
+**Все нижележащие прежние checkpoint-секции исторические:** фразы «не реализовано», «production не менялся», «требуется отдельный approval» описывают соответствующий старый этап и не заменяют этот CURRENT STATUS. Актуализация реализации находится также в конце документа.
+
+---
+
 17.12.2026. Владелец разрешил «Исправь загрузку истории». Исходный HEAD PR #15 повторно проверен: `148cdd924d0b6002ec2045bf97f802c78f5db63f` (open/draft). Это уже сохранённый checkpoint независимого аудита. Production-код, конфигурация торговых правил и тесты после этого HEAD **не изменены**. Исправление не реализовано и не проверено; cold-start дефект остаётся.
 
 Этап остановлен на безопасной документационной точке до приближения к запрошенному владельцем порогу 400 credits. Никаких новых live-запросов к бирже/Telegram, секретов, торговли или merge не было. Проверки 28/28, 39/39 и 6/6 относятся к **предыдущему аудиту**, а не к исправлению.
@@ -66,3 +74,10 @@
 Backup: до загрузки остановить старый процесс, отдельно сохранить state.json и.env вне репо. Автомиграция до изменения state дополнительно пишет data/state.before-history-v1.json (0600, не перезаписывает существующий). При ошибке backup запуск fail closed. Откат: старый код + соответствующий backup state; не один код. Новый verified same-policy snapshot перезапускается без cold reload.
 
 Ограничения: конечный seed не равен всей истории, live API/Telegram/Windows/Node22/24 не проверены. Promise.race ограничивает ожидание loader, но не отменяет уже начатый HTTP/queued request; его поздний результат не публикует engine. Независимый review ещё не завершён; не объявлять production-ready/точность/прибыльность. Геометрия не исправлялась, merge запрещён.
+
+
+## Финальный checkpoint — независимый offline review завершён
+
+Проверена реализация `adb30fa235f848abf9d4771f87924310594ca2ce`: no blocking findings, подтверждённых P1/P2 не найдено. Независимо58/58, check/src syntax; adapter edge cases inclusive end/open first-page/close+1999,+2000,+2001/short first-page continuation прошли. [REVIEW-RU.md](evidence/independent-history-review/REVIEW-RU.md), рядом команды/логи/скрипт/SHA256.
+
+**Offline-only:** live Bybit/Telegram/credentials/торговли не было. `fullHistoryEquivalent=false`; статус ready-limited не гарантирует полноту сетапов/прибыльность/соответствие стратегии. Произвольные повреждения snapshots и crash-injection не исследованы. PR15 остаётся open/draft, merge не выполняется. Следующая сессия начинает с этого checkpoint и отдельного решения владельца; не повторять старое незавершённое исправление из исторических секций.

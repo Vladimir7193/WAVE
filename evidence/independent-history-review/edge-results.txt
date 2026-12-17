@@ -1,0 +1,4 @@
+PASS inclusive end + raw open-bar filtering at close+1999
+PASS inclusive end + raw open-bar filtering at close+2000
+PASS inclusive end + raw open-bar filtering at close+2001
+PASS short page continues instead of listing inference

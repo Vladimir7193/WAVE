@@ -20,3 +20,10 @@ Backward loader: <=1000 на страницу, fixed first as-of, end=earliest-1
 Backup: до загрузки остановить старый процесс, отдельно сохранить state.json и.env вне репо. Автомиграция до изменения state дополнительно пишет data/state.before-history-v1.json (0600, не перезаписывает существующий). При ошибке backup запуск fail closed. Откат: старый код + соответствующий backup state; не один код. Новый verified same-policy snapshot перезапускается без cold reload.
 
 Ограничения: конечный seed не равен всей истории, live API/Telegram/Windows/Node22/24 не проверены. Promise.race ограничивает ожидание loader, но не отменяет уже начатый HTTP/queued request; его поздний результат не публикует engine. Независимый review ещё не завершён; не объявлять production-ready/точность/прибыльность. Геометрия не исправлялась, merge запрещён.
+
+
+## Финальный checkpoint — независимый offline review завершён
+
+Проверена реализация `adb30fa235f848abf9d4771f87924310594ca2ce`: no blocking findings, подтверждённых P1/P2 не найдено. Независимо58/58, check/src syntax; adapter edge cases inclusive end/open first-page/close+1999,+2000,+2001/short first-page continuation прошли. [REVIEW-RU.md](evidence/independent-history-review/REVIEW-RU.md), рядом команды/логи/скрипт/SHA256.
+
+**Offline-only:** live Bybit/Telegram/credentials/торговли не было. `fullHistoryEquivalent=false`; статус ready-limited не гарантирует полноту сетапов/прибыльность/соответствие стратегии. Произвольные повреждения snapshots и crash-injection не исследованы. PR15 остаётся open/draft, merge не выполняется. Следующая сессия начинает с этого checkpoint и отдельного решения владельца; не повторять старое незавершённое исправление из исторических секций.
