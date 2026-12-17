@@ -55,3 +55,14 @@
 Продолжение 17.12.2026: проверен PR15 open/draft с head `909c3bdd4f56db75c3bbdce06a2b5af3ffc1d87a`; это docs-only коммит поверх148cdd9. См. [SESSION-AUDIT-2026-12-17-RU.md](SESSION-AUDIT-2026-12-17-RU.md): свежие39/39, syntax,6/6 diagnostics; production и штатные тесты не менялись, cold1000 всё ещё НЕ исправлен. Новые диагностики: пустой cold-ответ оставляет пустой engine, и последующие retry ошибочно идут в forward-диапазон1970; одна свежая свеча выглядит неустаревшей/без ошибки при неготовом ATR, coverage/readiness не выделены.
 
 Следующий ограниченный diff: explicit finite history contract + bounded backward loader с фиксированным as-of + transactional quiet replay/retry + versioned snapshot reload + fail-closed targeted tests. Подробные6 приоритетов, ссылки на код, команды и ограничения — в отчёте. Нужен OK владельца на план перед правками кода. Геометрию/Фибо/RR/ATR formula/риск не менять. Прибыльность и соответствие стратегии не доказаны. Этот checkpoint — документация и audit evidence, не исправление истории и не merge.
+
+
+## Реализация history loader — ожидает независимого review
+
+17.12.2026 после явного OK владельца реализован finite-seed-v1 по [HISTORY-LOADER-CONTRACT-RU.md](HISTORY-LOADER-CONTRACT-RU.md). Статус ready-limited означает только конечный reset-seed контракт, fullHistoryEquivalent=false. Короткая история fail closed. Добавлены backward pagination/fixed asOf/dedupe/continuity/progress/12-page cap/180s loader wait; atomic quiet warmup,60s retry latest; backup старого state и versioned snapshot reload/pending cancellation; metadata export/UI. Engine geometry/ATR formula/Fibo/RR/risk/EARLY15 не менялись, engine.mjs побайтово прежний.
+
+Свежие offline результаты:58/58 npm test, syntax server/src/public app/test успешно,5/5 прежних причинных/lifecycle диагностик. Историческая6-я диагностика ожидает cold1000 дефект и больше не применима: старый файл не переписан; новый long1250 pagination regression проходит. Логи [evidence/history-fix-2026-12-17/](evidence/history-fix-2026-12-17/). Два прежних system fixtures обновлены под строгий coverage/OHLCV контракт, не удалены.
+
+Backup: до загрузки остановить старый процесс, отдельно сохранить state.json и.env вне репо. Автомиграция до изменения state дополнительно пишет data/state.before-history-v1.json (0600, не перезаписывает существующий). При ошибке backup запуск fail closed. Откат: старый код + соответствующий backup state; не один код. Новый verified same-policy snapshot перезапускается без cold reload.
+
+Ограничения: конечный seed не равен всей истории, live API/Telegram/Windows/Node22/24 не проверены. Promise.race ограничивает ожидание loader, но не отменяет уже начатый HTTP/queued request; его поздний результат не публикует engine. Независимый review ещё не завершён; не объявлять production-ready/точность/прибыльность. Геометрия не исправлялась, merge запрещён.

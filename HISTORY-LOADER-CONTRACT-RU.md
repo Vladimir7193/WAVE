@@ -9,3 +9,14 @@ Short listing/пусто/open-only/пропуск/конфликт/устаре�
 Backward loader: <=1000 на страницу, fixed first as-of, end=earliest-1, сортировка/идентичный dedupe/конфликт reject, continuity, bounded pages/bars/wall time. Replay только после полной проверки. Старые snapshots без версии/coverage должны пройти quiet reload; перед миграцией сохранить отдельный state backup вне GitHub, pending старой истории отменить. Same-version verified state не reset на каждом рестарте. Смена config пересчитывает N.
 
 При нехватке бюджета будет сохранён законченный безопасный подэтап с явным WIP; до новых прогонов/независимого review исправление не считается завершённым. Никакого live/Telegram/credentials/merge.
+
+
+## Реализация history loader — ожидает независимого review
+
+17.12.2026 после явного OK владельца реализован finite-seed-v1 по [HISTORY-LOADER-CONTRACT-RU.md](HISTORY-LOADER-CONTRACT-RU.md). Статус ready-limited означает только конечный reset-seed контракт, fullHistoryEquivalent=false. Короткая история fail closed. Добавлены backward pagination/fixed asOf/dedupe/continuity/progress/12-page cap/180s loader wait; atomic quiet warmup,60s retry latest; backup старого state и versioned snapshot reload/pending cancellation; metadata export/UI. Engine geometry/ATR formula/Fibo/RR/risk/EARLY15 не менялись, engine.mjs побайтово прежний.
+
+Свежие offline результаты:58/58 npm test, syntax server/src/public app/test успешно,5/5 прежних причинных/lifecycle диагностик. Историческая6-я диагностика ожидает cold1000 дефект и больше не применима: старый файл не переписан; новый long1250 pagination regression проходит. Логи [evidence/history-fix-2026-12-17/](evidence/history-fix-2026-12-17/). Два прежних system fixtures обновлены под строгий coverage/OHLCV контракт, не удалены.
+
+Backup: до загрузки остановить старый процесс, отдельно сохранить state.json и.env вне репо. Автомиграция до изменения state дополнительно пишет data/state.before-history-v1.json (0600, не перезаписывает существующий). При ошибке backup запуск fail closed. Откат: старый код + соответствующий backup state; не один код. Новый verified same-policy snapshot перезапускается без cold reload.
+
+Ограничения: конечный seed не равен всей истории, live API/Telegram/Windows/Node22/24 не проверены. Promise.race ограничивает ожидание loader, но не отменяет уже начатый HTTP/queued request; его поздний результат не публикует engine. Независимый review ещё не завершён; не объявлять production-ready/точность/прибыльность. Геометрия не исправлялась, merge запрещён.

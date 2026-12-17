@@ -1,0 +1,1 @@
+syntax server/src/public app/test passed
