@@ -1,0 +1,37 @@
+COUNTS {"id":"s1-long-defaults","setup":"S1","dir":1,"mode":"defaults","counts":{"CANDIDATE":1,"ENTRY":1,"TP1":1,"TP2":1,"TP3":1},"fixtureSHA256":"35742b041fbaa49d1af4e16c7898ff3dad818136e9810ad52e3c241262e01702"}
+COUNTS {"id":"s1-long-diagnostic","setup":"S1","dir":1,"mode":"diagnostic","counts":{"CANDIDATE":1,"ENTRY":1,"TP1":1,"TP2":1,"TP3":1},"fixtureSHA256":"4330e114b43274410d9095892e3722b0ee02ded069859f4fe8182d6412285bca"}
+COUNTS {"id":"s1-short-defaults","setup":"S1","dir":-1,"mode":"defaults","counts":{"CANDIDATE":1,"ENTRY":1,"TP1":1,"TP2":1,"TP3":1},"fixtureSHA256":"f6e0085c0232f11c8dc83c4eed12b575bda5607a579f6844d9c16ced88baa396"}
+COUNTS {"id":"s1-short-diagnostic","setup":"S1","dir":-1,"mode":"diagnostic","counts":{"CANDIDATE":1,"ENTRY":1,"TP1":1,"TP2":1,"TP3":1},"fixtureSHA256":"13f030a22ff7b6ddd70d3ff0c123ecf2def38d3a5fd7cf3a098737250635d1ae"}
+✔ offline preload is active and blocks transport calls (1.330468ms)
+✔ s1-long-defaults: nonempty manual manifest and confirmation availability (24.342211ms)
+✔ s1-long-defaults: all 146 prefix replays, exact events and checkpoint state (618.740163ms)
+✔ s1-long-defaults: four future suffixes after actual ENTRY/TP, not future outcome equality (130.602857ms)
+✔ s1-long-defaults: restart from real ENTRY and TP1/BE checkpoints (21.975768ms)
+✔ s1-long-defaults: paired side/useS1/structure controls, duplicates after ENTRY (43.750651ms)
+✔ s1-long-defaults: manifest rejects lost ENTRY and backdated event (runner mutation controls) (11.0195ms)
+✔ s1-long-diagnostic: nonempty manual manifest and confirmation availability (9.474776ms)
+✔ s1-long-diagnostic: all 146 prefix replays, exact events and checkpoint state (519.20345ms)
+✔ s1-long-diagnostic: four future suffixes after actual ENTRY/TP, not future outcome equality (149.146871ms)
+✔ s1-long-diagnostic: restart from real ENTRY and TP1/BE checkpoints (24.517475ms)
+✔ s1-long-diagnostic: paired side/useS1/structure controls, duplicates after ENTRY (45.949136ms)
+✔ s1-long-diagnostic: manifest rejects lost ENTRY and backdated event (runner mutation controls) (14.819631ms)
+✔ s1-short-defaults: nonempty manual manifest and confirmation availability (12.77334ms)
+✔ s1-short-defaults: all 146 prefix replays, exact events and checkpoint state (525.091464ms)
+✔ s1-short-defaults: four future suffixes after actual ENTRY/TP, not future outcome equality (143.509607ms)
+✔ s1-short-defaults: restart from real ENTRY and TP1/BE checkpoints (42.115497ms)
+✔ s1-short-defaults: paired side/useS1/structure controls, duplicates after ENTRY (75.995249ms)
+✔ s1-short-defaults: manifest rejects lost ENTRY and backdated event (runner mutation controls) (17.95566ms)
+✔ s1-short-diagnostic: nonempty manual manifest and confirmation availability (16.242762ms)
+✔ s1-short-diagnostic: all 146 prefix replays, exact events and checkpoint state (543.97227ms)
+✔ s1-short-diagnostic: four future suffixes after actual ENTRY/TP, not future outcome equality (141.829111ms)
+✔ s1-short-diagnostic: restart from real ENTRY and TP1/BE checkpoints (22.687229ms)
+✔ s1-short-diagnostic: paired side/useS1/structure controls, duplicates after ENTRY (43.663291ms)
+✔ s1-short-diagnostic: manifest rejects lost ENTRY and backdated event (runner mutation controls) (9.905381ms)
+ℹ tests 25
+ℹ suites 0
+ℹ pass 25
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3337.279648
