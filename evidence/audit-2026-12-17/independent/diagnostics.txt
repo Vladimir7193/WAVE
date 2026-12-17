@@ -1,0 +1,15 @@
+✔ real Bybit adapter stub: inclusive end, open first page, descending list, fixed asOf (7.466859ms)
+✔ close boundary +1999/+2000/+2001 milliseconds (0.153106ms)
+✔ server time before first asOf rejected, wrong tf rejected (5.25748ms)
+OBSERVATION: forged/corrupt but parseable same-policy snapshot accepted; not a normal execution regression
+✔ late page after overall timeout cannot resolve failed load (26.328773ms)
+✔ normal ready state forward append, persist/restart retains exact engine and seed (11.183654ms)
+✔ hardening diagnostic: internally inconsistent same-policy JSON snapshot is accepted as ready (5.673255ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 319.68192
