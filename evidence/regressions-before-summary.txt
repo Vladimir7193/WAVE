@@ -1,0 +1,18 @@
+✖ daily counters use ENTRY close date at UTC midnight (1.879771ms)
+✖ invalid timeframe rejected before mutating engine (0.330245ms)
+✖ no zero-ATR fallback pivots during ATR seed (0.288498ms)
+✖ EARLY15 cannot break out before ATR ready (1.001268ms)
+✖ normalization rejects malformed OHLC/negative volume/conflicting duplicates (0.227602ms)
+✖ configuration revisions survive edits/restart and exports identify missing legacy revisions (1.582262ms)
+✖ legacy ruleset resets series and pending queue but preserves events (0.29866ms)
+✖ Telegram expiry is based on signal age, not queue creation (0.461379ms)
+✖ Telegram missing/future signal time fails closed; exactly 120s is allowed (0.278297ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 0
+ℹ fail 9
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 72.816042
+

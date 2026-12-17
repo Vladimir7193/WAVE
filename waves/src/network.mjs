@@ -18,4 +18,17 @@ export class Bybit {
  async universe(top=100){let cursor='',instruments=[];const seen=new Set();do{const j=await this.get('/v5/market/instruments-info',{category:'linear',status:'Trading',limit:'1000',...(cursor?{cursor}:{})});instruments.push(...j.result.list);cursor=j.result.nextPageCursor||'';if(seen.has(cursor)&&cursor)throw Error('Повтор курсора Bybit');seen.add(cursor);}while(cursor);const tick=await this.get('/v5/market/tickers',{category:'linear'}),map=new Map(instruments.filter(x=>x.status==='Trading'&&x.contractType==='LinearPerpetual'&&x.quoteCoin==='USDT'&&x.settleCoin==='USDT'&&!x.isPreListing).map(x=>[x.symbol,x]));return tick.result.list.filter(x=>map.has(x.symbol)&&Number(x.turnover24h)>0).sort((a,b)=>Number(b.turnover24h)-Number(a.turnover24h)||a.symbol.localeCompare(b.symbol)).slice(0,top).map((x,i)=>({symbol:x.symbol,rank:i+1,turnover:Number(x.turnover24h),tickSize:Number(map.get(x.symbol).priceFilter.tickSize)}));}
  async candles(symbol,tf,{start,end,limit=1000}={}){const j=await this.get('/v5/market/kline',{category:'linear',symbol,interval:String(tf),limit:String(limit),...(start?{start:String(start)}:{}),...(end?{end:String(end)}:{})});return {serverTime:Number(j.time),bars:normalizeKlines(j.result.list,tf,Number(j.time))};}
 }
-export function normalizeKlines(list,tf,serverTime){const step=tf*60000,map=new Map();for(const x of list){const [t,o,h,l,c,v]=x.map(Number);if(t+step+2000<=serverTime&&[t,o,h,l,c,v].every(Number.isFinite)&&t%step===0)map.set(t,{t,o,h,l,c,v,tf});}return [...map.values()].sort((a,b)=>a.t-b.t);}
+export function normalizeKlines(list,tf,serverTime){
+ if(![5,15].includes(tf)||!Number.isFinite(serverTime)||!Array.isArray(list))throw Error('Некорректный ответ свечей / таймфрейм');
+ const step=tf*60000,map=new Map();
+ for(const x of list){
+  if(!Array.isArray(x)||x.length<6||x.slice(0,6).some(v=>v===null||v===''||typeof v==='boolean'))throw Error('Некорректная строка свечи');
+  const [t,o,h,l,c,v]=x.map(Number);
+  if(![t,o,h,l,c,v].every(Number.isFinite)||!Number.isSafeInteger(t)||t<0||t%step!==0||l<=0||l>h||o<l||o>h||c<l||c>h||v<0)throw Error('Некорректная OHLCV / время свечи');
+  if(t+step+2000>serverTime)continue;
+  const b={t,o,h,l,c,v,tf},old=map.get(t);
+  if(old&&['o','h','l','c','v'].some(k=>old[k]!==b[k]))throw Error('Конфликтующие дубли свечи');
+  map.set(t,b);
+ }
+ return [...map.values()].sort((a,b)=>a.t-b.t);
+}

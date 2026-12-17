@@ -40,13 +40,13 @@ export class Engine {
  serialize(){const {c,...s}=this;return s;}
  allowed(d){return this.c.side==='both'||this.c.side===(d===1?'long':'short');}
  push(bar){
- const c=this.c,b={...bar};if(![b.t,b.o,b.h,b.l,b.c].every(Number.isFinite)||b.l>b.h||b.o>b.h||b.o<b.l||b.c>b.h||b.c<b.l)throw Error('Некорректная OHLC');
+ const c=this.c,b={...bar};if(![5,15].includes(b.tf)||!Number.isSafeInteger(b.t)||b.t<0||!Number.isFinite(new Date(b.t+b.tf*60000).getTime()))throw Error('Некорректное время / таймфрейм');if(![b.t,b.o,b.h,b.l,b.c].every(Number.isFinite)||b.l>b.h||b.o>b.h||b.o<b.l||b.c>b.h||b.c<b.l)throw Error('Некорректная OHLC');
  if(this.idx>=0&&b.t<=this.last)return [];
  const prev=this.bars.at(-1),prevATR=this.atr??0;this.idx++;const i=this.idx;
  const tr=prev?Math.max(b.h-b.l,Math.abs(b.h-prev.c),Math.abs(b.l-prev.c)):b.h-b.l;
  if(this.atr===null){this.trSum+=tr;this.trCount++;if(this.trCount===c.atrLen)this.atr=this.trSum/c.atrLen;}else this.atr=(this.atr*(c.atrLen-1)+tr)/c.atrLen;
  b.idx=i;b.atr=this.atr;this.bars.push(b);if(this.bars.length>220)this.bars.shift();this.last=b.t;
- const day=new Date(b.t).toISOString().slice(0,10);if(this.day!==day){this.day=day;this.dayEntries=0;this.dayRiskUsed=0;}
+ const day=new Date(b.t+b.tf*60000).toISOString().slice(0,10);if(this.day!==day){this.day=day;this.dayEntries=0;this.dayRiskUsed=0;}
  const events=[];const emit=(type,s,extra={})=>{const e={type,setup:s.setup,dir:s.dir,time:b.t+b.tf*60000,candleTime:b.t,pivotTime:s.points?.at(-1)?.t??null,price:b.c,...extra};events.push(e);this.lastEvent=e;};
  let terminal=false;
  if(this.active&&i>this.active.entryIdx){
@@ -59,9 +59,9 @@ export class Engine {
   const n=this.bars.length-1-c.right,p=this.bars[n],left=this.bars.slice(n-c.left,n),right=this.bars.slice(n+1);
   // Rightmost equal extreme wins. Exact TradingView tie equivalence not certified.
   const hi=left.every(x=>p.h>=x.h)&&right.every(x=>p.h>x.h),lo=left.every(x=>p.l<=x.l)&&right.every(x=>p.l<x.l);
-  if(hi!==lo)changed=addPivot(this.pivots,{price:hi?p.h:p.l,kind:hi?1:-1,idx:p.idx,t:p.t,confirmedAt:b.t+b.tf*60000},(p.atr??0)*c.swingATR);
+  if(hi!==lo&&Number.isFinite(p.atr))changed=addPivot(this.pivots,{price:hi?p.h:p.l,kind:hi?1:-1,idx:p.idx,t:p.t,confirmedAt:b.t+b.tf*60000},(p.atr??0)*c.swingATR);
  }
- if(b.tf===5&&changed&&!this.active&&!terminal){
+ if(b.tf===5&&Number.isFinite(this.atr)&&changed&&!this.active&&!terminal){
   let next=null,p=this.pivots.slice(-9);
   if(c.useS2&&p.length===9&&p.at(-1).idx!==this.seenS2&&abc(p,c)){this.seenS2=p.at(-1).idx;next=makeCandidate(p,'S2',this.atr??0,i,c);}
   p=this.pivots.slice(-6);
@@ -72,7 +72,7 @@ export class Engine {
   const s=this.candidate,d=s.dir,t=triggerAt(s,i,c),pt=triggerAt(s,i-1,c);s.trigger=t+d*(this.atr??0)*c.breakoutATR;
   const violated=d===1?b.l<=s.sl:b.h>=s.sl;
   if(violated||i-s.armedIdx>=c.expireBars){emit(violated?'INVALIDATED':'EXPIRED',s);this.candidate=null;this.status='Кандидат отменён';}
-  else if(prev&&d*(b.c-t)>(this.atr??0)*c.breakoutATR&&d*(prev.c-pt)<=prevATR*c.breakoutATR){
+  else if(Number.isFinite(this.atr)&&Number.isFinite(prev?.atr)&&prev&&d*(b.c-t)>(this.atr??0)*c.breakoutATR&&d*(prev.c-pt)<=prevATR*c.breakoutATR){
    const risk=d*(b.c-s.sl),reward=d*(s.targets[0]-b.c),rr=risk>0?reward/risk:-1;
    const budgetOK=!c.dailyLimit||(this.dayEntries<c.maxDayEntries&&this.dayRiskUsed+c.riskPct<=c.dayRiskBudget+.000001);
    if(risk>(b.tickSize??0)&&reward>0&&rr>=c.minRR&&budgetOK){this.dayEntries++;this.dayRiskUsed+=c.riskPct;s.entry=b.c;s.entryIdx=i;s.rr=rr;s.hits=[false,false,false];this.active=s;this.candidate=null;emit('ENTRY',s,{sl:s.sl,targets:s.targets,rr});this.status='Активная виртуальная идея '+s.setup;}
@@ -81,15 +81,15 @@ export class Engine {
  }
  // Independent 15m hypothesis; not an Elliott third-wave completion signal.
  if(b.tf===15&&c.early15){
-  if(changed){const p=this.pivots.slice(-3);this.early=null;if(p.length===3){const d=p[1].kind;const valid=d*(p[1].price-p[0].price)>0&&d*(p[2].price-p[0].price)>0&&d*(p[1].price-p[2].price)>0;
+  if(changed&&Number.isFinite(this.atr)){const p=this.pivots.slice(-3);this.early=null;if(p.length===3){const d=p[1].kind;const valid=d*(p[1].price-p[0].price)>0&&d*(p[2].price-p[0].price)>0&&d*(p[1].price-p[2].price)>0;
    if(valid&&p[2].idx-p[0].idx<=c.maxPatternBars&&this.allowed(d)){this.early={setup:'EARLY15',dir:d,points:structuredClone(p),armedIdx:i,level:p[1].price,invalid:p[0].price};this.status='15m: 0–1–2, ожидание пробоя 1';}}}
   const s=this.early;if(s){const d=s.dir,invalid=d===1?b.l<=s.invalid:b.h>=s.invalid;
    if(invalid||i-s.armedIdx>=c.expireBars){this.early=null;this.status='15m: гипотеза отменена';}
    else{const value=c.earlyTrigger==='wick'?(d===1?b.h:b.l):b.c,old=prev?(c.earlyTrigger==='wick'?(d===1?prev.h:prev.l):prev.c):value,key=s.points.map(x=>x.t).join(':');
-    if(d*(value-s.level)>(this.atr??0)*c.breakoutATR&&d*(old-s.level)<=prevATR*c.breakoutATR&&this.seenEarly!==key){this.seenEarly=key;emit('BREAKOUT_15',s,{level:s.level,rule:c.earlyTrigger});this.status='15m: пробой 1 после 2 (гипотеза 3)';this.early=null;}
+    if(Number.isFinite(this.atr)&&Number.isFinite(prev?.atr)&&d*(value-s.level)>(this.atr??0)*c.breakoutATR&&d*(old-s.level)<=prevATR*c.breakoutATR&&this.seenEarly!==key){this.seenEarly=key;emit('BREAKOUT_15',s,{level:s.level,rule:c.earlyTrigger});this.status='15m: пробой 1 после 2 (гипотеза 3)';this.early=null;}
    }}
  }
  return events;
  }
- snapshot(){return {last:this.last,status:this.status,atr:this.atr,pivots:this.pivots,candidate:this.candidate,active:this.active,early:this.early,lastEvent:this.lastEvent,bars:this.bars.slice(-180)};}
+ snapshot(){return {atrReady:this.atr!==null,last:this.last,status:this.status,atr:this.atr,pivots:this.pivots,candidate:this.candidate,active:this.active,early:this.early,lastEvent:this.lastEvent,bars:this.bars.slice(-180)};}
 }

@@ -32,14 +32,14 @@ try{
    if(req.method!=='GET')return json(405,{error:'Метод запрещён'});
    if(url.pathname==='/api/state')return json(200,scanner.overview());
    if(url.pathname==='/api/chart'){const key=(url.searchParams.get('symbol')||'')+':'+url.searchParams.get('tf'),e=scanner.engines.get(key);return e?json(200,e.snapshot()):json(404,{error:'История ещё не загружена'});}
-   if(url.pathname==='/api/export'){res.setHeader('Content-Disposition','attachment; filename="wave-events.json"');return json(200,{version:1,exportedAt:Date.now(),config:scanner.state.config,events:scanner.state.events});}
+   if(url.pathname==='/api/export'){res.setHeader('Content-Disposition','attachment; filename="wave-events.json"');return json(200,scanner.exportData());}
    if(url.pathname==='/api/health')return json(scanner.error?503:200,{ok:!scanner.error,lastCycle:scanner.lastCycle,error:scanner.error});
    const f=files[url.pathname];if(!f)return json(404,{error:'Не найдено'});res.writeHead(200,{'Content-Type':f[1]});res.end(fs.readFileSync(path.join(ROOT,'public',f[0])));
   }catch{if(!res.headersSent)json(500,{error:'Внутренняя ошибка'});else res.end();}
  });server.requestTimeout=15000;server.headersTimeout=10000;server.on('error',()=>{console.error('Не удалось открыть локальный сервер: проверьте HOST/PORT');release();process.exit(1);});
  server.listen(PORT,HOST,()=>{console.log(`Wave Scanner: http://${HOST}:${PORT} · Telegram ${telegram.enabled?'включён':'выключен'}`);if(process.env.WORKER_DISABLED!=='true')scanner.tick();});
  cycle=setInterval(()=>{if(process.env.WORKER_DISABLED!=='true')scanner.tick();},30000);
- tg=setInterval(()=>telegram.drain(scanner.state,()=>scanner.persist()).catch(()=>{console.error('Ошибка записи Telegram-очереди');}),1500);
+ tg=setInterval(()=>telegram.drain(scanner.state,()=>scanner.persist(),Date.now(),Date.now()+scanner.clockOffset).catch(()=>{console.error('Ошибка записи Telegram-очереди');}),1500);
 }catch(e){release();console.error(e.message);process.exit(1);}
 async function shutdown(){clearInterval(cycle);clearInterval(tg);scanner.stopping=true;server.close();let waited=0;while((scanner.busy||scanner.telegram.busy)&&waited<20000){await new Promise(r=>setTimeout(r,100));waited+=100;}try{scanner.persist();}finally{release();process.exit(0);}}
 process.on('SIGINT',shutdown);process.on('SIGTERM',shutdown);

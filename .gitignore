@@ -1,0 +1,6 @@
+# Локальные секреты и состояние сканера
+.env
+**/.env
+**/node_modules/
+waves/data/
+*.log
